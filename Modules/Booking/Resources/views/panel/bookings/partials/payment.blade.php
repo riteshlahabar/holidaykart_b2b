@@ -2,24 +2,17 @@
 <div class="card">
     <div class="card-header"><h5 class="mb-0">Payment Details</h5></div>
     <div class="card-body">
-        @if($record->subtotal_amount > 0)
-            <div class="d-flex justify-content-between mb-2"><span class="text-muted">Subtotal</span><span>{{ $booking->money($record->subtotal_amount) }}</span></div>
-        @endif
-        @forelse($record->tax_breakdown ?? [] as $line)
-            <div class="d-flex justify-content-between mb-2"><span class="text-muted">{{ $line['name'] ?? 'Tax' }} ({{ number_format((float) ($line['percentage'] ?? 0), 2) }}%)</span><span>{{ $booking->money($line['amount'] ?? 0) }}</span></div>
-        @empty
-            @if($record->tax_amount > 0)
-                <div class="d-flex justify-content-between mb-2"><span class="text-muted">Tax</span><span>{{ $booking->money($record->tax_amount) }}</span></div>
-            @endif
-        @endforelse
+        @foreach(\Modules\Booking\Support\Panel\PriceLines::of($booking) as $line)
+            <div class="d-flex justify-content-between mb-2"><span class="text-muted">{{ $line['label'] }}</span><span>{{ $line['amount'] }}</span></div>
+        @endforeach
         <div class="d-flex justify-content-between border-top pt-2"><strong>Total</strong><strong>{{ $booking->money($booking->total()) }}</strong></div>
-        @if($booking->isShownInAnotherCurrency())
+        @if($booking->hasOtherTotalOnPdf())
             <div class="d-flex justify-content-between mt-1"><small class="text-muted">On the customer's PDF</small><small>{{ $booking->customerTotal() }}</small></div>
         @endif
         @php $charge = $booking->charge(); @endphp
         @if($charge->percent > 0)
-            <div class="d-flex justify-content-between mt-2"><span class="text-muted">Your discount ({{ $charge->percent }}%)</span><span>- {{ $booking->money($charge->discount()) }}</span></div>
-            <div class="d-flex justify-content-between mt-1"><strong>You pay</strong><strong>{{ $booking->money($charge->payable) }}</strong></div>
+            <div class="d-flex justify-content-between mt-2"><span class="text-muted">Your discount ({{ $charge->percent }}%)</span><span>- {{ $booking->price()->format($charge->discount()) }}</span></div>
+            <div class="d-flex justify-content-between mt-1"><strong>You pay</strong><strong>{{ $booking->price()->format($charge->payable) }}</strong></div>
         @endif
         <hr>
         <div class="d-flex justify-content-between mb-2"><span class="text-muted">Status</span><span class="badge bg-{{ $booking->paymentStatus() === 'Paid' ? 'success' : 'warning' }}">{{ $booking->paymentStatus() }}</span></div>

@@ -19,6 +19,17 @@ Dashboard, New Booking (opens the front view), My Bookings, Inquiries, Reports, 
 - Every query is limited to the logged-in vendor. Another vendor's booking gives 404.
 - The vendor cannot cancel a booking, until the user decides the rule (24/12/2026). Bookings are never deleted.
 
+### Amounts in rupees
+All amounts in the panel are in ₹. Saved amounts, the PDF, messages and the admin panel keep their own currency.
+
+- Rate, in this order: the rupee rate saved on the booking, the rate of its payment, today's rate. "Total" and "You pay"
+  equal what "Pay now" charges. The rule is in `PanelRupeeRates`; `InrRateSql` is the same rule for the Sales card.
+- A paid booking keeps the amount that was paid. If neither the booking nor its payment tells the rate, today's rate is used.
+- One payment for a cart: rupee bookings are taken off first, the others share the rest at one rate.
+- Rounding: total and taxes are rounded to a paisa, the subtotal takes the difference.
+- No rate: the booking shows its own currency. The Sales card gives it a separate line, "Rate not available".
+- "On the customer's PDF" shows only when the PDF has another currency or amount.
+
 ## PDF
 Only for a paid booking that is not cancelled (`TicketAccess`). The custom package draft PDF is a quotation and needs no payment.
 

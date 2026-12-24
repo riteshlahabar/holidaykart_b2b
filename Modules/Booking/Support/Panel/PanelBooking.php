@@ -5,6 +5,7 @@ namespace Modules\Booking\Support\Panel;
 use App\Models\Booking;
 use App\Models\TransferBooking;
 use App\Services\RazorpayService;
+use App\Support\CurrencyFormatter;
 use App\Support\ExchangeRateService;
 use Carbon\CarbonInterface;
 use Modules\Booking\Support\TicketAccess;
@@ -26,6 +27,9 @@ abstract class PanelBooking
     ];
 
     public const DRIVER_FIELDS = ['driver_name', 'driver_phone', 'vehicle_number', 'vehicle_details', 'pickup_address'];
+
+    /** Rupees per unit of the booking's own currency. Null shows amounts in that currency. */
+    private ?float $inrRate = null;
 
     public function __construct(protected readonly Booking|TransferBooking $record) {}
 
@@ -52,7 +56,7 @@ abstract class PanelBooking
 
     abstract public function currencyCode(): string;
 
-    /** Total as printed on the customer's PDF when they chose another currency. */
+    /** Total as printed on the customer's PDF. */
     abstract public function customerTotal(): string;
 
     /** @return array<string, ?string> label => value, trip facts for the detail page */
@@ -123,10 +127,10 @@ abstract class PanelBooking
         return ucfirst((string) ($this->record->payment_status ?: 'Pending'));
     }
 
-    /** The vendor's own discount on this booking. Never shown on the customer's PDF or messages. */
+    /** The vendor's own discount on this booking, in the currency of price(). Never shown on the customer's PDF or messages. */
     public function charge(): VendorCharge
     {
-        return VendorCharge::of($this->total(), $this->record->b2b_discount_percent);
+        return VendorCharge::of($this->price()->of($this->total()), $this->record->b2b_discount_percent);
     }
 
     public function canBePaid(): bool
@@ -170,16 +174,43 @@ abstract class PanelBooking
         return in_array(BookingStatusLabel::key($this->rawStatus()), ['cancelled', 'completed'], true);
     }
 
-    public function money(float|string|null $amount): string
+    /** The rate comes from PanelRupeeRates. */
+    public function withInrRate(?float $rate): static
     {
-        return ExchangeRateService::symbol($this->currencyCode()).' '.number_format((float) $amount, 2);
+        $booking = clone $this;
+        $booking->inrRate = $rate;
+
+        return $booking;
     }
 
-    public function isShownInAnotherCurrency(): bool
+    /** The payment that settled this booking, alone or as part of a cart. */
+    public function paidSessionId(): ?int
     {
-        $shown = $this->record->display_currency_code;
+        return BookingPaymentState::isPaid($this->record) ? ((int) $this->record->payment_session_id ?: null) : null;
+    }
 
-        return $shown && strtoupper($shown) !== $this->currencyCode();
+    public function price(): PanelPrice
+    {
+        return new PanelPrice($this->currencyCode(), $this->inrRate);
+    }
+
+    /** @param  float|string|null  $amount  in the booking's own currency */
+    public function money(float|string|null $amount): string
+    {
+        return $this->price()->format($this->price()->of($amount));
+    }
+
+    /** Whether the customer's PDF has another currency or amount than the total in the panel. */
+    public function hasOtherTotalOnPdf(): bool
+    {
+        [$amount, $code] = ExchangeRateService::inDisplayCurrency(
+            $this->total(),
+            $this->currencyCode(),
+            $this->record->display_currency_code,
+            CurrencyFormatter::storedRate($this->record),
+        );
+
+        return $code !== $this->price()->code() || abs($amount - $this->price()->of($this->total())) >= 0.005;
     }
 
     /** @return array<string, string> field => label, only the documents this booking has */

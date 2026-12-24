@@ -4,7 +4,7 @@
         @forelse($sales as $line)
             @php $symbol = \App\Support\ExchangeRateService::symbol($line->currency); @endphp
             <div class="d-flex justify-content-between align-items-center py-2 {{ $loop->last ? '' : 'border-bottom' }}">
-                <span>{{ $line->currency }}</span>
+                <span>{{ $line->currency }}@if($line->currency !== 'INR')<br><small class="text-muted">Rate not available</small>@endif</span>
                 <span class="text-end">
                     <strong>{{ $symbol }} {{ number_format((float) $line->sales, 2) }}</strong><br>
                     <small class="text-muted">Tax included: {{ $symbol }} {{ number_format((float) $line->tax, 2) }}</small>

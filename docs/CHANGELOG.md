@@ -2,6 +2,7 @@
 
 ## 24/12/2026
 - Admin panel: the sidebar background is now white, with navy and dark text.
+- Vendor panel: all amounts show in rupees, also for packages priced in baht. The total equals what "Pay now" charges.
 - Fixed: on the live server every image in `public/uploads`, also the logo, was blocked (403). Its `.htaccess` now uses
   rewrite rules, which LiteSpeed follows. Upload `public/uploads/.htaccess` to the server.
 - The project is in git, on this computer only.
