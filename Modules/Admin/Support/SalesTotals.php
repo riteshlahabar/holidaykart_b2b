@@ -13,6 +13,7 @@ final readonly class SalesTotals
         public float $payout,
         public float $commission,
         public float $discounts,
+        public float $vendorDiscounts,
         public float $profit,
     ) {}
 
@@ -34,6 +35,7 @@ final readonly class SalesTotals
                 $sales->sum(fn (SaleFigures $sale) => $sale->base()),
                 $sales->sum(fn (SaleFigures $sale) => $sale->commission()),
                 $sales->sum(fn (SaleFigures $sale) => $sale->discount()),
+                $sales->sum(fn (SaleFigures $sale) => $sale->vendorDiscount),
                 $sales->sum(fn (SaleFigures $sale) => $sale->profit()),
             ));
     }

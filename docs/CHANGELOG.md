@@ -6,6 +6,7 @@
 - Customer emails and WhatsApp messages show the vendor's business name instead of Holiday Kart.
 - Admin lists: Active/Inactive toggle, export and import in CSV, XLSX and XLS. New package: `phpoffice/phpspreadsheet`.
 - Vendor discount: admin sets a % per vendor. The vendor pays less; the PDF shows the full price.
+- Admin report: the profit is now after the vendor discount.
 - New migrations `2026_12_24_100000` and `2026_12_24_110000`: run `php artisan migrate` on every copy of the database.
 
 ## 19/12/2026 - first build

@@ -13,8 +13,8 @@
 | 9 | Security and correctness review, fixes, package updates | Done; 409 tests pass on 19/12/2026 |
 | 10 | User answers the open questions in the [overview](01-overview.md) | Mostly answered on 24/12/2026 |
 | 10a | No vendor cancel, vendor's name in messages, toggle and import/export on admin lists | Done; 478 tests pass on 24/12/2026 |
-| 10b | Vendor earning: discount % per vendor, full price on the PDF | Done; 485 tests pass on 24/12/2026 |
-| 10c | Remove old B2C bookings and inquiries from the B2B data | Pending; needs MySQL running and a backup |
+| 10b | Vendor earning: discount % per vendor, full price on the PDF | Done; 486 tests pass on 24/12/2026 |
+| 10c | Remove finished B2C customer bookings and their payment records from the B2B data; keep all travel packages | Pending; needs MySQL running, a backup, and the user's yes on the counts |
 | 11 | Go live, see [deployment](deployment.md) | Pending |
 
 Not built, because they need a decision: wallet and credit.

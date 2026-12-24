@@ -42,6 +42,21 @@ class CurrencyTest extends TestCase
         $this->get(route('admin.dashboard'))->assertSee('฿1,200')->assertSee('₹7,000')->assertDontSee('8,200');
     }
 
+    public function test_the_report_subtracts_the_vendor_discount_from_the_profit(): void
+    {
+        $this->fakeRates();
+        // Commission 2 x 200, discount 2 x 50, so the profit is 300 before the vendor discount.
+        $this->packageBooking(['total_amount' => 1200, 'b2b_discount_percent' => 10]);
+        $this->packageBooking(['total_amount' => 1200]);
+        $this->packageBooking(['total_amount' => 1200, 'b2b_discount_percent' => 10, 'booking_status' => 'Cancelled']);
+        $this->transferBooking(['quoted_price' => 900, 'admin_commission' => 100, 'b2b_discount_percent' => 10, 'status' => 'confirmed']);
+
+        $report = $this->get(route('admin.reports.index'))->assertOk()->assertSee('+ Vendor: ฿120.00')->assertSee('+ Vendor: ฿90.00');
+        $total = $report->viewData('totals')['THB'];
+
+        $this->assertSame([3300.0, 210.0, 490.0], [$total->revenue, $total->vendorDiscounts, $total->profit]);
+    }
+
     public function test_detail_pages_use_the_rate_saved_with_the_booking(): void
     {
         $this->fakeRates();

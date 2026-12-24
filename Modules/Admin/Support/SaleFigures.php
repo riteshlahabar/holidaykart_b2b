@@ -4,6 +4,7 @@ namespace Modules\Admin\Support;
 
 use App\Models\Booking;
 use App\Models\TransferBooking;
+use Modules\Payment\Support\VendorCharge;
 
 /** Cost, commission and profit of one booking, in the currency it was sold in. */
 final readonly class SaleFigures
@@ -15,6 +16,7 @@ final readonly class SaleFigures
         public float $unitCommission,
         public float $unitDiscount,
         public float $total,
+        public float $vendorDiscount,
         public bool $cancelled,
     ) {}
 
@@ -30,6 +32,7 @@ final readonly class SaleFigures
             $unit['commission'],
             $unit['discount'],
             (float) $booking->total_amount,
+            VendorCharge::of((float) $booking->total_amount, $booking->b2b_discount_percent)->discount(),
             strtolower((string) $booking->booking_status) === 'cancelled',
         );
     }
@@ -46,6 +49,7 @@ final readonly class SaleFigures
             $cost('admin_commission'),
             $cost('discount'),
             (float) $booking->quoted_price,
+            VendorCharge::of((float) $booking->quoted_price, $booking->b2b_discount_percent)->discount(),
             strtolower((string) $booking->status) === 'cancelled',
         );
     }
@@ -67,7 +71,7 @@ final readonly class SaleFigures
 
     public function profit(): float
     {
-        return $this->cancelled ? 0.0 : $this->commission() - $this->discount();
+        return $this->cancelled ? 0.0 : $this->commission() - $this->discount() - $this->vendorDiscount;
     }
 
     public function money(float $amount): string

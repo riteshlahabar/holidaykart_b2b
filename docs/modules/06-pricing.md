@@ -11,7 +11,7 @@ Status: Built with B2C prices
   page and on the vendor's booking page.
 - Each booking keeps its % (`b2b_discount_percent`), so a later change does not touch it.
 - The calculation is only in `Modules/Payment/Support/VendorCharge`.
-- Admin sales and profit reports show the full price and do not subtract the vendor discount.
+- The admin report subtracts the vendor discount from the profit. Total sales stay at the full price.
 
 ## Currency
 - Admin can type a rate in Settings > Currency Rates. Empty means the online rate.

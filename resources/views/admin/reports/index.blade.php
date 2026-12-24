@@ -106,6 +106,10 @@
                     <span>(-) Total Discounts Deducted:</span>
                     <span class="fw-bold">{{ $line->money($line->discounts) }}</span>
                 </div>
+                <div class="d-flex justify-content-between py-2 border-bottom text-danger">
+                    <span>(-) Vendor Discounts:</span>
+                    <span class="fw-bold">{{ $line->money($line->vendorDiscounts) }}</span>
+                </div>
                 <div class="d-flex justify-content-between py-2 mt-2 text-success" style="font-size: 1.1rem;">
                     <span class="fw-bold">Net Profit / Margin:</span>
                     <span class="fw-bold">{{ $line->money($line->profit) }}</span>
@@ -199,6 +203,9 @@
                                 <td class="text-end text-nowrap text-danger">
                                     <div>{{ $sale->money($sale->discount()) }}</div>
                                     <small class="text-muted" style="font-size: 11px;">({{ $sale->money($sale->unitDiscount) }}/p)</small>
+                                    @if($sale->vendorDiscount > 0)
+                                        <small class="d-block" style="font-size: 11px;">+ Vendor: {{ $sale->money($sale->vendorDiscount) }}</small>
+                                    @endif
                                 </td>
                                 <td class="text-end text-nowrap fw-bold">
                                     {{ $sale->money($sale->total) }}
@@ -262,6 +269,9 @@
                                 </td>
                                 <td class="text-end text-nowrap text-danger">
                                     {{ $sale->money($sale->discount()) }}
+                                    @if($sale->vendorDiscount > 0)
+                                        <small class="d-block" style="font-size: 11px;">+ Vendor: {{ $sale->money($sale->vendorDiscount) }}</small>
+                                    @endif
                                 </td>
                                 <td class="text-end text-nowrap fw-bold">
                                     {{ $sale->money($sale->total) }}

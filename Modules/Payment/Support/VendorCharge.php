@@ -20,6 +20,11 @@ final readonly class VendorCharge
         return new self($price, $hundredths / 100, round($paise * (10000 - $hundredths) / 10000) / 100);
     }
 
+    public function discount(): float
+    {
+        return round($this->price - $this->payable, 2);
+    }
+
     /** @return array{price_inr: float, discount_percent: float} kept with the payment session */
     public function toPayload(): array
     {
