@@ -5,7 +5,8 @@ The user's global rules (`~/.claude/CLAUDE.md`) also apply. Where this file diff
 
 ## What this project is
 - A clone of the online B2C project, plus B2B features for vendors.
-- Status: built and tested on a local copy, not live yet. Pending work and open questions: `docs/02-build-plan.md`.
+- Status: online at https://b2b.holidaykart.online since 24/12/2026; go-live checks still open. Pending work: `docs/02-build-plan.md`.
+- History of all work, by date: `docs/CHANGELOG.md`.
 - **Vendor = travel agent** who books for their own customers. Prices are the B2C prices; the
   vendor pays them minus the discount % that admin sets for that vendor. The customer's PDF shows the full price.
 - **Supplier** = the old `vendors` table in the online project (vehicle/package providers).

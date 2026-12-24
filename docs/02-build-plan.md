@@ -16,8 +16,20 @@
 | 10b | Vendor earning: discount % per vendor, full price on the PDF | Done; 486 tests pass on 24/12/2026 |
 | 10c | Remove old B2C bookings, inquiries, payment and coupon use records from the B2B data | Done on the local database on 24/12/2026, after a backup |
 | 10d | Package price change: % up or down by booking date | Done; 536 tests pass on 24/12/2026 |
-| 11 | Go live, see [deployment](deployment.md) | Pending |
+| 10e | White admin sidebar; vendor panel amounts in rupees; blocked images on the server | Done; 557 tests pass on 24/12/2026 |
+| 11 | Go live, see [deployment](deployment.md) | Started: site and images are online. Checks below are open |
 
 Wallet and credit: not needed. The user chose Razorpay only (24/12/2026).
 
-Before go-live: Razorpay, email and WhatsApp details from the user, one small real payment, domain and hosting.
+Still open for go-live:
+- Upload the latest code: white sidebar and rupee amounts
+- Force HTTPS in cPanel; make the GitHub repo private
+- Strong admin password; remove test logins and test bookings
+- Razorpay, email and WhatsApp details, then one small real payment
+- Both cron jobs and the daily backup
+- THB rate in Settings > Currency Rates, if the server gets no online rate
+
+Open questions for the user:
+- Until what time can a vendor cancel? No cancel until then
+- Should the admin profit report count the package price change?
+- Should the destination page show the 4% markup and the right currency sign?

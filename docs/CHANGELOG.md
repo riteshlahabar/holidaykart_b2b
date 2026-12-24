@@ -1,11 +1,13 @@
 # Changelog
 
 ## 24/12/2026
+- The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,
+  because git does not include them. All 277 images were checked and open.
 - Admin panel: the sidebar background is now white, with navy and dark text.
 - Vendor panel: all amounts show in rupees, also for packages priced in baht. The total equals what "Pay now" charges.
 - Fixed: on the live server every image in `public/uploads`, also the logo, was blocked (403). Its `.htaccess` now uses
   rewrite rules, which LiteSpeed follows. Upload `public/uploads/.htaccess` to the server.
-- The project is in git, on this computer only.
+- The project is in git, on GitHub: `riteshlahabar/holidaykart_b2b`, branch `main`.
 - User's decisions: Razorpay only, no wallet or credit. Admin sets the car price, and it is included in the package price.
 - Vendors can no longer cancel a booking, until the user decides the rule.
 - Customer emails and WhatsApp messages show the vendor's business name instead of Holiday Kart.
