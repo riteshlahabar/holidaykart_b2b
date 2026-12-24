@@ -1,0 +1,15 @@
+/* Spacing of the vendor panel menu. Cuba sets it through its own sidebar script, which is not used here. */
+.page-wrapper .sidebar-wrapper .sidebar-links { padding: 16px 14px; margin: 0; list-style: none; }
+.page-wrapper .sidebar-wrapper .sidebar-list { width: 100%; margin-bottom: 4px; }
+.page-wrapper .sidebar-wrapper .sidebar-link {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 8px;
+    color: #2c323f; font-weight: 500; text-decoration: none;
+}
+.page-wrapper .sidebar-wrapper .sidebar-link svg { width: 18px; height: 18px; flex: none; }
+.page-wrapper .sidebar-wrapper .sidebar-link:hover { background: rgba(115, 102, 255, .08); color: #7366ff; }
+.page-wrapper .sidebar-wrapper .sidebar-link.active { background: #7366ff; color: #fff; }
+.page-wrapper .sidebar-wrapper .sidebar-link.active span { color: #fff !important; }
+/* Cuba prints pale or grey text on these. */
+.page-wrapper .alert-light, .page-wrapper .alert-light *, .page-wrapper .bg-light { color: #2c323f !important; }
+.page-wrapper .card .card-header span.badge, .page-wrapper .badge { color: #fff !important; }
+.page-wrapper .card .card-header span.badge.bg-warning, .page-wrapper .badge.bg-warning { color: #2c323f !important; }

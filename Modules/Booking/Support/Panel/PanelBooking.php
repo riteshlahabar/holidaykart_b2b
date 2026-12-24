@@ -1,0 +1,190 @@
+<?php
+
+namespace Modules\Booking\Support\Panel;
+
+use App\Models\Booking;
+use App\Models\TransferBooking;
+use App\Services\RazorpayService;
+use App\Support\ExchangeRateService;
+use Carbon\CarbonInterface;
+use Modules\Booking\Support\TicketAccess;
+use Modules\Payment\Support\BookingPaymentState;
+
+/**
+ * One view of a booking for the vendor panel, whichever table it lives in.
+ * Supplier cost, commission and supplier identity are deliberately not exposed here.
+ */
+abstract class PanelBooking
+{
+    public const DOCUMENTS = [
+        'air_ticket' => 'Air ticket',
+        'hotel_booking' => 'Hotel booking',
+        'passport_front' => 'Passport front',
+        'passport_back' => 'Passport back',
+        'pan_card_registration' => 'PAN card registration',
+    ];
+
+    public const DRIVER_FIELDS = ['driver_name', 'driver_phone', 'vehicle_number', 'vehicle_details', 'pickup_address'];
+
+    public function __construct(protected readonly Booking|TransferBooking $record) {}
+
+    abstract public function type(): string;
+
+    abstract public function typeLabel(): string;
+
+    abstract public function reference(): string;
+
+    abstract public function title(): string;
+
+    abstract public function email(): ?string;
+
+    abstract public function phone(): ?string;
+
+    /** Number that receives WhatsApp messages. */
+    abstract public function whatsappPhone(): string;
+
+    abstract public function guestsLabel(): string;
+
+    abstract public function rawStatus(): ?string;
+
+    /** @return array<string, string> column values that mark this booking as cancelled */
+    abstract public function cancelledAttributes(): array;
+
+    abstract public function total(): float;
+
+    abstract public function currencyCode(): string;
+
+    /** Total as printed on the customer's PDF when they chose another currency. */
+    abstract public function customerTotal(): string;
+
+    /** @return array<string, ?string> label => value, trip facts for the detail page */
+    abstract public function tripDetails(): array;
+
+    abstract public function pdfUrl(): string;
+
+    abstract public function payUrl(): string;
+
+    /** Whether travel date and notes can be changed, as on the B2C admin page. */
+    abstract public function travelIsEditable(): bool;
+
+    /**
+     * Maps validated form fields to columns. Anything not listed here can never be saved.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     */
+    abstract public function detailAttributes(array $input): array;
+
+    abstract public function driverMessageSubject(): string;
+
+    abstract public function driverMessageSchedule(): string;
+
+    public function record(): Booking|TransferBooking
+    {
+        return $this->record;
+    }
+
+    public function id(): int
+    {
+        return (int) $this->record->getKey();
+    }
+
+    /** @return array{type: string, id: int} */
+    public function routeParameters(): array
+    {
+        return ['type' => $this->type(), 'id' => $this->id()];
+    }
+
+    public function customerName(): string
+    {
+        return (string) $this->record->customer_name;
+    }
+
+    public function notes(): ?string
+    {
+        return $this->record->notes;
+    }
+
+    public function travelDate(): ?CarbonInterface
+    {
+        return $this->record->travel_date;
+    }
+
+    public function bookedAt(): ?CarbonInterface
+    {
+        return $this->record->created_at?->copy()->timezone(BookingFilters::TIMEZONE);
+    }
+
+    public function updatedAt(): ?CarbonInterface
+    {
+        return $this->record->updated_at?->copy()->timezone(BookingFilters::TIMEZONE);
+    }
+
+    public function paymentStatus(): string
+    {
+        return ucfirst((string) ($this->record->payment_status ?: 'Pending'));
+    }
+
+    public function canBePaid(): bool
+    {
+        return RazorpayService::isEnabled() && ! $this->isClosed() && ! BookingPaymentState::isPaid($this->record) && $this->total() > 0;
+    }
+
+    public function hasPdf(): bool
+    {
+        return TicketAccess::isReady($this->record);
+    }
+
+    /** Shown to the vendor right after booking. */
+    public function resultHeading(): string
+    {
+        return match (true) {
+            $this->isCancelled() => 'Booking cancelled for '.$this->customerName(),
+            $this->hasPdf() => 'Booking confirmed for '.$this->customerName(),
+            default => 'Booking saved for '.$this->customerName(),
+        };
+    }
+
+    public function resultNote(): string
+    {
+        return match (true) {
+            $this->isCancelled() => 'This booking has no PDF.',
+            $this->hasPdf() => 'The payment is received. Download the PDF and share it with your customer.',
+            $this->total() > 0 => 'Pay to confirm it and get the PDF.',
+            default => 'This trip has no price yet. Please contact us for the price.',
+        };
+    }
+
+    public function isCancelled(): bool
+    {
+        return BookingStatusLabel::key($this->rawStatus()) === 'cancelled';
+    }
+
+    /** A cancelled or completed trip is history: no edits, driver changes or cancellation. */
+    public function isClosed(): bool
+    {
+        return in_array(BookingStatusLabel::key($this->rawStatus()), ['cancelled', 'completed'], true);
+    }
+
+    public function money(float|string|null $amount): string
+    {
+        return ExchangeRateService::symbol($this->currencyCode()).' '.number_format((float) $amount, 2);
+    }
+
+    public function isShownInAnotherCurrency(): bool
+    {
+        $shown = $this->record->display_currency_code;
+
+        return $shown && strtoupper($shown) !== $this->currencyCode();
+    }
+
+    /** @return array<string, string> field => label, only the documents this booking has */
+    public function documents(): array
+    {
+        return array_filter(
+            self::DOCUMENTS,
+            fn (string $field): bool => filled($this->record->getAttribute($field)),
+            ARRAY_FILTER_USE_KEY,
+        );
+    }
+}

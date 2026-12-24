@@ -1,0 +1,42 @@
+# Changelog
+
+## 19/12/2026 - first build
+- Cloned B2C into modules; removed the customer login and the `customers` table.
+- Added vendor sign-up, approval, add vendor by admin, and the vendor panel in Cuba design.
+- Bookings belong to a vendor. Admin views them only. PDFs carry the vendor's logo.
+- Currency: admin can set the rate; the rate is saved with each booking.
+- Dates are dd/mm/yyyy everywhere, also in date boxes. Travel dates follow Indian time.
+- Security, compared with B2C: no deploy URL, no open file upload, private customer documents, hidden keys,
+  login limits, server-side custom package price, one payment for one booking.
+- Docs rewritten to match the build.
+
+## 19/12/2026 - docs
+- `CLAUDE.md` and the docs updated with the final booking rules, status, pending work and open questions.
+
+## 19/12/2026 - review fixes
+- User's decision: payment, then the booking is confirmed, then the PDF. An unpaid or cancelled booking has no PDF.
+- Screens after booking speak to the vendor, not to the customer. "Pay now" is in My Bookings.
+- Closed: free or cheaper bookings by changing the request, coupon limits, old payment pages, paying a
+  cancelled booking.
+- A changed password logs out other devices. Approval is refused if documents changed during the review.
+- Razorpay keys: admins only. The WhatsApp test sends a sample bill.
+- Coupon times are Indian time. Check the times of the coupon copied from online.
+- Removed unused views and scripts. Updated third-party packages with known security problems.
+
+## 19/12/2026 - planning
+- Confirmed by the user: only vendors and admin use the platform; the vendor books for a customer at
+  their office and gives a PDF or other confirmation; the vendor handles bookings; admin only views them.
+- Confirmed by the user: B2B is a separate website on a new domain, with its own database copied from
+  online; no `customers` table; the vendor adds driver and car details.
+- Replaced the shared-database rules in `CLAUDE.md` and `docs/03-database.md`. Dropped planned `b2b_customers`.
+- Open questions are listed in `docs/01-overview.md`; the user will answer later.
+- Added the user's requirement: all functions like B2C, documents verified before the panel opens,
+  admin can add a vendor.
+- Added suggested defaults and one open question to the overview, plus a B2C function list.
+- Added the custom package builder, package requests, inquiries and coupons to the plan.
+- Vendor panel URL is `/agent/...`; `/vendor/...` stays for suppliers.
+- Moved wallet and credit to phase 2. Phase 1 uses Razorpay.
+- New planned tables: `b2b_coupon_usages`, `b2b_package_saves`, `b2b_inquiry_details`.
+
+## 18/12/2026
+- Added project rules, plan, database notes and module docs. No application code yet.

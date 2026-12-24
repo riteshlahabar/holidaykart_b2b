@@ -1,0 +1,25 @@
+# Uploaded files are only shown, never run. Anything not listed here is refused.
+Options -Indexes -ExecCGI
+
+Require all denied
+<FilesMatch "(?i)^[^.][^/]*\.(jpe?g|png|gif|webp|avif|svg|ico|mp4|webm|pdf)$">
+    Require all granted
+</FilesMatch>
+
+# A name such as photo.php.jpg can still run on some servers.
+<FilesMatch "(?i)\.(php\d*|phtml|phps|pht|phar|cgi|pl|py|sh|s?html?)(\.|$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Robots-Tag "noindex, nofollow"
+    # An SVG opened directly could otherwise run a script.
+    <FilesMatch "(?i)\.svg$">
+        Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    </FilesMatch>
+</IfModule>

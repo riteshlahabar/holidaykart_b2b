@@ -1,0 +1,40 @@
+Options -Indexes
+
+# Exports, backups and config files must never be downloadable.
+<FilesMatch "(?i)(^\.|\.(sql|sql\.gz|sqlite|env|log|bak|old|swp|ini|sh|zip|tar|gz|lock)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Hidden files and folders (.well-known is needed for SSL certificates)
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+
+    # index.php is the only PHP file that may run
+    RewriteCond %{REQUEST_URI} !/index\.php$
+    RewriteRule \.(php\d*|phtml|phps|pht|phar)$ - [F,NC]
+    RewriteRule ^uploads/.*\.(php\d*|phtml|phps|pht|phar)(\.|/|$) - [F,NC]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

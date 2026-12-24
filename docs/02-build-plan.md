@@ -1,0 +1,20 @@
+# Build Plan
+
+| Step | Work | Status |
+|---|---|---|
+| 1 | Clone without secrets and junk; local database copy; modules | Done |
+| 2 | Shared: files, dates, currency, security headers | Done |
+| 3 | Vendor: login, sign-up, documents, approval, admin menu | Done |
+| 4 | Catalog and Transfer behind the vendor login | Done |
+| 5 | Pricing and coupons, as in B2C | Done |
+| 6 | Booking, vendor panel, PDF, Razorpay | Done; real Razorpay test pending |
+| 7 | Custom package builder, requests, inquiries | Done |
+| 8 | Notification and reports | Done; real email and WhatsApp test pending |
+| 9 | Security and correctness review, fixes, package updates | Done; 409 tests pass on 19/12/2026 |
+| 10 | User answers the open questions in the [overview](01-overview.md) | Pending |
+| 11 | Go live, see [deployment](deployment.md) | Pending |
+
+Not built, because they need a decision: vendor levels and markups, wallet and credit, import/export and
+toggles on every admin list.
+
+Before go-live: Razorpay, email and WhatsApp details from the user, one small real payment, domain and hosting.

@@ -1,0 +1,1000 @@
+{
+    "package 2 pax": {
+        "quote": {
+            "unit_price": 12839.5,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 25679.0,
+            "tax_amount": 9244.44,
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9.0,
+                    "amount": 2311.11
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9.0,
+                    "amount": 2311.11
+                },
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18.0,
+                    "amount": 4622.22
+                }
+            ],
+            "total_price": 34923.44
+        },
+        "booking": {
+            "subtotal_amount": "25679.00",
+            "tax_amount": "9244.44",
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9,
+                    "amount": 2311.11
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9,
+                    "amount": 2311.11
+                },
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18,
+                    "amount": 4622.22
+                }
+            ],
+            "total_amount": "34910.94",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "exchange_rate": 1,
+                "unit_price": 12839.5,
+                "adults": 2,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "package same state": {
+        "quote": {
+            "unit_price": 12839.5,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 25679.0,
+            "tax_amount": 4622.22,
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9.0,
+                    "amount": 2311.11
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9.0,
+                    "amount": 2311.11
+                }
+            ],
+            "total_price": 30301.22
+        },
+        "booking": {
+            "subtotal_amount": "25679.00",
+            "tax_amount": "4622.22",
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9,
+                    "amount": 2311.11
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9,
+                    "amount": 2311.11
+                }
+            ],
+            "total_amount": "30288.72",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "exchange_rate": 1,
+                "unit_price": 12839.5,
+                "adults": 2,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "package other state": {
+        "quote": {
+            "unit_price": 12839.5,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 25679.0,
+            "tax_amount": 4622.22,
+            "tax_breakdown": [
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18.0,
+                    "amount": 4622.22
+                }
+            ],
+            "total_price": 30301.22
+        },
+        "booking": {
+            "subtotal_amount": "25679.00",
+            "tax_amount": "4622.22",
+            "tax_breakdown": [
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18,
+                    "amount": 4622.22
+                }
+            ],
+            "total_amount": "30288.72",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "exchange_rate": 1,
+                "unit_price": 12839.5,
+                "adults": 2,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "package person pricing": {
+        "quote": {
+            "unit_price": 1281.25,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 5125.0,
+            "tax_amount": 1845.0,
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9.0,
+                    "amount": 461.25
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9.0,
+                    "amount": 461.25
+                },
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18.0,
+                    "amount": 922.5
+                }
+            ],
+            "total_price": 6970.0
+        },
+        "booking": {
+            "subtotal_amount": "5125.00",
+            "tax_amount": "1845.00",
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9,
+                    "amount": 461.25
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9,
+                    "amount": 461.25
+                },
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18,
+                    "amount": 922.5
+                }
+            ],
+            "total_amount": "6957.50",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "exchange_rate": 1,
+                "unit_price": 1281.25,
+                "adults": 2,
+                "children": 1,
+                "infants": 1
+            }
+        }
+    },
+    "package flat person pricing": {
+        "quote": {
+            "unit_price": 5000.0,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 25000.0,
+            "tax_amount": 9000.0,
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9.0,
+                    "amount": 2250.0
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9.0,
+                    "amount": 2250.0
+                },
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18.0,
+                    "amount": 4500.0
+                }
+            ],
+            "total_price": 34000.0
+        },
+        "booking": {
+            "subtotal_amount": "25000.00",
+            "tax_amount": "9000.00",
+            "tax_breakdown": [
+                {
+                    "tax_id": 3,
+                    "name": "CGST",
+                    "percentage": 9,
+                    "amount": 2250
+                },
+                {
+                    "tax_id": 4,
+                    "name": "SGST",
+                    "percentage": 9,
+                    "amount": 2250
+                },
+                {
+                    "tax_id": 5,
+                    "name": "IGST",
+                    "percentage": 18,
+                    "amount": 4500
+                }
+            ],
+            "total_amount": "33987.50",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "exchange_rate": 1,
+                "unit_price": 5000,
+                "adults": 5,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "sic age pricing, infant free": {
+        "quote": {
+            "unit_price": 1098.93,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 3296.8,
+            "tax_amount": 0.0,
+            "tax_breakdown": [],
+            "total_price": 3296.8,
+            "uses_age_pricing": true,
+            "adult_unit_price": 1237.6,
+            "child_unit_price": 821.6
+        },
+        "booking": {
+            "subtotal_amount": "3296.80",
+            "tax_amount": "0.00",
+            "tax_breakdown": [],
+            "total_amount": "3284.30",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "sic",
+                "booking_type": "full",
+                "unit_price": 1098.93,
+                "selected_service_mode": "sic",
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 1,
+                "infants": 1
+            }
+        }
+    },
+    "sic only infants and children": {
+        "quote": {
+            "unit_price": 821.6,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 821.6,
+            "tax_amount": 0.0,
+            "tax_breakdown": [],
+            "total_price": 821.6,
+            "uses_age_pricing": true,
+            "adult_unit_price": 1237.6,
+            "child_unit_price": 821.6
+        },
+        "booking": {
+            "subtotal_amount": "821.60",
+            "tax_amount": "0.00",
+            "tax_breakdown": [],
+            "total_amount": "809.10",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "sic",
+                "booking_type": "full",
+                "unit_price": 821.6,
+                "selected_service_mode": "sic",
+                "exchange_rate": 1,
+                "adults": 0,
+                "children": 1,
+                "infants": 1
+            }
+        }
+    },
+    "sic route flat price": {
+        "quote": {
+            "unit_price": 1092.0,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 3276.0,
+            "tax_amount": 245.7,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 163.8
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 81.9
+                }
+            ],
+            "total_price": 3521.7
+        },
+        "booking": {
+            "subtotal_amount": "3276.00",
+            "tax_amount": "245.70",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5,
+                    "amount": 163.8
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 81.9
+                }
+            ],
+            "total_amount": "3509.20",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 1092,
+                "selected_service_mode": "sic",
+                "route_index": 0,
+                "route_title": "Route 1000",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [],
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 1,
+                "infants": 0
+            }
+        }
+    },
+    "sic route age price with spots": {
+        "quote": {
+            "unit_price": 1494.16,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 4482.48,
+            "tax_amount": 336.18,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "CGST",
+                    "percentage": 2.5,
+                    "amount": 112.06
+                },
+                {
+                    "tax_id": 1,
+                    "name": "SGST",
+                    "percentage": 2.5,
+                    "amount": 112.06
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 112.06
+                }
+            ],
+            "total_price": 4818.66,
+            "uses_age_pricing": true,
+            "adult_unit_price": 1335.94,
+            "child_unit_price": 693.97
+        },
+        "booking": {
+            "subtotal_amount": "4482.48",
+            "tax_amount": "336.18",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "CGST",
+                    "percentage": 2.5,
+                    "amount": 112.06
+                },
+                {
+                    "tax_id": 1,
+                    "name": "SGST",
+                    "percentage": 2.5,
+                    "amount": 112.06
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 112.06
+                }
+            ],
+            "total_amount": "4806.16",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 1494.16,
+                "selected_service_mode": "sic",
+                "route_index": 1,
+                "route_title": "Route 1234.56",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [
+                    "Coral Island",
+                    "Big Buddha"
+                ],
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 1,
+                "infants": 0
+            }
+        }
+    },
+    "sic flat price with spots": {
+        "quote": {
+            "unit_price": 1364.22,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 4092.66,
+            "tax_amount": 306.95,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "IGST",
+                    "percentage": 5.0,
+                    "amount": 204.63
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 102.32
+                }
+            ],
+            "total_price": 4399.61
+        },
+        "booking": {
+            "subtotal_amount": "4092.66",
+            "tax_amount": "306.95",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "IGST",
+                    "percentage": 5,
+                    "amount": 204.63
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 102.32
+                }
+            ],
+            "total_amount": "4387.11",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 1364.22,
+                "selected_service_mode": "sic",
+                "route_index": 0,
+                "route_title": "Route 1000",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [
+                    "Coral Island"
+                ],
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 1,
+                "infants": 0
+            }
+        }
+    },
+    "sic spots without age split": {
+        "quote": {
+            "unit_price": 1191.99,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 2383.98,
+            "tax_amount": 178.8,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 119.2
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 59.6
+                }
+            ],
+            "total_price": 2562.78
+        },
+        "booking": {
+            "subtotal_amount": "2383.98",
+            "tax_amount": "178.80",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5,
+                    "amount": 119.2
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 59.6
+                }
+            ],
+            "total_amount": "2550.28",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 1191.99,
+                "selected_service_mode": "sic",
+                "route_index": 0,
+                "route_title": "Route 1000",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [
+                    "Big Buddha"
+                ],
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "sic unknown route": {
+        "quote": {
+            "unit_price": 1092.0,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 2184.0,
+            "tax_amount": 163.8,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 109.2
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 54.6
+                }
+            ],
+            "total_price": 2347.8
+        },
+        "errors": {
+            "activity_route_index": [
+                "Please select a route for this activity."
+            ]
+        }
+    },
+    "sic ignores vehicles": {
+        "quote": {
+            "unit_price": 1092.0,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 2184.0,
+            "tax_amount": 163.8,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 109.2
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 54.6
+                }
+            ],
+            "total_price": 2347.8
+        },
+        "booking": {
+            "subtotal_amount": "2184.00",
+            "tax_amount": "163.80",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5,
+                    "amount": 109.2
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 54.6
+                }
+            ],
+            "total_amount": "2335.30",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 1092,
+                "selected_service_mode": "sic",
+                "route_index": 0,
+                "route_title": "Route 1000",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [],
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "pvt flat price, mixed vehicles": {
+        "quote": {
+            "unit_price": 884.0,
+            "vehicle_surcharge": 7046.52,
+            "subtotal": 11466.52,
+            "tax_amount": 859.99,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 573.33
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 286.66
+                }
+            ],
+            "total_price": 12326.51
+        },
+        "booking": {
+            "subtotal_amount": "11466.52",
+            "tax_amount": "859.99",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5,
+                    "amount": 573.33
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 286.66
+                }
+            ],
+            "total_amount": "12314.01",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 884,
+                "selected_service_mode": "pvt",
+                "route_index": 0,
+                "route_title": "Route 800",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [],
+                "vehicle_selection": {
+                    "1": 2,
+                    "2": 1
+                },
+                "vehicle_mix_label": "2 x Sedan - Sedan One, 1 x Van - Van One",
+                "vehicle_id": 1,
+                "vehicle_name": "2 x Sedan - Sedan One, 1 x Van - Van One",
+                "vehicle_type": "Mixed fleet",
+                "vehicle_capacity": 15,
+                "exchange_rate": 1,
+                "adults": 4,
+                "children": 1,
+                "infants": 0
+            }
+        }
+    },
+    "pvt age price, vehicle id and quantity": {
+        "quote": {
+            "unit_price": 1204.21,
+            "vehicle_surcharge": 6238.96,
+            "subtotal": 9851.59,
+            "tax_amount": 738.87,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 492.58
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 246.29
+                }
+            ],
+            "total_price": 10590.46,
+            "uses_age_pricing": true,
+            "adult_unit_price": 988.0,
+            "child_unit_price": 520.0
+        },
+        "booking": {
+            "subtotal_amount": "9851.59",
+            "tax_amount": "738.87",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5,
+                    "amount": 492.58
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 246.29
+                }
+            ],
+            "total_amount": "10577.96",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 1204.21,
+                "selected_service_mode": "pvt",
+                "route_index": 1,
+                "route_title": "Route 900",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [
+                    "Coral Island",
+                    "Big Buddha"
+                ],
+                "vehicle_selection": {
+                    "2": 2
+                },
+                "vehicle_mix_label": "2 x Van - Van One",
+                "vehicle_id": 2,
+                "vehicle_name": "2 x Van - Van One",
+                "vehicle_type": "Van",
+                "vehicle_capacity": 18,
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 1,
+                "infants": 0,
+                "activity_vehicle_qty": 2
+            }
+        }
+    },
+    "pvt zero quantities fall back to vehicle id": {
+        "quote": {
+            "unit_price": 884.0,
+            "vehicle_surcharge": 1963.52,
+            "subtotal": 2847.52,
+            "tax_amount": 213.57,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 142.38
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 71.19
+                }
+            ],
+            "total_price": 3061.09
+        },
+        "booking": {
+            "subtotal_amount": "2847.52",
+            "tax_amount": "213.57",
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5,
+                    "amount": 142.38
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 71.19
+                }
+            ],
+            "total_amount": "3048.59",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "full",
+                "unit_price": 884,
+                "selected_service_mode": "pvt",
+                "route_index": 0,
+                "route_title": "Route 800",
+                "route_from": "Hotel",
+                "route_to": "Pier",
+                "selected_spots": [],
+                "vehicle_selection": {
+                    "1": 1
+                },
+                "vehicle_mix_label": "1 x Sedan - Sedan One",
+                "vehicle_id": 1,
+                "vehicle_name": "1 x Sedan - Sedan One",
+                "vehicle_type": "Sedan",
+                "vehicle_capacity": 3,
+                "exchange_rate": 1,
+                "adults": 1,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    },
+    "pvt without vehicle": {
+        "quote": {
+            "unit_price": 884.0,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 1768.0,
+            "tax_amount": 132.6,
+            "tax_breakdown": [
+                {
+                    "tax_id": 1,
+                    "name": "GST",
+                    "percentage": 5.0,
+                    "amount": 88.4
+                },
+                {
+                    "tax_id": 2,
+                    "name": "TCS",
+                    "percentage": 2.5,
+                    "amount": 44.2
+                }
+            ],
+            "total_price": 1900.6
+        },
+        "errors": {
+            "activity_vehicle_selection": [
+                "Please select at least one vehicle for your activity booking."
+            ]
+        }
+    },
+    "ticket only, no tax": {
+        "quote": {
+            "unit_price": 473.77,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 947.54,
+            "tax_amount": 0.0,
+            "tax_breakdown": [],
+            "total_price": 947.54
+        },
+        "booking": {
+            "subtotal_amount": "947.54",
+            "tax_amount": "0.00",
+            "tax_breakdown": [],
+            "total_amount": "935.04",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "both",
+                "booking_type": "ticket_only",
+                "unit_price": 473.77,
+                "exchange_rate": 1,
+                "adults": 2,
+                "children": 0,
+                "infants": 1
+            }
+        }
+    },
+    "defaults": {
+        "quote": {
+            "unit_price": 1237.6,
+            "vehicle_surcharge": 0.0,
+            "subtotal": 1237.6,
+            "tax_amount": 0.0,
+            "tax_breakdown": [],
+            "total_price": 1237.6,
+            "uses_age_pricing": true,
+            "adult_unit_price": 1237.6,
+            "child_unit_price": 821.6
+        },
+        "booking": {
+            "subtotal_amount": "1237.60",
+            "tax_amount": "0.00",
+            "tax_breakdown": [],
+            "total_amount": "1225.10",
+            "base_price": "900.00",
+            "admin_commission": "100.00",
+            "discount": "10.00",
+            "activity_meta": {
+                "mode": "sic",
+                "booking_type": "full",
+                "unit_price": 1237.6,
+                "selected_service_mode": "sic",
+                "exchange_rate": 1,
+                "adults": 1,
+                "children": 0,
+                "infants": 0
+            }
+        }
+    }
+}
