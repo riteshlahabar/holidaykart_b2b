@@ -1,6 +1,8 @@
 # Changelog
 
 ## 24/12/2026
+- Fixed: on the live server every image in `public/uploads`, also the logo, was blocked (403). Its `.htaccess` now uses
+  rewrite rules, which LiteSpeed follows. Upload `public/uploads/.htaccess` to the server.
 - The project is in git, on this computer only.
 - User's decisions: Razorpay only, no wallet or credit. Admin sets the car price, and it is included in the package price.
 - Vendors can no longer cancel a booking, until the user decides the rule.

@@ -47,6 +47,7 @@ or `db:wipe` on the live site. After every change in `.env`, run `config:cache` 
 - Folders 755, files 644, `.env` 600.
 - PHP must be able to write in `storage`, `bootstrap/cache` and `public/uploads`. Do not use 777.
 - Check that the hidden files `public/.htaccess` and `public/uploads/.htaccess` were uploaded.
+- Then open one image from `public/uploads` in the browser. It must show, not give 403.
 
 ## 5. Cron jobs
 Add both in cPanel > Cron Jobs, every minute (`* * * * *`). Use the PHP 8.3 path of your server.
