@@ -42,6 +42,7 @@ class SignupTest extends VendorTestCase
         $this->assertNull($vendor->approved_at);
         $this->assertNull($vendor->rejection_reason);
         $this->assertNull($vendor->logo_path);
+        $this->assertSame('0.00', $vendor->discount_percent);
         $this->assertFalse($vendor->isFillable('status'));
         $this->assertFalse($vendor->isFillable('is_active'));
     }

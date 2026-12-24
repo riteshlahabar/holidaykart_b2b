@@ -5,7 +5,8 @@
 - Vendors can no longer cancel a booking, until the user decides the rule.
 - Customer emails and WhatsApp messages show the vendor's business name instead of Holiday Kart.
 - Admin lists: Active/Inactive toggle, export and import in CSV, XLSX and XLS. New package: `phpoffice/phpspreadsheet`.
-- New migration `2026_12_24_100000`: run `php artisan migrate` on every copy of the database.
+- Vendor discount: admin sets a % per vendor. The vendor pays less; the PDF shows the full price.
+- New migrations `2026_12_24_100000` and `2026_12_24_110000`: run `php artisan migrate` on every copy of the database.
 
 ## 19/12/2026 - first build
 - Cloned B2C into modules; removed the customer login and the `customers` table.

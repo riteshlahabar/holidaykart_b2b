@@ -60,6 +60,7 @@ class FulfillPaymentSession
                 'payment_method' => 'razor_pay',
                 'payment_transaction_id' => $session->razorpay_payment_id,
                 'payment_session_id' => $session->id,
+                'b2b_discount_percent' => $payload['discount_percent'] ?? 0,
             ],
         );
 

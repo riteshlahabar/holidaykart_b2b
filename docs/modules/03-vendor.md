@@ -21,6 +21,7 @@ documents.
 - Address*, Area/Locality*, City/Village*, Landmark, District*, State*, Pincode*
 
 The admin form has the same fields, except no password, and documents are not required.
+It also has the vendor discount %, see [Pricing](06-pricing.md).
 
 ## Status
 Pending -> Approved or Rejected (reason required). A rejected vendor can correct and resubmit.

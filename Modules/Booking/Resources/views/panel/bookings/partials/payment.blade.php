@@ -16,6 +16,11 @@
         @if($booking->isShownInAnotherCurrency())
             <div class="d-flex justify-content-between mt-1"><small class="text-muted">On the customer's PDF</small><small>{{ $booking->customerTotal() }}</small></div>
         @endif
+        @php $charge = $booking->charge(); @endphp
+        @if($charge->percent > 0)
+            <div class="d-flex justify-content-between mt-2"><span class="text-muted">Your discount ({{ $charge->percent }}%)</span><span>- {{ $booking->money($charge->price - $charge->payable) }}</span></div>
+            <div class="d-flex justify-content-between mt-1"><strong>You pay</strong><strong>{{ $booking->money($charge->payable) }}</strong></div>
+        @endif
         <hr>
         <div class="d-flex justify-content-between mb-2"><span class="text-muted">Status</span><span class="badge bg-{{ $booking->paymentStatus() === 'Paid' ? 'success' : 'warning' }}">{{ $booking->paymentStatus() }}</span></div>
         @if($record->payment_method)

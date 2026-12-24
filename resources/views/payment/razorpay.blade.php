@@ -12,6 +12,10 @@
                     <p class="text-muted mb-4">Please do not refresh this page while payment is in progress.</p>
 
                     <div class="mb-4 p-3 bg-light rounded-3">
+                        @if(($session->cart_payload['discount_percent'] ?? 0) > 0)
+                            <div class="d-flex justify-content-between small"><span class="text-muted">Price</span><span>₹{{ number_format((float) $session->cart_payload['price_inr'], 2) }}</span></div>
+                            <div class="d-flex justify-content-between small border-bottom pb-2 mb-2"><span class="text-muted">Your discount ({{ (float) $session->cart_payload['discount_percent'] }}%)</span><span>- ₹{{ number_format($session->cart_payload['price_inr'] - (float) $session->amount, 2) }}</span></div>
+                        @endif
                         <div class="small text-muted">Amount payable</div>
                         <div class="fs-3 fw-bold text-dark">₹{{ number_format((float) $session->amount, 2) }}</div>
                         @if(!empty($session->cart_payload['title']))

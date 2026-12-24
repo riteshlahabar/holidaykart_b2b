@@ -14,11 +14,16 @@ class B2bVendor extends Authenticatable
 {
     use Notifiable;
 
-    /** status, is_active, rejection_reason and approved_at are set only by the approval actions. */
+    /**
+     * status, is_active, rejection_reason and approved_at are set only by the approval actions.
+     * discount_percent is accepted only by the admin form requests.
+     */
     protected $fillable = [
         'business_name', 'name', 'email', 'phone', 'password', 'pan_number', 'gst_number', 'logo_path',
-        'address', 'area', 'city', 'landmark', 'district', 'state', 'pincode',
+        'address', 'area', 'city', 'landmark', 'district', 'state', 'pincode', 'discount_percent',
     ];
+
+    protected $attributes = ['discount_percent' => 0];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -29,6 +34,7 @@ class B2bVendor extends Authenticatable
             'status' => VendorStatus::class,
             'is_active' => 'boolean',
             'approved_at' => 'datetime',
+            'discount_percent' => 'decimal:2',
         ];
     }
 

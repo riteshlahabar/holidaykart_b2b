@@ -7,6 +7,7 @@
     $details = [
         'Business name' => $vendor->business_name, 'Contact person' => $vendor->name, 'Mobile' => $vendor->phone,
         'Email' => $vendor->email, 'PAN' => $vendor->pan_number, 'GST number' => $vendor->gst_number,
+        'Vendor discount' => (float) $vendor->discount_percent.'%',
         'Address' => $vendor->address, 'Area/Locality' => $vendor->area, 'City/Village' => $vendor->city,
         'Landmark' => $vendor->landmark, 'District' => $vendor->district, 'State' => $vendor->state, 'Pincode' => $vendor->pincode,
         'Joined' => $vendor->created_at->timezone('Asia/Kolkata')->format('d/m/Y H:i'),

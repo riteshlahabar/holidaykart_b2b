@@ -21,6 +21,7 @@ class ProfileTest extends VendorTestCase
         $fresh = $vendor->fresh();
         $this->assertSame(['Asha Tours', 'raj@example.test', 'ABCDE1234F'], [$fresh->business_name, $fresh->email, $fresh->pan_number]);
         $this->assertTrue($fresh->is_active);
+        $this->assertSame('0.00', $fresh->discount_percent);
         $this->get(route('agent.profile.edit'))->assertSee(asset($fresh->logo_path));
     }
 

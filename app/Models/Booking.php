@@ -12,6 +12,7 @@ class Booking extends Model
 
     protected $fillable = [
         'b2b_vendor_id',
+        'b2b_discount_percent',
         'booking_id',
         'customer_name',
         'email',

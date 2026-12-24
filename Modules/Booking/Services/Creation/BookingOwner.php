@@ -15,10 +15,12 @@ final class BookingOwner
      */
     public function assign(array $data): array
     {
-        $vendorId = $this->auth->guard('agent')->id();
+        $vendor = $this->auth->guard('agent')->user();
 
-        if ($vendorId !== null) {
-            $data['b2b_vendor_id'] = $vendorId;
+        if ($vendor !== null) {
+            $data['b2b_vendor_id'] = $vendor->getAuthIdentifier();
+            // A paid cart brings the percentage it was charged with.
+            $data['b2b_discount_percent'] ??= $vendor->discount_percent;
         }
 
         return $data;

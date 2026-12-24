@@ -8,6 +8,6 @@ class StoreVendorRequest extends VendorFormRequest
 {
     public function rules(): array
     {
-        return $this->detailRules() + $this->fileRules();
+        return $this->detailRules() + $this->discountRules() + $this->fileRules();
     }
 }

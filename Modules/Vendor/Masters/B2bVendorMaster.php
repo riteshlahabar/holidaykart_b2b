@@ -61,6 +61,7 @@ final class B2bVendorMaster extends Master
             Column::text('district', 'District'),
             Column::text('state', 'State'),
             Column::text('pincode', 'Pincode'),
+            Column::number('discount_percent', 'Vendor Discount %')->default(0),
             Column::info('status', 'Status'),
             Column::info('is_active', 'Active'),
             Column::info('created_at', 'Joined'),

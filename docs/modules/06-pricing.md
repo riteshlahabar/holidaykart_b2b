@@ -3,8 +3,15 @@ Status: Built with B2C prices
 
 - Prices, taxes, coupons and discounts work as in B2C. The server calculates them; a price from the
   browser is never used.
-- Vendor levels and markups are **not built**. They depend on open question 4 in the
-  [overview](../01-overview.md).
+
+## Vendor discount
+- Admin sets a discount % (0 to 99) on each vendor. A new vendor starts at 0. Vendors cannot change it.
+- The vendor pays the price after coupon, minus this %. Example: price 10,000 at 10%, the vendor pays 9,000.
+- The booking, the customer's PDF and messages keep the full price. The discount shows only on the payment
+  page and on the vendor's booking page.
+- Each booking keeps its % (`b2b_discount_percent`), so a later change does not touch it.
+- The calculation is only in `Modules/Payment/Support/VendorCharge`.
+- Admin sales and profit reports show the full price and do not subtract the vendor discount.
 
 ## Currency
 - Admin can type a rate in Settings > Currency Rates. Empty means the online rate.

@@ -67,6 +67,7 @@ class AdminVendorTest extends VendorTestCase
         $vendor = B2bVendor::sole();
         $this->assertTrue($vendor->canUsePanel());
         $this->assertNull($vendor->password);
+        $this->assertSame('12.50', $vendor->discount_percent);
         Mail::assertSent(SetPasswordMail::class, fn ($mail) => $mail->hasTo($vendor->email));
         $this->get(route('admin.b2b-vendors.show', $vendor))->assertOk()->assertSee('Asha Tours');
     }
@@ -90,6 +91,17 @@ class AdminVendorTest extends VendorTestCase
         $this->assertSame('asha@example.test', $vendor->fresh()->email);
         $this->assertTrue($vendor->fresh()->isApproved());
         $this->get(route('admin.b2b-vendors.document', [$vendor, $vendor->documents()->sole()]))->assertOk();
+    }
+
+    public function test_a_wrong_vendor_discount_is_refused(): void
+    {
+        $this->actingAs($this->admin());
+
+        foreach (['', '-1', '100', '5.555', 'ten'] as $percent) {
+            $this->post(route('admin.b2b-vendors.store'), $this->details(['discount_percent' => $percent]))
+                ->assertSessionHasErrors(['discount_percent' => 'Enter a discount from 0 to 99, with up to 2 decimals.']);
+        }
+        $this->assertSame(0, B2bVendor::count());
     }
 
     public function test_a_document_must_belong_to_the_vendor_in_the_address(): void

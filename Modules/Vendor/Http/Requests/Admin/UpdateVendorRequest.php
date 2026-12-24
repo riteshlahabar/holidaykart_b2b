@@ -8,6 +8,6 @@ class UpdateVendorRequest extends VendorFormRequest
 {
     public function rules(): array
     {
-        return $this->detailRules($this->route('b2b_vendor')) + $this->fileRules();
+        return $this->detailRules($this->route('b2b_vendor')) + $this->discountRules() + $this->fileRules();
     }
 }

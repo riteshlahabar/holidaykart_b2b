@@ -12,6 +12,7 @@ use Modules\Booking\Services\Cart\CheckoutContact;
 use Modules\Booking\Services\Cart\CheckoutLines;
 use Modules\Payment\Contracts\PaymentGateway;
 use Modules\Payment\Contracts\StartsCartPayment;
+use Modules\Payment\Support\VendorCharge;
 use Modules\Vendor\Models\B2bVendor;
 use Throwable;
 
@@ -54,7 +55,9 @@ class CheckoutCart
         try {
             $checkout = $this->lines->build($items, $input, $applied['coupon']->code ?? null, $coupon['discount'] ?? 0.0);
 
-            return $this->complete($vendor, $contact, $checkout['lines'], $checkout['payable_inr'], $coupon);
+            $charge = VendorCharge::of($checkout['payable_inr'], $vendor->discount_percent);
+
+            return $this->complete($vendor, $contact, $checkout['lines'], $charge, $coupon);
         } catch (Throwable $e) {
             $this->lines->discardDocuments();
 
@@ -72,13 +75,13 @@ class CheckoutCart
         }
     }
 
-    private function complete(B2bVendor $vendor, array $contact, array $lines, float $payable, ?array $coupon): CheckoutResult
+    private function complete(B2bVendor $vendor, array $contact, array $lines, VendorCharge $charge, ?array $coupon): CheckoutResult
     {
         $online = $this->gateway->isEnabled();
 
-        if ($online && $payable >= self::MINIMUM_CHARGE_INR) {
+        if ($online && $charge->payable >= self::MINIMUM_CHARGE_INR) {
             // The cart stays until the payment succeeds, so a cancelled payment can be tried again.
-            $uuid = $this->payments->start($vendor->id, $payable, $contact, $lines, $coupon);
+            $uuid = $this->payments->start($vendor->id, $charge, $contact, $lines, $coupon);
 
             return new CheckoutResult($contact['name'], $contact['email'], paymentUuid: $uuid);
         }

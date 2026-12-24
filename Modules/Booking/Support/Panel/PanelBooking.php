@@ -9,6 +9,7 @@ use App\Support\ExchangeRateService;
 use Carbon\CarbonInterface;
 use Modules\Booking\Support\TicketAccess;
 use Modules\Payment\Support\BookingPaymentState;
+use Modules\Payment\Support\VendorCharge;
 
 /**
  * One view of a booking for the vendor panel, whichever table it lives in.
@@ -120,6 +121,12 @@ abstract class PanelBooking
     public function paymentStatus(): string
     {
         return ucfirst((string) ($this->record->payment_status ?: 'Pending'));
+    }
+
+    /** The vendor's own discount on this booking. Never shown on the customer's PDF or messages. */
+    public function charge(): VendorCharge
+    {
+        return VendorCharge::of($this->total(), $this->record->b2b_discount_percent);
     }
 
     public function canBePaid(): bool

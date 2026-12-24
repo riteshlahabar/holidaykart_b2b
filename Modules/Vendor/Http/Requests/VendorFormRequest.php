@@ -56,6 +56,12 @@ abstract class VendorFormRequest extends FormRequest
         ];
     }
 
+    /** Only for the admin forms: vendors must never set their own discount. */
+    protected function discountRules(): array
+    {
+        return ['discount_percent' => ['required', 'numeric', 'decimal:0,2', 'between:0,99']];
+    }
+
     /**
      * @param  array<string, mixed>  $conditions  extra rule per DocumentType value; documents are optional otherwise
      * @return array<string, array<int, mixed>>
@@ -92,6 +98,7 @@ abstract class VendorFormRequest extends FormRequest
             'pan_number.regex' => 'Enter a valid PAN, for example ABCDE1234F.',
             'gst_number.regex' => 'Enter a valid 15-character GST number, for example 27ABCDE1234F1Z5.',
             'pincode.regex' => 'Enter a valid 6-digit pincode.',
+            'discount_percent.*' => 'Enter a discount from 0 to 99, with up to 2 decimals.',
             'logo.mimetypes' => 'Only PNG and JPEG photos are allowed.',
             'logo.extensions' => 'Only PNG and JPEG photos are allowed.',
             'logo.*' => 'The logo must be up to 2 MB and 3000 x 3000 pixels.',

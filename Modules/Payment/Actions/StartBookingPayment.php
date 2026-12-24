@@ -11,6 +11,7 @@ use Modules\Payment\Repositories\PaymentSessionRepository;
 use Modules\Payment\Services\InrConverter;
 use Modules\Payment\Support\BookingPaymentState;
 use Modules\Payment\Support\PaymentRejected;
+use Modules\Payment\Support\VendorCharge;
 
 /** "Pay now" for a booking that was made without payment. */
 class StartBookingPayment
@@ -73,14 +74,16 @@ class StartBookingPayment
             throw new PaymentRejected('This booking is cancelled, so it cannot be paid.');
         }
 
-        $amount = $this->inr->forBooking($booking, $attributes['cart_payload']['base_amount'], $attributes['cart_payload']['base_currency']);
+        $price = $this->inr->forBooking($booking, $attributes['cart_payload']['base_amount'], $attributes['cart_payload']['base_currency']);
+        $charge = VendorCharge::of($price, $booking->b2b_discount_percent);
+        $attributes['cart_payload'] += $charge->toPayload();
 
-        if ($amount < 1) {
+        if ($charge->payable < 1) {
             throw new PaymentRejected('Nothing to pay for this booking.');
         }
 
         // Reusing the open session stops one booking from being paid twice in two tabs.
-        return $this->sessions->pendingForBooking($vendorId, $column, $attributes[$column], $amount)
-            ?? $this->sessions->create($vendorId, $attributes + ['amount' => $amount]);
+        return $this->sessions->pendingForBooking($vendorId, $column, $attributes[$column], $charge->payable)
+            ?? $this->sessions->create($vendorId, $attributes + ['amount' => $charge->payable]);
     }
 }

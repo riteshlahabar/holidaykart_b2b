@@ -32,7 +32,7 @@ abstract class VendorTestCase extends TestCase
             'business_name' => 'Asha Tours', 'name' => 'Asha', 'phone' => '+91 98765 43210',
             'email' => 'Asha@Example.test', 'pan_number' => 'abcde1234f', 'gst_number' => '',
             'address' => '12 MG Road', 'area' => 'Camp', 'city' => 'Pune', 'landmark' => '',
-            'district' => 'Pune', 'state' => 'Maharashtra', 'pincode' => '411001',
+            'district' => 'Pune', 'state' => 'Maharashtra', 'pincode' => '411001', 'discount_percent' => '12.5',
         ];
     }
 

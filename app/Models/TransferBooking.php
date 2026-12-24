@@ -10,7 +10,7 @@ use Modules\Vendor\Models\B2bVendor;
 class TransferBooking extends Model
 {
     protected $fillable = [
-        'b2b_vendor_id',
+        'b2b_vendor_id', 'b2b_discount_percent',
         'booking_ref', 'transfer_route_id', 'quoted_price',
         'subtotal_amount', 'tax_amount', 'tax_breakdown',
         'display_currency_code', 'exchange_rate', 'source_currency_code', 'source_currency_symbol',
