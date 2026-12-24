@@ -3,6 +3,7 @@
 namespace Modules\Admin\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,7 @@ class AuthController extends Controller
     /** @throws ValidationException */
     public function login(LoginRequest $request): RedirectResponse
     {
-        if (! Auth::guard('web')->attempt($request->validated(), $request->boolean('remember'))) {
+        if (! Auth::guard('web')->attemptWhen($request->validated(), fn (User $user) => $user->isActive(), $request->boolean('remember'))) {
             throw ValidationException::withMessages(['email' => __('The provided credentials do not match our records.')]);
         }
 

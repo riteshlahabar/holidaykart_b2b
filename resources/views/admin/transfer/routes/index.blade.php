@@ -8,6 +8,7 @@
         <span>Routes shown on the transfer listing page</span>
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('admin.transfer-vehicles.create') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-car-front me-1"></i> Add Vehicle</a>
+            @include('admin.partials.master-tools', ['path' => 'transfer-routes'])
             <a href="{{ route('admin.transfer-routes.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Add Route</a>
         </div>
     </div>
@@ -45,7 +46,7 @@
                         {{ $item->dropoffSpot?->name ?? $item->dropoff_label ?? '—' }}
                     </td>
                     <td>{{ $item->sort_order }}</td>
-                    <td>{!! $item->is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-light text-dark">Hidden</span>' !!}</td>
+                    <td>@include('admin.partials.master-toggle', ['path' => 'transfer-routes', 'record' => $item, 'name' => $item->title])</td>
                     <td class="text-end pe-4">
                         <a href="{{ route('transfer.book', ['route' => $item->id]) }}" target="_blank" class="btn btn-sm btn-outline-secondary">Preview</a>
                         <a href="{{ route('admin.transfer-routes.edit', $item) }}" class="btn btn-sm btn-outline-primary">Edit</a>

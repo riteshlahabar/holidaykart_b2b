@@ -7,9 +7,12 @@
 <div class="card card-custom">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span>Vendors List</span>
-        <a href="{{ route('admin.vendors.create') }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-circle me-1"></i> Add Vendor
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'vendors'])
+            <a href="{{ route('admin.vendors.create') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle me-1"></i> Add Vendor
+            </a>
+        </div>
     </div>
     <div class="card-body">
         <div class="table-responsive">
@@ -54,13 +57,7 @@
                                 <span class="badge bg-secondary">{{ $vendor->packages_count }} Activities</span>
                             @endif
                         </td>
-                        <td>
-                            @if($vendor->is_active)
-                                <span class="badge bg-success">Active</span>
-                            @else
-                                <span class="badge bg-danger">Inactive</span>
-                            @endif
-                        </td>
+                        <td>@include('admin.partials.master-toggle', ['path' => 'vendors', 'record' => $vendor, 'name' => $vendor->name])</td>
                         <td>
                             <div class="d-flex gap-2">
                                 <a href="{{ route('admin.vendors.edit', $vendor) }}" class="btn btn-sm btn-outline-primary">

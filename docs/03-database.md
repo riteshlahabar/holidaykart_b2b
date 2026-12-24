@@ -33,4 +33,5 @@ upload or share it.
   instead of `customer_id`. Empty means an old B2C row.
 - Their `vendor_id` column means **supplier**, not B2B vendor.
 - `transfer_bookings.exchange_rate` is the rate at booking time.
+- `users.is_active` and `blog_categories.is_active` are for the toggles in their lists (24/12/2026).
 - The migration that removes `customers` cannot be undone. Back up first.

@@ -8,6 +8,7 @@
         <span>Predefined spots</span>
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('admin.transfer-vehicles.create') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-car-front me-1"></i> Add Vehicle</a>
+            @include('admin.partials.master-tools', ['path' => 'transfer-spots'])
             <a href="{{ route('admin.transfer-spots.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Add Spot</a>
         </div>
     </div>
@@ -21,7 +22,7 @@
                     <td><span class="badge bg-secondary">{{ ucfirst($spot->type) }}</span></td>
                     <td>{{ $spot->city ?? '—' }}</td>
                     <td>{{ $spot->sort_order }}</td>
-                    <td>{!! $spot->is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-light text-dark">Hidden</span>' !!}</td>
+                    <td>@include('admin.partials.master-toggle', ['path' => 'transfer-spots', 'record' => $spot, 'name' => $spot->name])</td>
                     <td class="text-end pe-4">
                         <a href="{{ route('admin.transfer-spots.edit', $spot) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                         <form action="{{ route('admin.transfer-spots.destroy', $spot) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this spot?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form>

@@ -11,6 +11,10 @@ class BlogCategory extends Model
         'slug',
     ];
 
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
     public function posts()
     {
         return $this->hasMany(BlogPost::class, 'category_id');

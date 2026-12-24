@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
@@ -15,6 +16,14 @@ class RoleMiddleware
 
         if ($user === null) {
             return redirect()->route('admin.login');
+        }
+
+        if (! $user->isActive()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('admin.login')->withErrors(['email' => 'This account is switched off. Please contact the admin.']);
         }
 
         abort_unless($this->hasOneOf($user, $roles), 403, 'Unauthorized action.');

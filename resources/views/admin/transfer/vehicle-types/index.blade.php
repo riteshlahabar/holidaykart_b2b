@@ -12,9 +12,12 @@
 <div class="card card-custom">
     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
         <span>All vehicle types</span>
-        <a href="{{ route('admin.transfer-vehicle-types.create') }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-circle me-1"></i> Add Vehicle Type
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'transfer-vehicle-types'])
+            <a href="{{ route('admin.transfer-vehicle-types.create') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle me-1"></i> Add Vehicle Type
+            </a>
+        </div>
     </div>
     <div class="table-responsive">
         <table class="table table-hover mb-0">
@@ -35,7 +38,7 @@
                     <td><code>{{ $t->slug }}</code></td>
                     <td>{{ $t->vehiclesCount() }}</td>
                     <td>{{ $t->sort_order }}</td>
-                    <td>{!! $t->is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-light text-dark">Inactive</span>' !!}</td>
+                    <td>@include('admin.partials.master-toggle', ['path' => 'transfer-vehicle-types', 'record' => $t, 'name' => $t->label])</td>
                     <td class="text-end pe-4">
                         <a href="{{ route('admin.transfer-vehicle-types.edit', $t) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                         <form action="{{ route('admin.transfer-vehicle-types.destroy', $t) }}" method="POST" class="d-inline"

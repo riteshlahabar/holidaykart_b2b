@@ -28,6 +28,22 @@ use Modules\Admin\Http\Controllers\TransferRouteController;
 use Modules\Admin\Http\Controllers\TransferSpotController;
 use Modules\Admin\Http\Controllers\TransferVehicleController;
 use Modules\Admin\Http\Controllers\TransferVehicleTypeController;
+use Modules\Admin\Masters\ActivityMaster;
+use Modules\Admin\Masters\BlogCategoryMaster;
+use Modules\Admin\Masters\BlogPostMaster;
+use Modules\Admin\Masters\CouponMaster;
+use Modules\Admin\Masters\DestinationMaster;
+use Modules\Admin\Masters\HotelMaster;
+use Modules\Admin\Masters\PackageMaster;
+use Modules\Admin\Masters\StaffMaster;
+use Modules\Admin\Masters\SupplierMaster;
+use Modules\Admin\Masters\TaxMaster;
+use Modules\Admin\Masters\TradingCountryMaster;
+use Modules\Admin\Masters\TransferRouteMaster;
+use Modules\Admin\Masters\TransferSpotMaster;
+use Modules\Admin\Masters\VehicleMaster;
+use Modules\Admin\Masters\VehicleTypeMaster;
+use Modules\Shared\MasterData\MasterRoutes;
 
 // Admin Authentication (Guest)
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
@@ -46,6 +62,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
         Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::post('/change-password', [ProfileController::class, 'changePassword'])->name('change-password')->middleware('throttle:10,1');
+
+        // Active/Inactive toggle, export and import of the lists below; each checks its own permission
+        MasterRoutes::register([
+            DestinationMaster::class, HotelMaster::class, PackageMaster::class, ActivityMaster::class, TradingCountryMaster::class, TaxMaster::class, CouponMaster::class,
+            TransferSpotMaster::class, TransferRouteMaster::class, VehicleTypeMaster::class, VehicleMaster::class, SupplierMaster::class, BlogPostMaster::class, BlogCategoryMaster::class,
+        ]);
 
         // Destinations CRUD
         Route::resource('destinations', DestinationController::class)->except(['show'])->middleware('permission:destinations');
@@ -140,6 +162,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Admin & Super Admin Only Roles (Staff Management CRUD)
     Route::group(['middleware' => ['role:admin,super_admin']], function () {
+        MasterRoutes::register([StaffMaster::class]);
         Route::resource('staff', StaffController::class)->except(['show']);
     });
 

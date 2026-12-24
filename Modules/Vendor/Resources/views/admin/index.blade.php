@@ -25,7 +25,10 @@
             <input type="search" name="search" value="{{ $filter->search }}" maxlength="100" class="form-control form-control-sm" placeholder="Name, email, mobile, PAN, GST, city" aria-label="Search vendors" style="min-width: 280px;">
             <button class="btn btn-outline-primary btn-sm" type="submit">Search</button>
         </form>
-        <a href="{{ route('admin.b2b-vendors.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Add Vendor</a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'b2b-vendors'])
+            <a href="{{ route('admin.b2b-vendors.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Add Vendor</a>
+        </div>
     </div>
     <div class="card-body">
         <div class="table-responsive">

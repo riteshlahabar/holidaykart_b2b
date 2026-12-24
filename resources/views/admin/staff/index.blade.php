@@ -6,9 +6,12 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="h5 mb-0 text-gray-800">Manage Staff Members & Permissions</h2>
-    <a href="{{ route('admin.staff.create') }}" class="btn btn-primary btn-sm">
-        <i class="bi bi-person-plus me-1"></i> Add Staff Member
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+        @include('admin.partials.master-tools', ['path' => 'staff'])
+        <a href="{{ route('admin.staff.create') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-person-plus me-1"></i> Add Staff Member
+        </a>
+    </div>
 </div>
 
 <div class="card card-custom">
@@ -22,6 +25,7 @@
                         <th>Role</th>
                         <th>Permissions</th>
                         <th>Joined</th>
+                        <th>Status</th>
                         <th class="text-end pe-4">Action</th>
                     </tr>
                 </thead>
@@ -43,6 +47,7 @@
                             @endif
                         </td>
                         <td>{{ $staff->created_at?->timezone('Asia/Kolkata')->format('d/m/Y') }}</td>
+                        <td>@include('admin.partials.master-toggle', ['path' => 'staff', 'record' => $staff, 'name' => $staff->name])</td>
                         <td class="text-end pe-4">
                             <div class="d-flex justify-content-end gap-2">
                                 <a href="{{ route('admin.staff.edit', $staff) }}" class="btn btn-sm btn-outline-primary">
@@ -60,7 +65,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center py-5 text-muted">No staff members found.</td>
+                        <td colspan="7" class="text-center py-5 text-muted">No staff members found.</td>
                     </tr>
                     @endforelse
                 </tbody>

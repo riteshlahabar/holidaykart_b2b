@@ -28,7 +28,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'permissions' => 'array',
+            'is_active' => 'boolean',
         ];
+    }
+
+    /** Only a stored "no" locks an account, so nobody is locked out before the column is migrated. */
+    public function isActive(): bool
+    {
+        return $this->is_active !== false;
     }
 
     public function isSuperAdmin(): bool

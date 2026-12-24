@@ -7,9 +7,12 @@
 <div class="card card-custom">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span>All Hotels</span>
-        <a href="{{ route('admin.hotels.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Add Hotel
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'hotels'])
+            <a href="{{ route('admin.hotels.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Add Hotel
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -51,11 +54,7 @@
                                     <span class="text-muted small ms-1">({{ $hotel->rating }})</span>
                                 </div>
                             </td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $hotel->status === 'published' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ ucfirst($hotel->status) }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'hotels', 'record' => $hotel, 'name' => $hotel->name])</td>
                             <td class="text-end pe-4">
                                 <div class="d-flex justify-content-end gap-2">
                                     <a href="{{ route('admin.hotels.edit', $hotel->id) }}" class="btn btn-outline-secondary btn-sm rounded-circle" title="Edit">

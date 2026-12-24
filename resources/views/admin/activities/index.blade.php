@@ -10,9 +10,12 @@
             <span class="fw-semibold">All Activities</span>
             <p class="text-muted small mb-0 mt-1">SIC (shared) and PVT (private with routes & add-ons)</p>
         </div>
-        <a href="{{ route('admin.activities.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Add Activity
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'activities'])
+            <a href="{{ route('admin.activities.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Add Activity
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -77,11 +80,7 @@
                                     <strong class="text-success">{{ $sym }} {{ number_format($activity->discount_price ?? $activity->price) }}</strong>
                                 @endif
                             </td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $activity->status === 'published' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ ucfirst($activity->status) }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'activities', 'record' => $activity, 'name' => $activity->title])</td>
                             <td class="text-end pe-4">
                                 <a href="{{ route('admin.activities.edit', $activity->id) }}" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-pencil"></i></a>
                                 <form action="{{ route('admin.activities.destroy', $activity->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this activity?');">

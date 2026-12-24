@@ -15,6 +15,7 @@
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('admin.transfer-vehicle-types.create') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-tag me-1"></i> Add Vehicle Type</a>
             <a href="{{ route('admin.transfer-vehicle-types.index') }}" class="btn btn-outline-secondary btn-sm">Manage types</a>
+            @include('admin.partials.master-tools', ['path' => 'transfer-vehicles'])
             <a href="{{ route('admin.transfer-vehicles.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Add Vehicle</a>
         </div>
     </div>
@@ -57,7 +58,7 @@
                             <button type="submit" class="btn btn-sm btn-outline-secondary" title="Save sort order"><i class="bi bi-check-lg"></i></button>
                         </form>
                     </td>
-                    <td>{!! $v->is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-light text-dark">Off</span>' !!}</td>
+                    <td>@include('admin.partials.master-toggle', ['path' => 'transfer-vehicles', 'record' => $v, 'name' => $v->name])</td>
                     <td class="text-end pe-4">
                         <a href="{{ route('admin.transfer-vehicles.edit', $v) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                         <form action="{{ route('admin.transfer-vehicles.destroy', $v) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this vehicle?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form>

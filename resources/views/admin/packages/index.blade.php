@@ -7,9 +7,12 @@
 <div class="card card-custom">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span>All Packages</span>
-        <a href="{{ route('admin.packages.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Add Package
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'packages'])
+            <a href="{{ route('admin.packages.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Add Package
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -60,11 +63,7 @@
                                     <span class="text-muted small">No</span>
                                 @endif
                             </td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $package->status === 'published' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ ucfirst($package->status) }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'packages', 'record' => $package, 'name' => $package->title])</td>
                             <td class="text-end pe-4">
                                 <div class="d-flex justify-content-end gap-2">
                                     <a href="{{ route('admin.packages.edit', $package->id) }}" class="btn btn-outline-secondary btn-sm rounded-circle" title="Edit">

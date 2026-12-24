@@ -7,9 +7,12 @@
 <div class="card card-custom">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span>All Destinations</span>
-        <a href="{{ route('admin.destinations.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Add Destination
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'destinations'])
+            <a href="{{ route('admin.destinations.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Add Destination
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -41,11 +44,7 @@
                                 <span class="text-muted small">/destinations/{{ $destination->slug }}</span>
                             </td>
                             <td>{{ $destination->country }}</td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $destination->status === 'published' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ ucfirst($destination->status) }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'destinations', 'record' => $destination, 'name' => $destination->name])</td>
                             <td>
                                 <!-- Fetch count of packages linked using a raw query or simple Eloquent count -->
                                 {{ \App\Models\TravelPackage::where('location', 'like', "%{$destination->name}%")->count() }} packages

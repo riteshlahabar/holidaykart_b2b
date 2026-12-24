@@ -58,9 +58,12 @@
             <span class="fw-semibold">Tax Rates</span>
             <p class="text-muted small mb-0 mt-1">Create tax rates here, then assign them to packages, activities, transfers, or customize packages.</p>
         </div>
-        <a href="{{ route('admin.taxes.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Add Tax
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'taxes'])
+            <a href="{{ route('admin.taxes.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Add Tax
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -90,11 +93,7 @@
                                     <span class="text-muted small">—</span>
                                 @endif
                             </td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $tax->is_active ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ $tax->is_active ? 'Active' : 'Inactive' }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'taxes', 'record' => $tax, 'name' => $tax->name])</td>
                             <td class="text-end pe-4">
                                 <div class="d-flex justify-content-end gap-2">
                                     <a href="{{ route('admin.taxes.edit', $tax) }}" class="btn btn-outline-secondary btn-sm rounded-circle" title="Edit">

@@ -7,9 +7,12 @@
 <div class="card card-custom">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span>All Articles</span>
-        <a href="{{ route('admin.blog.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Write Post
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'blog'])
+            <a href="{{ route('admin.blog.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Write Post
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -47,11 +50,7 @@
                                 </span>
                             </td>
                             <td>{{ $post->author->name ?? 'N/A' }}</td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $post->status === 'published' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ ucfirst($post->status) }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'blog', 'record' => $post, 'name' => $post->title])</td>
                             <td class="text-muted small">
                                 {{ $post->publish_at ? $post->publish_at->format('d/m/Y') : 'Not Published' }}
                             </td>

@@ -10,9 +10,12 @@
             <span class="fw-semibold">Countries You Trade In</span>
             <p class="text-muted small mb-0 mt-1">Attach a currency to each country. Packages and activities use this for pricing symbols.</p>
         </div>
-        <a href="{{ route('admin.trading-countries.create') }}" class="btn btn-primary btn-sm rounded-pill">
-            <i class="bi bi-plus-circle me-1"></i> Add Country
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            @include('admin.partials.master-tools', ['path' => 'trading-countries'])
+            <a href="{{ route('admin.trading-countries.create') }}" class="btn btn-primary btn-sm rounded-pill">
+                <i class="bi bi-plus-circle me-1"></i> Add Country
+            </a>
+        </div>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -36,11 +39,7 @@
                             <td>
                                 <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2">{{ $country->currency_symbol }}</span>
                             </td>
-                            <td>
-                                <span class="badge py-1.5 px-3 rounded-pill {{ $country->is_active ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">
-                                    {{ $country->is_active ? 'Active' : 'Inactive' }}
-                                </span>
-                            </td>
+                            <td>@include('admin.partials.master-toggle', ['path' => 'trading-countries', 'record' => $country, 'name' => $country->name])</td>
                             <td class="text-end pe-4">
                                 <div class="d-flex justify-content-end gap-2">
                                     <a href="{{ route('admin.trading-countries.edit', $country) }}" class="btn btn-outline-secondary btn-sm rounded-circle" title="Edit">

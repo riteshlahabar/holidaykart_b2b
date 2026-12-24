@@ -12,7 +12,7 @@ final class BlogRepository
 {
     public function search(?string $keyword, ?string $categorySlug): LengthAwarePaginator
     {
-        $category = filled($categorySlug) ? BlogCategory::query()->where('slug', $categorySlug)->first() : null;
+        $category = filled($categorySlug) ? BlogCategory::query()->where('is_active', true)->where('slug', $categorySlug)->first() : null;
 
         return $this->live()
             ->when($category, fn (Builder $query) => $query->where('category_id', $category->id))
@@ -41,6 +41,7 @@ final class BlogRepository
     public function categories(): Collection
     {
         return BlogCategory::query()
+            ->where('is_active', true)
             ->withCount(['posts' => fn (Builder $query) => $query->where('status', 'published')])
             ->get();
     }

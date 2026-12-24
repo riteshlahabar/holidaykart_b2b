@@ -53,7 +53,7 @@ The user's global rules (`~/.claude/CLAUDE.md`) also apply. Where this file diff
 - Delete is guarded: a record in use is refused with a message to switch it off instead.
 - Highlighted header, server-side pagination, sortable columns, search.
 - Import and export in CSV, XLSX and XLS.
-- The cloned admin lists do not yet have import/export and toggles everywhere. Waiting for the user's decision.
+- Toggle, export and import come from `Modules/Shared/MasterData`; a new list needs one definition class.
 - Exceptions: wallet ledger entries are never edited or deleted (post a reversal);
   bookings are cancelled, not deleted.
 
