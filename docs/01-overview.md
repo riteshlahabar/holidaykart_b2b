@@ -70,7 +70,7 @@ Also asked, answered (24/12/2026):
 ## Main flow
 1. Vendor signs up with documents; status is Pending. Or admin adds the vendor; status is Approved.
 2. Admin checks the documents of a sign-up, then approves or rejects with a reason.
-3. Approved vendor logs in and sees all functions with B2C prices.
+3. Approved vendor logs in and sees all functions with B2C prices. The vendor's discount % comes off at payment.
 4. Customer visits the vendor's office. Vendor enters the customer's details and books, same flow as B2C.
 5. Vendor pays by Razorpay. The booking is then Confirmed and Paid automatically.
 6. The PDF with the vendor's logo is ready. Vendor gives it to the customer.

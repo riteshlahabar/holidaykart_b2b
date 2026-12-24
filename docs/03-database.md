@@ -16,7 +16,7 @@ upload or share it.
 |---|---|
 | Packages, destinations, hotels, routes, spots, vehicles, taxes, countries, media, coupons | Keep |
 | `customers` | Remove. First drop the foreign keys from `bookings`, `transfer_bookings` and `coupon_usages` |
-| `bookings`, `transfer_bookings`, `payment_sessions`, `coupon_usages`, `inquiries` | Keep the tables. Open: remove the old rows (suggested) |
+| `bookings`, `transfer_bookings`, `payment_sessions`, `coupon_usages`, `inquiries` | Keep the tables. Remove finished old customer bookings and their payment records, after a backup and the user's yes on the counts. Never remove travel packages |
 | `sessions`, `cache`, `jobs`, `password_reset_tokens` | Empty |
 | `smtp_settings` | Replace with the B2B domain's email. The old password is encrypted with the online `APP_KEY` |
 | `settings` | Review: replace the online site's URLs, keys and contact details |
@@ -34,4 +34,6 @@ upload or share it.
 - Their `vendor_id` column means **supplier**, not B2B vendor.
 - `transfer_bookings.exchange_rate` is the rate at booking time.
 - `users.is_active` and `blog_categories.is_active` are for the toggles in their lists (24/12/2026).
+- `b2b_vendors.discount_percent` is the vendor's discount. `bookings` and `transfer_bookings` keep the % of
+  that booking in `b2b_discount_percent` (24/12/2026).
 - The migration that removes `customers` cannot be undone. Back up first.

@@ -1,5 +1,5 @@
 # Pricing
-Status: Built with B2C prices
+Status: Built with B2C prices and a discount % per vendor
 
 - Prices, taxes, coupons and discounts work as in B2C. The server calculates them; a price from the
   browser is never used.
