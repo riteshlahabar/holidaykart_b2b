@@ -1,5 +1,9 @@
 # Changelog
 
+## 24/12/2026
+- The project is in git, on this computer only.
+- Vendors can no longer cancel a booking, until the user decides the rule.
+
 ## 19/12/2026 - first build
 - Cloned B2C into modules; removed the customer login and the `customers` table.
 - Added vendor sign-up, approval, add vendor by admin, and the vendor panel in Cuba design.

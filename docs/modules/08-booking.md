@@ -14,10 +14,10 @@ and package requests.
 ## Vendor panel (`/agent/...`, Cuba design)
 Dashboard, New Booking (opens the front view), My Bookings, Inquiries, Reports, Profile & Documents.
 
-- The vendor edits customer details, cancels, and adds driver name, phone, car number and pickup point,
+- The vendor edits customer details and adds driver name, phone, car number and pickup point,
   then sends the driver details to the customer on WhatsApp.
 - Every query is limited to the logged-in vendor. Another vendor's booking gives 404.
-- Bookings are cancelled, never deleted.
+- The vendor cannot cancel a booking, until the user decides the rule (24/12/2026). Bookings are never deleted.
 
 ## PDF
 Only for a paid booking that is not cancelled (`TicketAccess`). The custom package draft PDF is a quotation and needs no payment.

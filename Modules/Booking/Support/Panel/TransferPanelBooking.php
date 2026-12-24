@@ -55,11 +55,6 @@ final class TransferPanelBooking extends PanelBooking
         return $this->record->status;
     }
 
-    public function cancelledAttributes(): array
-    {
-        return ['status' => 'cancelled'];
-    }
-
     public function total(): float
     {
         return (float) $this->record->quoted_price;

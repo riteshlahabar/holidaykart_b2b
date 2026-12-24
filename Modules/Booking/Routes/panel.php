@@ -17,7 +17,6 @@ Route::prefix('/bookings/{type}/{id}')->name('bookings.')
     ->group(function () {
         Route::get('/', [BookingController::class, 'show'])->name('show');
         Route::put('/', [BookingController::class, 'update'])->name('update');
-        Route::patch('/cancel', [BookingController::class, 'cancel'])->name('cancel');
         Route::put('/driver', [DriverController::class, 'update'])->name('driver');
         Route::post('/driver/send', [DriverController::class, 'send'])->middleware('throttle:10,1')->name('driver.send');
         Route::get('/documents/{document}', [DocumentController::class, 'show'])

@@ -76,23 +76,27 @@ class BookingChangeTest extends PanelTestCase
             ->assertSessionHasErrors('travel_date');
     }
 
-    public function test_cancel_changes_only_the_status_and_then_locks_the_booking(): void
+    public function test_vendor_cannot_cancel_a_booking(): void
     {
         $vendor = $this->actingAsAgent();
-        $package = $this->packageBooking($vendor, ['payment_status' => 'Paid']);
+        $package = $this->packageBooking($vendor);
         $transfer = $this->transferBooking($vendor);
 
-        $this->patch(route('agent.bookings.cancel', ['package', $package->id]))->assertSessionHas('success');
-        $this->patch(route('agent.bookings.cancel', ['transfer', $transfer->id]))->assertSessionHas('success');
+        foreach (['package' => $package, 'transfer' => $transfer] as $type => $booking) {
+            $this->get(route('agent.bookings.show', [$type, $booking->id]))->assertOk()->assertDontSee('Cancel Booking');
+            $this->patch("/agent/bookings/{$type}/{$booking->id}/cancel")->assertNotFound();
+        }
 
-        $this->assertSame(['Cancelled', 'Paid'], [$package->fresh()->booking_status, $package->fresh()->payment_status]);
-        $this->assertSame('cancelled', $transfer->fresh()->status);
+        $this->assertSame(['Pending', 'pending'], [$package->fresh()->booking_status, $transfer->fresh()->status]);
+    }
 
-        $this->patch(route('agent.bookings.cancel', ['package', $package->id]))->assertSessionHas('error');
+    public function test_a_cancelled_booking_is_locked(): void
+    {
+        $package = $this->packageBooking($this->actingAsAgent(), ['booking_status' => 'Cancelled']);
+
         $this->put(route('agent.bookings.update', ['package', $package->id]), $this->customerForm())->assertSessionHas('error');
         $this->put(route('agent.bookings.driver', ['package', $package->id]), ['driver_name' => 'X'])->assertSessionHas('error');
         $this->assertSame('Asha Patil', $package->fresh()->customer_name);
-        $this->get(route('agent.bookings.show', ['package', $package->id]))->assertOk()->assertDontSee('Cancel Booking');
     }
 
     public function test_documents_are_served_only_for_whitelisted_fields(): void

@@ -52,7 +52,7 @@ Asked on 19/12/2026, and again after the build.
 | 5 | Which price does the customer's PDF show? | Vendor's selling price | Go-live | Vendor's selling price (24/12/2026). Not built yet |
 | 6 | Can the vendor give the PDF before paying Holiday Kart? | Only after payment | - | No. The PDF is made after payment (19/12/2026) |
 | 7 | Who arranges and pays for the car: vendor or Holiday Kart's supplier? | - | Go-live | User will tell later (24/12/2026) |
-| 8 | Until what time can the vendor cancel? | - | Go-live | User will tell later; no cancel until then (24/12/2026). Not built yet |
+| 8 | Until what time can the vendor cancel? | - | Go-live | User will tell later; no cancel until then (24/12/2026). Built |
 
 Until answered, behaviour stays as in B2C.
 
@@ -75,7 +75,7 @@ Also asked, answered (24/12/2026), not built yet:
 5. Vendor pays by Razorpay. The booking is then Confirmed and Paid automatically.
 6. The PDF with the vendor's logo is ready. Vendor gives it to the customer.
 7. The booking appears in the admin panel, view only.
-8. Vendor handles the rest: changes, cancellation, driver and vehicle details.
+8. Vendor handles the rest: changes, driver and vehicle details. No cancellation for now.
 
 ## B2C functions in B2B
 | B2C function | B2B | Module |

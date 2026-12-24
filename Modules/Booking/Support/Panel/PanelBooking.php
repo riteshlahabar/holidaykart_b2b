@@ -47,9 +47,6 @@ abstract class PanelBooking
 
     abstract public function rawStatus(): ?string;
 
-    /** @return array<string, string> column values that mark this booking as cancelled */
-    abstract public function cancelledAttributes(): array;
-
     abstract public function total(): float;
 
     abstract public function currencyCode(): string;
@@ -160,7 +157,7 @@ abstract class PanelBooking
         return BookingStatusLabel::key($this->rawStatus()) === 'cancelled';
     }
 
-    /** A cancelled or completed trip is history: no edits, driver changes or cancellation. */
+    /** A cancelled or completed trip is history: no edits or driver changes. */
     public function isClosed(): bool
     {
         return in_array(BookingStatusLabel::key($this->rawStatus()), ['cancelled', 'completed'], true);

@@ -26,7 +26,6 @@ class BookingScopeTest extends PanelTestCase
         $this->get(route('agent.bookings.show', $route))->assertNotFound();
         $this->put(route('agent.bookings.update', $route), $this->customerForm())->assertNotFound();
         $this->put(route('agent.bookings.update', $route), [])->assertNotFound();
-        $this->patch(route('agent.bookings.cancel', $route))->assertNotFound();
         $this->put(route('agent.bookings.driver', $route), ['driver_name' => 'X'])->assertNotFound();
         $this->post(route('agent.bookings.driver.send', $route))->assertNotFound();
         $this->get(route('agent.bookings.document', $route + ['document' => 'air_ticket']))->assertNotFound();
