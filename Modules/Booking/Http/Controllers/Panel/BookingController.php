@@ -10,6 +10,7 @@ use Modules\Booking\Http\Requests\Panel\AgentBookingRequest;
 use Modules\Booking\Http\Requests\Panel\ListBookingsRequest;
 use Modules\Booking\Http\Requests\Panel\UpdateBookingRequest;
 use Modules\Booking\Repositories\AgentBookingRepository;
+use Modules\Booking\Services\Panel\PanelRupeeRates;
 use Modules\Booking\Support\Panel\BookingClosedException;
 
 class BookingController extends Controller
@@ -24,9 +25,11 @@ class BookingController extends Controller
         ]);
     }
 
-    public function show(AgentBookingRequest $request): View
+    public function show(AgentBookingRequest $request, PanelRupeeRates $rupees): View
     {
-        return view('booking::panel.bookings.show', ['booking' => $request->booking()]);
+        return view('booking::panel.bookings.show', [
+            'booking' => $rupees->apply((int) $request->user('agent')->getKey(), collect([$request->booking()]))->sole(),
+        ]);
     }
 
     public function update(UpdateBookingRequest $request, UpdateBookingDetails $update): RedirectResponse

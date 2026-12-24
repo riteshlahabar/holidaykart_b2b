@@ -45,7 +45,7 @@ class BookingScopeTest extends PanelTestCase
         foreach (['agent.dashboard', 'agent.bookings.index', 'agent.reports.index'] as $name) {
             $this->get(route($name))->assertOk()
                 ->assertSee($package->booking_id)->assertSee($transfer->booking_ref)
-                ->assertSee('2,100.00')->assertSee('1,500.00')
+                ->assertSee('2,100.00')->assertSee('₹ 3,000.00')->assertDontSee('฿')
                 ->assertDontSee('Foreign Person')->assertDontSee('Old Site Person')->assertDontSee('99,999');
         }
     }

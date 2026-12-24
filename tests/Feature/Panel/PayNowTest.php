@@ -3,6 +3,7 @@
 namespace Tests\Feature\Panel;
 
 use App\Models\Setting;
+use Modules\Shared\Currency\ManualRates;
 
 class PayNowTest extends PanelTestCase
 {
@@ -28,13 +29,14 @@ class PayNowTest extends PanelTestCase
         $this->get(route('agent.bookings.show', ['package', $package->id]))->assertSee('Pay now');
     }
 
-    public function test_sales_use_the_currency_the_custom_trip_was_sold_in(): void
+    public function test_sales_use_the_rate_of_the_currency_the_custom_trip_was_sold_in(): void
     {
+        Setting::set(ManualRates::SETTING_KEY, ['SGD' => '64.5000']);
         $vendor = $this->actingAsAgent();
         $booking = $this->packageBooking($vendor, ['total_amount' => 500]);
         $booking->package->update(['slug' => 'custom-package']);
         $booking->update(['activity_meta' => ['is_custom' => true, 'currency_code' => 'SGD']]);
 
-        $this->get(route('agent.reports.index'))->assertOk()->assertSee('SGD');
+        $this->get(route('agent.reports.index'))->assertOk()->assertSee('₹ 32,250.00')->assertDontSee('SGD');
     }
 }

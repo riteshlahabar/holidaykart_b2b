@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\TransferBooking;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Modules\Booking\Services\Panel\PanelRupeeRates;
 use Modules\Booking\Support\Panel\BookingFilters;
 use Modules\Booking\Support\Panel\PackagePanelBooking;
 use Modules\Booking\Support\Panel\PanelBooking;
@@ -18,7 +19,10 @@ final class AgentBookingRepository
 
     private const TRANSFER_RELATIONS = ['transferRoute.tradingCountry', 'pickupSpot', 'dropoffSpot', 'vehicle'];
 
-    public function __construct(private readonly AgentBookingQuery $query) {}
+    public function __construct(
+        private readonly AgentBookingQuery $query,
+        private readonly PanelRupeeRates $rupees,
+    ) {}
 
     public function findOrFail(int $vendorId, string $type, int $id): PanelBooking
     {
@@ -79,7 +83,7 @@ final class AgentBookingRepository
         $transfers = TransferBooking::with(self::TRANSFER_RELATIONS)->where('b2b_vendor_id', $vendorId)
             ->findMany($ids->get(TransferPanelBooking::TYPE, []))->keyBy('id');
 
-        return $rows
+        $bookings = $rows
             ->map(function (object $row) use ($packages, $transfers): ?PanelBooking {
                 if ($row->type === TransferPanelBooking::TYPE) {
                     return $transfers->has($row->id) ? new TransferPanelBooking($transfers[$row->id]) : null;
@@ -89,5 +93,7 @@ final class AgentBookingRepository
             })
             ->filter()
             ->values();
+
+        return $this->rupees->apply($vendorId, $bookings);
     }
 }

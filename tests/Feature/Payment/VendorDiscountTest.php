@@ -26,7 +26,7 @@ class VendorDiscountTest extends PaymentTestCase
         $booking = TransferBooking::sole();
         $this->assertEquals([800, 10], [$booking->quoted_price, $booking->b2b_discount_percent]);
         $this->get(route('agent.bookings.show', ['type' => 'transfer', 'id' => $booking->id]))
-            ->assertOk()->assertSee('Your discount (10%)')->assertSee('720.00');
+            ->assertOk()->assertSee('Your discount (10%)')->assertSee('₹ 1,440.00');
     }
 
     public function test_the_full_price_is_refused_as_a_wrong_amount(): void

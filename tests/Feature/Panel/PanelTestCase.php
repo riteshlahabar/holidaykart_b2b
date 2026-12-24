@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\TransferBooking;
 use App\Models\TravelPackage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Modules\Vendor\Models\B2bVendor;
 use Tests\Concerns\ActsAsAgent;
@@ -19,6 +20,8 @@ abstract class PanelTestCase extends TestCase
     {
         parent::setUp();
         Http::preventStrayRequests();
+        // 1 THB = 2 INR
+        Cache::put('hk_exchange_rates_usd', ['USD' => 1, 'INR' => 80, 'THB' => 40]);
     }
 
     protected function packageBooking(?B2bVendor $vendor, array $overrides = []): Booking
