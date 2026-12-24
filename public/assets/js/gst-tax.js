@@ -38,8 +38,14 @@
         return label.indexOf('/') === -1 && /^(cgst|sgst|igst)\b/i.test(label);
     }
 
+    /** Rounds halves as the server does: 1.005 is 1.00499... in the browser, but must give 1.01. */
     function roundMoney(amount) {
-        return Math.round((parseFloat(amount) || 0) * 100) / 100;
+        return Math.round(parseFloat(((parseFloat(amount) || 0) * 100).toFixed(6))) / 100;
+    }
+
+    /** The server rounds the price of one person first, so the browser has to do the same. */
+    function groupSubtotal(groupPrice, persons) {
+        return persons > 0 ? roundMoney(roundMoney(groupPrice / persons) * persons) : roundMoney(groupPrice);
     }
 
     function splitCombinedGstTax(tax, subtotal, customerState, sellerState) {
@@ -253,6 +259,7 @@
 
     global.HkGstTax = {
         calculateTaxes: calculateTaxes,
+        groupSubtotal: groupSubtotal,
         getBillingState: getBillingState,
         getSellerState: getSellerState,
         isRajasthan: function (state, sellerState) {

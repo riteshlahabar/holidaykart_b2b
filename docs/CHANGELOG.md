@@ -7,6 +7,9 @@
 - Customer emails and WhatsApp messages show the vendor's business name instead of Holiday Kart.
 - Admin lists: Active/Inactive toggle, export and import in CSV, XLSX and XLS. New package: `phpoffice/phpspreadsheet`.
 - Vendor discount: admin sets a % per vendor. The vendor pays less; the PDF shows the full price.
+- Package price change: admin sets a from date, a to date and a %. Package prices go up or down for bookings made on
+  those days. New admin menu, new table: run `php artisan migrate` (`2026_12_24_120000`) together with the new code.
+- The cart page prices packages again each time it opens. The amounts on the package page are rounded like the server's.
 - Admin report: the profit is now after the vendor discount.
 - Security update: `league/commonmark` 2.11.2. `composer audit` shows no warnings.
 - New migrations `2026_12_24_100000` and `2026_12_24_110000`: done on the local database. Run `php artisan migrate` on any other copy.

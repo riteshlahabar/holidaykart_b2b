@@ -13,6 +13,7 @@ use App\Models\TransferVehicleType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Testing\TestResponse;
+use Modules\Pricing\Models\PackagePricePeriod;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use Tests\Concerns\ActsAsAgent;
@@ -40,6 +41,7 @@ abstract class MasterDataTestCase extends TestCase
             'activities' => $this->package(overrides: ['type' => 'activity', 'discount_price' => 500, 'sic_routes' => [['base_price' => 500]]]),
             'trading-countries' => $this->country(),
             'taxes' => Tax::create(['name' => 'GST', 'percentage' => 5.25, 'is_active' => true]),
+            'package-price-periods' => PackagePricePeriod::create(['from_date' => '2026-12-25', 'to_date' => '2026-12-31', 'percentage' => -7.5]),
             'coupons' => Coupon::create(['code' => 'SAVE10', 'type' => 'percent', 'value' => 10, 'starts_at' => '2026-12-31 18:30:45', 'expires_at' => null, 'is_active' => true]),
             'transfer-spots' => $this->spot('Pier'),
             'transfer-routes' => $this->transferRoute(),

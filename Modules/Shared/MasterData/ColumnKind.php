@@ -8,6 +8,7 @@ enum ColumnKind
     case Integer;
     case Number;
     case Choice;
+    case Date;
     case DateTime;
     case Lookup;
     case WordList;

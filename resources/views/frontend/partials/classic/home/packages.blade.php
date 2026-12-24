@@ -20,7 +20,7 @@
                             <p>{{ \Illuminate\Support\Str::limit(strip_tags($package->short_description ?? $package->description ?? ''), 140) }}</p>
                             <div class="hkc-pack-row__foot">
                                 <span class="hkc-pack-row__price">
-                                    @include('frontend.partials.hk-price', ['amount' => $package->price ?? 0, 'package' => $package])
+                                    @include('frontend.partials.hk-price', ['amount' => $package->withPriceChange((float) $package->price), 'package' => $package])
                                 </span>
                                 <a href="{{ route('packages.details', $package->slug) }}" class="hkc-btn hkc-btn--solid hkc-btn--sm">View Details</a>
                             </div>

@@ -5,6 +5,7 @@ namespace Modules\Shared\MasterData;
 use BackedEnum;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Modules\Shared\MasterData\Exceptions\CellError;
@@ -19,6 +20,10 @@ final class CellConverter
     public const TOO_LONG = '(too long for Excel, change it on the edit page)';
 
     private const MAX_LENGTH = 32000;
+
+    private const DATE = 'd/m/Y';
+
+    private const FORM_DATE = 'Y-m-d';
 
     private const DATE_TIME = 'd/m/Y H:i';
 
@@ -36,6 +41,7 @@ final class CellConverter
             ColumnKind::Choice => array_search($value, $column->options, true) ?: (string) $value,
             ColumnKind::Lookup => $lookups->name($column, $value),
             ColumnKind::WordList => implode(', ', $value),
+            ColumnKind::Date => $value === null ? null : CarbonImmutable::parse($value)->format(self::DATE),
             ColumnKind::DateTime => $value === null ? null : CarbonImmutable::parse($value)->format(self::DATE_TIME),
             ColumnKind::Text => mb_strlen((string) $value) > self::MAX_LENGTH ? self::TOO_LONG : $value,
             default => $value,
@@ -59,6 +65,7 @@ final class CellConverter
             ColumnKind::Integer, ColumnKind::Lookup => (int) $value,
             ColumnKind::Number => (float) $value,
             ColumnKind::Choice => is_bool($value) ? (int) $value : $value,
+            ColumnKind::Date => $value->format(self::FORM_DATE),
             ColumnKind::DateTime => $value->timezone(IndianDate::TIMEZONE)->startOfMinute()->format(self::FORM_DATE_TIME),
             default => $this->text((string) $value),
         };
@@ -78,7 +85,10 @@ final class CellConverter
             ColumnKind::Integer => $this->integer($column, $cell),
             ColumnKind::Number => $this->number($column, $cell),
             ColumnKind::Choice => $this->choice($column, $cell),
-            ColumnKind::DateTime => $this->dateTime($column, $cell),
+            ColumnKind::Date => $this->typedDate($cell, [self::DATE])?->format(self::FORM_DATE)
+                ?? throw new CellError("{$column->label} must look like 31/12/2026."),
+            ColumnKind::DateTime => $this->typedDate($cell, [self::DATE_TIME, 'd/m/Y h:i A', self::DATE])?->format(self::FORM_DATE_TIME)
+                ?? throw new CellError("{$column->label} must look like 31/12/2026 18:30."),
             ColumnKind::Lookup => $lookups->id($column, $cell, $record ? $this->current($column, $record) : null),
             ColumnKind::WordList => array_values(array_unique(array_filter(array_map('trim', explode(',', $cell)), 'strlen'))),
         };
@@ -126,14 +136,15 @@ final class CellConverter
         throw new CellError("{$column->label} must be one of: ".implode(', ', array_keys($column->options)).'.');
     }
 
-    private function dateTime(Column $column, string $cell): string
+    /** @param  list<string>  $formats */
+    private function typedDate(string $cell, array $formats): ?DateTimeInterface
     {
         // Excel stores a real date as a number of days.
         if (is_numeric($cell)) {
-            return Date::excelToDateTimeObject((float) $cell)->format(self::FORM_DATE_TIME);
+            return Date::excelToDateTimeObject((float) $cell);
         }
 
-        foreach ([self::DATE_TIME, 'd/m/Y h:i A', 'd/m/Y'] as $format) {
+        foreach ($formats as $format) {
             try {
                 $date = CarbonImmutable::createFromFormat('!'.$format, $cell);
             } catch (Throwable) {
@@ -142,11 +153,11 @@ final class CellConverter
 
             // PHP turns 31/02 into March; such a date is a typing mistake.
             if ($date && Str::lower($date->format($format)) === Str::lower($cell)) {
-                return $date->format(self::FORM_DATE_TIME);
+                return $date;
             }
         }
 
-        throw new CellError("{$column->label} must look like 31/12/2026 18:30.");
+        return null;
     }
 
     private function info(mixed $value): string|int|float|null

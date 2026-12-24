@@ -9,8 +9,9 @@ trait HasActivityPricing
 {
     public function calculateUnitPriceForPersons(int $persons, int $adults = 1, int $children = 0, int $infants = 0): ?float
     {
-        if (is_array($this->person_pricing) && isset($this->person_pricing[$persons])) {
-            $rates = $this->person_pricing[$persons];
+        $rates = $this->currentPersonPricing()[$persons] ?? null;
+
+        if ($rates !== null) {
             if (is_array($rates)) {
                 // Adult/child/infant values are GROUP TOTALS for this pax count (not per-person).
                 // e.g. 2 adults with adult=2184 → total 2184, unit 1092.
@@ -230,9 +231,9 @@ trait HasActivityPricing
         return ! empty($candidates) ? (float) min($candidates) : (float) ($this->discount_price ?? $this->price);
     }
 
-    /** Customer-facing price including hidden platform markup (not shown separately in breakdown). */
+    /** Customer-facing price including the hidden platform markup and, for a package, today's price change. */
     public function customerDisplayPrice(?string $serviceMode = null): float
     {
-        return PriceMarkup::apply($this->displayPrice($serviceMode));
+        return $this->withPriceChange(PriceMarkup::apply($this->displayPrice($serviceMode)));
     }
 }

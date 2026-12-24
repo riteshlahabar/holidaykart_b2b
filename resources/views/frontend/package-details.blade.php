@@ -224,8 +224,8 @@ window.triggerGygGallery = function (e) {
     if (firstImg) firstImg.click();
 };
 </script>
-<script src="{{ asset('assets/js/gst-tax.js') }}?v=7"></script>
-<script src="{{ asset('assets/js/activity-booking.js') }}?v=55"></script>
+<script src="{{ asset('assets/js/gst-tax.js') }}?v=9"></script>
+<script src="{{ asset('assets/js/activity-booking.js') }}?v=56"></script>
 @endsection
 
 @else
@@ -369,7 +369,7 @@ hk-act-page hk-pkg-detail-page
                                             @foreach($pkgRates as $rate)
                                             <tr>
                                                 <td class="fw-medium">{{ $rate['pax_type'] }}</td>
-                                                <td class="fw-bold text-dark">{{ $rate['rate'] }}</td>
+                                                <td class="fw-bold text-dark">{{ $package->rateWithPriceChange((string) ($rate['rate'] ?? '')) }}</td>
                                             </tr>
                                             @endforeach
                                         </tbody>
@@ -782,7 +782,7 @@ window.PACKAGE_BOOKING = {
     taxes: @json($packageTaxes),
     weekdayOff: @json($package->offDays()),
     maxOnlinePersons: 9,
-    personPricing: @json($package->person_pricing ?? new \stdClass()),
+    personPricing: @json($package->currentPersonPricing() ?: new \stdClass()),
     markupPercent: {{ \App\Support\PriceMarkup::percent() }},
     packageTitle: @json($package->title),
     whatsappUrl: @json($waGroupLink),
@@ -794,8 +794,8 @@ window.triggerPkgGallery = function (e) {
     if (firstImg) firstImg.click();
 };
 </script>
-<script src="{{ asset('assets/js/gst-tax.js') }}?v=7"></script>
-<script src="{{ asset('assets/js/activity-booking.js') }}?v=55"></script>
+<script src="{{ asset('assets/js/gst-tax.js') }}?v=9"></script>
+<script src="{{ asset('assets/js/activity-booking.js') }}?v=56"></script>
 <script>
 (function () {
     /* ── Package-options tab switcher ── */
@@ -1089,7 +1089,7 @@ window.triggerPkgGallery = function (e) {
         var raw = baseSubtotal(a, c, i);
         var subtotal = raw === null
             ? (basePrice * persons)
-            : Math.round(raw * 100) / 100;
+            : window.HkGstTax.groupSubtotal(raw, persons);
 
         var unit = persons > 0 ? subtotal / persons : subtotal;
         var taxResult = applyTaxes(subtotal);

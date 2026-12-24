@@ -1919,20 +1919,9 @@
             }
 
             function applyPackageTaxes(subtotal) {
-                var taxes = cfg.taxes || [];
-                var breakdown = [];
-                var taxAmount = 0;
-                taxes.forEach(function (t) {
-                    var pct = parseFloat(t.percentage) || 0;
-                    var amt = Math.round(subtotal * pct / 100 * 100) / 100;
-                    taxAmount += amt;
-                    breakdown.push({ name: t.name || 'Tax', percentage: pct, amount: amt });
-                });
-                return {
-                    taxAmount: Math.round(taxAmount * 100) / 100,
-                    breakdown: breakdown,
-                    total: Math.round((subtotal + taxAmount) * 100) / 100
-                };
+                var gst = window.HkGstTax;
+                var result = gst.calculateTaxes(cfg.taxes || [], subtotal, gst.getBillingState(), cfg.sellerState || gst.getSellerState());
+                return { taxAmount: result.tax_amount, breakdown: result.breakdown, total: result.total };
             }
 
             function renderPackagePriceLines(adults, children, infants, rates, subtotal) {
@@ -2056,7 +2045,7 @@
                 rates = (rates && typeof rates === 'object') ? rates : null;
                 var subtotal = raw === null
                     ? (cfg.basePrice * persons)
-                    : Math.round(raw * 100) / 100;
+                    : window.HkGstTax.groupSubtotal(raw, persons);
                 var unit = persons > 0 ? subtotal / persons : subtotal;
                 var taxResult = applyPackageTaxes(subtotal);
 

@@ -130,7 +130,7 @@
                                     </a>
                                     <div class="price-area">
                                         <h6>Per Person</h6>
-                                        <span>₹{{ number_format($package->price) }}</span>
+                                        <span>₹{{ number_format($package->withPriceChange((float) $package->price)) }}</span>
                                     </div>
                                 </div>
                             </div>

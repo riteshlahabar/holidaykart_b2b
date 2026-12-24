@@ -269,6 +269,9 @@
                 <li class="{{ Request::routeIs('admin.packages.*') ? 'active' : '' }}">
                     <a href="{{ route('admin.packages.index') }}"><i class="bi bi-journal-bookmark"></i> Packages</a>
                 </li>
+                <li class="{{ Request::routeIs('admin.package-price-periods.*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.package-price-periods.index') }}"><i class="bi bi-graph-up-arrow"></i> Package Price Changes</a>
+                </li>
                 <li class="{{ Request::routeIs('admin.activities.*') ? 'active' : '' }}">
                     <a href="{{ route('admin.activities.index') }}"><i class="bi bi-compass"></i> Activities</a>
                 </li>

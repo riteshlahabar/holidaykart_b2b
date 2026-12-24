@@ -1115,7 +1115,7 @@ window.CART_ACTIVITY = @json($cartActivityConfig);
 window.CART_POINTS = @json($cartTotalsConfig);
 </script>
 <script src="{{ asset('js/first-invalid-field.js') }}"></script>
-<script src="{{ asset('assets/js/gst-tax.js') }}?v=8"></script>
+<script src="{{ asset('assets/js/gst-tax.js') }}?v=9"></script>
 <script src="{{ asset('assets/js/cart-activity.js') }}?v=24"></script>
 <script src="{{ asset('assets/js/cart-total.js') }}?v=1"></script>
 <script src="{{ asset('assets/js/cart-points.js') }}?v=30"></script>

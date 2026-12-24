@@ -9,7 +9,7 @@ class EveryMasterListTest extends MasterDataTestCase
     /** path => permission; staff is open to admins only */
     private const LISTS = [
         'destinations' => 'destinations', 'hotels' => 'hotels', 'packages' => 'packages', 'activities' => 'packages',
-        'trading-countries' => 'packages', 'taxes' => 'packages', 'coupons' => 'packages', 'transfer-spots' => 'transfer',
+        'trading-countries' => 'packages', 'taxes' => 'packages', 'coupons' => 'packages', 'package-price-periods' => 'packages', 'transfer-spots' => 'transfer',
         'transfer-routes' => 'transfer', 'transfer-vehicle-types' => 'transfer', 'transfer-vehicles' => 'transfer', 'vendors' => 'vendors',
         'blog' => 'blog', 'blog-categories' => 'blog', 'staff' => null, 'b2b-vendors' => 'b2b_vendors',
     ];

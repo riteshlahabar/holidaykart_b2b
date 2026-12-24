@@ -61,6 +61,12 @@ final readonly class Column
         return self::choice('status', 'Status', ['Published' => 'published', 'Draft' => 'draft'])->default('draft');
     }
 
+    /** A calendar date without a time, the same in the sheet and in the database. */
+    public static function date(string $key, string $label): self
+    {
+        return new self($key, $label, ColumnKind::Date, $key);
+    }
+
     /** Indian time in the sheet, UTC in the database. */
     public static function dateTime(string $key, string $label): self
     {

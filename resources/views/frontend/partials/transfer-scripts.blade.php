@@ -11,7 +11,7 @@ window.TRANSFER_BOOKING = {
     sellerState: @json(\App\Support\IndianStates::sellerState()),
 };
 </script>
-<script src="{{ asset('assets/js/gst-tax.js') }}?v=7"></script>
+<script src="{{ asset('assets/js/gst-tax.js') }}?v=9"></script>
 <script src="{{ asset('assets/js/transfer-book-form.js') }}?v=43"></script>
 <script>
 window.triggerGygGallery = function(e) {

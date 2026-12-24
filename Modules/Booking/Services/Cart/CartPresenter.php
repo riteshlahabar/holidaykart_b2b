@@ -8,7 +8,7 @@ use App\Models\TravelPackage;
 use App\Support\CurrencyFormatter;
 use Modules\Booking\Services\Pricing\ActivitySelection;
 
-/** Refreshes stored cart items with the current catalog details: currency, taxes, discount and labels. */
+/** Refreshes stored cart items with the current catalog details: currency, taxes, discount, labels and package prices. */
 class CartPresenter
 {
     public function __construct(
@@ -16,6 +16,7 @@ class CartPresenter
         private readonly CartCatalog $catalog,
         private readonly ActivityItemDescriber $describer,
         private readonly ActivityCatalogBuilder $catalogs,
+        private readonly CartPricing $pricing,
         private readonly CartSummary $summary,
     ) {}
 
@@ -70,7 +71,10 @@ class CartPresenter
 
         $item['admin_discount'] = $this->unitDiscount($package, $item) * (int) $item['persons'];
 
-        return $this->describer->describe($package, $item);
+        // A package price can change by date while it waits in the cart. The page shows what checkout will charge.
+        return $package->isActivity()
+            ? $this->describer->describe($package, $item)
+            : $this->pricing->package($package, $item);
     }
 
     private function unitDiscount(TravelPackage $package, array $item): float

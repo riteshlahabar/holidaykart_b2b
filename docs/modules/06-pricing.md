@@ -1,8 +1,24 @@
 # Pricing
-Status: Built with B2C prices and a discount % per vendor
+Status: Built with B2C prices, a price change % by booking date, and a discount % per vendor
 
 - Prices, taxes, coupons and discounts work as in B2C. The server calculates them; a price from the
   browser is never used.
+
+## Package price change
+- Admin sets a from date, a to date and a %. On those days all package prices go up (10) or down (-10).
+  Example: 10,000 at +10% is 11,000; at -10% it is 9,000.
+- The dates are booking dates in Indian time, both days included. The travel date does not matter.
+- Packages only. Activities, transfers and custom packages keep their price.
+- Active periods may not share a day. The form, the toggle and the import all check this (`SavePricePeriod`).
+- Saved package prices never change. Order: package price, hidden markup, this %, tax, coupon, vendor discount.
+- Group prices and the Rates table on the package page change too. A typed rate with several numbers,
+  such as "30,000 for 2 pax", stays as typed.
+- Cart: the cart page and the checkout price each package again, so the price of the booking day is charged.
+  A payment page that is already open keeps its price for 30 minutes, as before.
+- Existing bookings keep their price, also an unpaid one that is paid later.
+- The admin profit report uses the saved commission, so it does not include this change.
+- Today's % comes only from `Modules/Pricing/Services/CurrentPackagePriceChange`. Screens use the package's
+  `customerDisplayPrice()`, `currentPersonPricing()` or `withPriceChange()`; never add the % anywhere else.
 
 ## Vendor discount
 - Admin sets a discount % (0 to 99) on each vendor. A new vendor starts at 0. Vendors cannot change it.

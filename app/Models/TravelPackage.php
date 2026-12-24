@@ -8,11 +8,12 @@ use Modules\Catalog\Models\Concerns\HasActivityPricing;
 use Modules\Catalog\Models\Concerns\HasActivityRoutes;
 use Modules\Catalog\Models\Concerns\HasBookingCalendar;
 use Modules\Catalog\Models\Concerns\HasPackageContent;
+use Modules\Catalog\Models\Concerns\HasPriceChange;
 use Modules\Catalog\Models\Concerns\HasRouteVehicles;
 
 class TravelPackage extends Model
 {
-    use HasActivityPricing, HasActivityRoutes, HasBookingCalendar, HasPackageContent, HasRouteVehicles;
+    use HasActivityPricing, HasActivityRoutes, HasBookingCalendar, HasPackageContent, HasPriceChange, HasRouteVehicles;
 
     protected $fillable = [
         'title',

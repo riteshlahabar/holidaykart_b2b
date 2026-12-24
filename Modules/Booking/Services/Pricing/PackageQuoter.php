@@ -88,7 +88,8 @@ final class PackageQuoter
     private function flatRate(TravelPackage $package, ActivitySelection $selection, GuestCount $guests, ?float $personPrice): array
     {
         $routePrice = $this->routePrice($package, $selection, $personPrice);
-        $unitPrice = $personPrice !== null ? round($routePrice, 2) : PriceMarkup::apply($routePrice);
+        // Group prices already carry today's price change.
+        $unitPrice = $personPrice !== null ? round($routePrice, 2) : $package->withPriceChange(PriceMarkup::apply($routePrice));
         $billable = $guests->billable($package->isActivity());
         $adults = max(0, $guests->adults);
         $children = max(0, $guests->children);

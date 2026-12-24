@@ -28,6 +28,7 @@ upload or share it.
 |---|---|
 | `b2b_vendors` | Business, login, address, status |
 | `b2b_vendor_documents` | ID documents; the files are private |
+| `b2b_package_price_periods` | From date, to date, %, active. Indian booking dates (24/12/2026) |
 
 - `bookings`, `transfer_bookings`, `coupon_usages`, package drafts and `inquiries` have `b2b_vendor_id`
   instead of `customer_id`. Empty means an old B2C row.
