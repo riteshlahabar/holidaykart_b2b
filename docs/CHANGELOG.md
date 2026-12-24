@@ -1,6 +1,7 @@
 # Changelog
 
 ## 24/12/2026
+- Admin panel: the sidebar background is now white, with navy and dark text.
 - Fixed: on the live server every image in `public/uploads`, also the logo, was blocked (403). Its `.htaccess` now uses
   rewrite rules, which LiteSpeed follows. Upload `public/uploads/.htaccess` to the server.
 - The project is in git, on this computer only.

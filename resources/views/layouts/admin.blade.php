@@ -29,8 +29,9 @@
             position: fixed;
             top: 0;
             left: 0;
-            background-color: #0b132b;
-            color: #fff;
+            background-color: #fff;
+            color: #2b303a;
+            border-right: 1px solid #edf2f9;
             z-index: 100;
             transition: all 0.3s;
             overflow-y: auto;
@@ -39,25 +40,25 @@
             width: 6px;
         }
         .sidebar::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
+            background: #f5f7fb;
         }
         .sidebar::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(1, 47, 99, 0.2);
             border-radius: 3px;
         }
         .sidebar::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(1, 47, 99, 0.35);
         }
         .sidebar .logo-area {
             padding: 20px;
-            background-color: #0c1834;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background-color: #fff;
+            border-bottom: 1px solid #edf2f9;
         }
         .sidebar .logo-area h3 {
             margin: 0;
             font-size: 20px;
             font-weight: 700;
-            color: #5b9bd5;
+            color: #012f63;
         }
         .sidebar-menu {
             padding: 20px 0;
@@ -68,17 +69,20 @@
             display: flex;
             align-items: center;
             padding: 12px 25px;
-            color: #a9b7d0;
+            color: #2b303a;
             text-decoration: none;
             font-weight: 500;
             font-size: 14px;
             transition: all 0.2s;
             border-left: 4px solid transparent;
         }
-        .sidebar-menu li a:hover, .sidebar-menu li.active a {
-            color: #fff;
-            background-color: rgba(255, 255, 255, 0.05);
+        .sidebar-menu li a:hover, .sidebar-menu li.active a, .sidebar-menu li a.active {
+            color: #012f63;
+            background-color: #eef4fb;
             border-left-color: #012f63;
+        }
+        .sidebar-menu #bookingsDropdown {
+            background-color: #f8fbff;
         }
         .btn-primary {
             --bs-btn-bg: #012f63;
@@ -326,19 +330,19 @@
 
             @if(Auth::user()->hasPermission('bookings'))
                 <li class="nav-item">
-                    <a href="#bookingsDropdown" data-bs-toggle="collapse" class="d-flex align-items-center justify-content-between {{ Request::routeIs('admin.bookings.*') || Request::routeIs('admin.transfer-bookings.*') ? 'active text-white' : '' }}" aria-expanded="{{ Request::routeIs('admin.bookings.*') || Request::routeIs('admin.transfer-bookings.*') ? 'true' : 'false' }}" style="padding: 12px 25px; color: #a9b7d0; font-weight: 500; font-size: 14px; text-decoration: none; border-left: 4px solid transparent;">
+                    <a href="#bookingsDropdown" data-bs-toggle="collapse" class="d-flex align-items-center justify-content-between {{ Request::routeIs('admin.bookings.*') || Request::routeIs('admin.transfer-bookings.*') ? 'active' : '' }}" aria-expanded="{{ Request::routeIs('admin.bookings.*') || Request::routeIs('admin.transfer-bookings.*') ? 'true' : 'false' }}" style="padding: 12px 25px; font-weight: 500; font-size: 14px; text-decoration: none;">
                         <span><i class="bi bi-calendar-check me-2"></i> Bookings</span>
                         <i class="bi bi-chevron-down ms-auto small"></i>
                     </a>
-                    <div class="collapse {{ Request::routeIs('admin.bookings.*') || Request::routeIs('admin.transfer-bookings.*') ? 'show' : '' }}" id="bookingsDropdown" style="background: rgba(0,0,0,0.15);">
+                    <div class="collapse {{ Request::routeIs('admin.bookings.*') || Request::routeIs('admin.transfer-bookings.*') ? 'show' : '' }}" id="bookingsDropdown">
                         <ul class="list-unstyled mb-0 py-1">
                             <li>
-                                <a href="{{ route('admin.bookings.index') }}" class="py-2 ps-5 d-flex align-items-center text-decoration-none {{ Request::routeIs('admin.bookings.*') ? 'text-white fw-bold' : '' }}" style="font-size: 13px; color: #a9b7d0; transition: color 0.2s;">
+                                <a href="{{ route('admin.bookings.index') }}" class="py-2 ps-5 d-flex align-items-center text-decoration-none {{ Request::routeIs('admin.bookings.*') ? 'active fw-bold' : '' }}" style="font-size: 13px; transition: color 0.2s;">
                                     <i class="bi bi-journal-bookmark me-2"></i> Activity Bookings
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('admin.transfer-bookings.index') }}" class="py-2 ps-5 d-flex align-items-center text-decoration-none {{ Request::routeIs('admin.transfer-bookings.*') ? 'text-white fw-bold' : '' }}" style="font-size: 13px; color: #a9b7d0; transition: color 0.2s;">
+                                <a href="{{ route('admin.transfer-bookings.index') }}" class="py-2 ps-5 d-flex align-items-center text-decoration-none {{ Request::routeIs('admin.transfer-bookings.*') ? 'active fw-bold' : '' }}" style="font-size: 13px; transition: color 0.2s;">
                                     <i class="bi bi-bus-front me-2"></i> Transfer Bookings
                                 </a>
                             </li>
