@@ -35,7 +35,7 @@ Built this way. The user has not confirmed each one.
 | 1 | Pending vendor | Can log in, but sees only the status page and can re-upload documents |
 | 2 | Vendor added by admin | Approved directly, documents optional, sets own password by email link |
 | 3 | Price | Same as B2C. The vendor pays it minus the % admin sets for that vendor |
-| 4 | Payment | A discount % per vendor, set by admin (24/12/2026). Built |
+| 4 | Payment | Razorpay. No wallet or credit |
 | 5 | Public pages | None. Packages, hotels and all other catalog pages are behind login |
 | 6 | Vendor panel URL | `/agent/...`, because `/vendor/...` is the supplier panel |
 | 7 | Blog, about, contact | Kept, behind login |
@@ -48,7 +48,7 @@ Asked on 19/12/2026, and again after the build.
 | 1 | Delete the old B2C bookings and inquiries from the B2B copy of the data? | Yes | Go-live | Yes (24/12/2026) |
 | 2 | Does the vendor pay Holiday Kart online by Razorpay, then collect from their customer themselves? | Yes | Go-live | Yes. The vendor pays by Razorpay and collects from their customer (24/12/2026) |
 | 3 | Who gives the refund for a cancelled booking, admin or vendor? | Admin, if the money comes to Holiday Kart | Go-live | Admin (24/12/2026) |
-| 4 | How does the vendor earn: a lower price from Holiday Kart, or their own amount on top? | - | Go-live | "From admin" (24/12/2026). Exact method to be confirmed; still built as B2C price |
+| 4 | How does the vendor earn: a lower price from Holiday Kart, or their own amount on top? | - | Go-live | A discount % per vendor, set by admin (24/12/2026). Built |
 | 5 | Which price does the customer's PDF show? | Vendor's selling price | Go-live | The full price, without the vendor's discount (24/12/2026). Built |
 | 6 | Can the vendor give the PDF before paying Holiday Kart? | Only after payment | - | No. The PDF is made after payment (19/12/2026) |
 | 7 | Who arranges and pays for the car: vendor or Holiday Kart's supplier? | - | Go-live | User will tell later (24/12/2026) |
