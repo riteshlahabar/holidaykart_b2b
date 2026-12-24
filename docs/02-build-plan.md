@@ -23,10 +23,9 @@ Wallet and credit: not needed. The user chose Razorpay only (24/12/2026).
 
 Still open for go-live:
 - Upload the latest code: white sidebar and rupee amounts
-- Force HTTPS in cPanel; make the GitHub repo private
-- Strong admin password; remove test logins and test bookings
+- The hosting and repository settings given to the user
 - Razorpay, email and WhatsApp details, then one small real payment
-- Both cron jobs and the daily backup
+- The other checks in [deployment](deployment.md), with both cron jobs and the daily backup
 - THB rate in Settings > Currency Rates, if the server gets no online rate
 
 Open questions for the user:
