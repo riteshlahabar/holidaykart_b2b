@@ -16,7 +16,7 @@ upload or share it.
 |---|---|
 | Packages, destinations, hotels, routes, spots, vehicles, taxes, countries, media, coupons | Keep |
 | `customers` | Remove. First drop the foreign keys from `bookings`, `transfer_bookings` and `coupon_usages` |
-| `bookings`, `transfer_bookings`, `payment_sessions`, `coupon_usages`, `inquiries` | Keep the tables. Remove finished old customer bookings and their payment records, after a backup and the user's yes on the counts. Never remove travel packages |
+| `bookings`, `transfer_bookings`, `payment_sessions`, `coupon_usages`, `inquiries` | Keep the tables. Remove the old B2C rows (`b2b_vendor_id` empty). Done on the local database on 24/12/2026. Never remove travel packages |
 | `sessions`, `cache`, `jobs`, `password_reset_tokens` | Empty |
 | `smtp_settings` | Replace with the B2B domain's email. The old password is encrypted with the online `APP_KEY` |
 | `settings` | Review: replace the online site's URLs, keys and contact details |
