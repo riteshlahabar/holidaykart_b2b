@@ -56,9 +56,9 @@ Asked on 19/12/2026, and again after the build.
 
 Until answered, behaviour stays as in B2C.
 
-Also asked, answered (24/12/2026), not built yet:
-- Should customer messages show the vendor's name instead of Holiday Kart? Yes.
-- Import/export and Active/Inactive toggles on every admin list? Yes.
+Also asked, answered (24/12/2026):
+- Should customer messages show the vendor's name instead of Holiday Kart? Yes. Built.
+- Import/export and Active/Inactive toggles on every admin list? Yes. Not built yet.
 
 ## Users
 | User | Login | Data |

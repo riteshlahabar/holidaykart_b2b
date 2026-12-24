@@ -3,6 +3,7 @@
 ## 24/12/2026
 - The project is in git, on this computer only.
 - Vendors can no longer cancel a booking, until the user decides the rule.
+- Customer emails and WhatsApp messages show the vendor's business name instead of Holiday Kart.
 
 ## 19/12/2026 - first build
 - Cloned B2C into modules; removed the customer login and the `customers` table.

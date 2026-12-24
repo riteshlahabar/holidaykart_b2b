@@ -2,9 +2,9 @@
 
 namespace Modules\Booking\Services\Notifications;
 
-use App\Models\Setting;
 use App\Models\TransferBooking;
 use Carbon\CarbonImmutable;
+use Modules\Booking\Support\SellerName;
 use Modules\Notification\Services\Whatsapp\WhatsappMessenger;
 
 /** Sends the driver and vehicle details of a transfer to the customer before pickup. */
@@ -69,7 +69,7 @@ final class DriverDetailsNotifier
             ...$booking->pickup_address ? ["• Pickup Address: {$booking->pickup_address}"] : [],
             "• Pickup Time: {$booking->pickup_time}",
             '',
-            'Your driver will meet you at the pickup location. Have a safe trip! Thank you for choosing '.Setting::get('site_name', 'HolidayKart').'.',
+            'Your driver will meet you at the pickup location. Have a safe trip! Thank you for choosing '.SellerName::of($booking).'.',
         ]);
     }
 }

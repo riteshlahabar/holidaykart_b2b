@@ -3,9 +3,9 @@
 namespace Modules\Booking\Services\Notifications;
 
 use App\Models\Booking;
-use App\Models\Setting;
 use App\Models\TravelPackage;
 use App\Support\CurrencyFormatter;
+use Modules\Booking\Support\SellerName;
 use Modules\Booking\Support\TicketAccess;
 
 /** Writes the WhatsApp text of a package or activity booking. */
@@ -29,7 +29,7 @@ final class PackageBookingMessage
         ];
 
         return "Hello {$booking->customer_name},\n\n"
-            .'Thank you for booking with '.Setting::get('site_name', 'HolidayKart').'! '.($isActivity ? '🎯' : '✈️')."\n\n"
+            .'Thank you for booking with '.SellerName::of($booking).'! '.($isActivity ? '🎯' : '✈️')."\n\n"
             .'Your '.($isActivity ? 'activity' : 'package')." booking for *{$package->title}* is ".(TicketAccess::isReady($booking) ? 'confirmed' : 'received').".\n"
             .$this->bullets($details)
             .$this->closing($booking);

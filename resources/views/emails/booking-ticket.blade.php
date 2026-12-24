@@ -98,7 +98,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>{{ \App\Models\Setting::get('site_name', 'HolidayKart') }}</h1>
+            <h1>{{ $sellerName }}</h1>
         </div>
         <div class="content">
             <h2>{{ $isPaid ? 'Booking Confirmation' : 'Booking Received' }}</h2>
@@ -108,7 +108,7 @@
             </div>
             
             <p>Dear {{ $booking->customer_name }},</p>
-            <p>Thank you for choosing {{ \App\Models\Setting::get('site_name', 'HolidayKart') }}! Your booking for the package **{{ $booking->package->title ?? 'N/A' }}** {{ $isPaid ? 'is confirmed. Please find your details below. Your confirmation ticket PDF is attached to this email.' : 'has been received. It will be confirmed after payment. Please find your details below.' }}</p>
+            <p>Thank you for choosing {{ $sellerName }}! Your booking for the package **{{ $booking->package->title ?? 'N/A' }}** {{ $isPaid ? 'is confirmed. Please find your details below. Your confirmation ticket PDF is attached to this email.' : 'has been received. It will be confirmed after payment. Please find your details below.' }}</p>
             
             <table class="details-table">
                 <tr>
@@ -142,7 +142,7 @@
             </p>
         </div>
         <div class="footer">
-            &copy; {{ date('Y') }} {{ \App\Models\Setting::get('site_name', 'HolidayKart') }}. All rights reserved.
+            &copy; {{ date('Y') }} {{ $sellerName }}. All rights reserved.
         </div>
     </div>
 </body>

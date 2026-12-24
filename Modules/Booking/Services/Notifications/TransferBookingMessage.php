@@ -2,9 +2,9 @@
 
 namespace Modules\Booking\Services\Notifications;
 
-use App\Models\Setting;
 use App\Models\TransferBooking;
 use App\Support\CurrencyFormatter;
+use Modules\Booking\Support\SellerName;
 use Modules\Booking\Support\TicketAccess;
 
 /** Writes the WhatsApp text of a transfer booking. */
@@ -17,7 +17,7 @@ final class TransferBookingMessage
         return implode("\n", [
             "Hello {$booking->customer_name},",
             '',
-            'Thank you for booking with '.Setting::get('site_name', 'HolidayKart').'! 🚗',
+            'Thank you for booking with '.SellerName::of($booking).'! 🚗',
             '',
             'Your Airport/Hotel Transfer booking is '.($isPaid ? 'confirmed' : 'received').'.',
             "• Booking Reference: *{$booking->booking_ref}*",

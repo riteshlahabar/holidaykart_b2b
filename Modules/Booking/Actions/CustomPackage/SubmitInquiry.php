@@ -9,6 +9,7 @@ use Modules\Booking\Services\CustomPackage\CustomTrip;
 use Modules\Booking\Services\CustomPackage\InquiryMailer;
 use Modules\Booking\Services\CustomPackage\Pricing\PricedItem;
 use Modules\Booking\Services\CustomPackage\TripAssembler;
+use Modules\Booking\Support\SellerName;
 use Modules\Shared\Support\IndianDate;
 use Modules\Vendor\Models\B2bVendor;
 
@@ -38,7 +39,7 @@ final class SubmitInquiry
 
         $details = $trip->inquiryData();
         $this->mailer->toAdmin(new CustomPackageInquiryMail($details, $meta));
-        $this->mailer->toCustomer($trip->contact['email'], new CustomPackageInquiryConfirmationMail($details));
+        $this->mailer->toCustomer($trip->contact['email'], new CustomPackageInquiryConfirmationMail($details, SellerName::ofVendor($vendor)));
     }
 
     private function message(CustomTrip $trip): string

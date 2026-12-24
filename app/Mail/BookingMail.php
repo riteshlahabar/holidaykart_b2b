@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use App\Models\Booking;
-use App\Models\Setting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
@@ -11,6 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use Modules\Booking\Services\TicketPdf;
+use Modules\Booking\Support\SellerName;
 use Modules\Booking\Support\TicketAccess;
 
 class BookingMail extends Mailable
@@ -26,10 +26,11 @@ class BookingMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $siteName = Setting::get('site_name', 'HolidayKart');
+        $seller = SellerName::of($this->booking);
 
         return new Envelope(
-            subject: (TicketAccess::isReady($this->booking) ? 'Booking Confirmation - #' : 'Booking Received - #').$this->booking->booking_id.' | '.$siteName,
+            from: SellerName::mailFrom($seller),
+            subject: (TicketAccess::isReady($this->booking) ? 'Booking Confirmation - #' : 'Booking Received - #').$this->booking->booking_id.' | '.$seller,
         );
     }
 
@@ -37,7 +38,7 @@ class BookingMail extends Mailable
     {
         return new Content(
             view: 'emails.booking-ticket',
-            with: ['isPaid' => TicketAccess::isReady($this->booking)],
+            with: ['isPaid' => TicketAccess::isReady($this->booking), 'sellerName' => SellerName::of($this->booking)],
         );
     }
 

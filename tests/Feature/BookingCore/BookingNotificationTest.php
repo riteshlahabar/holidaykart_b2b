@@ -3,6 +3,7 @@
 namespace Tests\Feature\BookingCore;
 
 use App\Mail\BookingMail;
+use App\Mail\CustomPackageInquiryConfirmationMail;
 use App\Mail\TransferBookingMail;
 use App\Models\Setting;
 use App\Models\TransferBooking;
@@ -16,6 +17,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Sleep;
+use Modules\Booking\Services\Notifications\DriverDetailsNotifier;
 use RuntimeException;
 use Tests\Concerns\ActsAsAgent;
 use Tests\TestCase;
@@ -94,6 +96,39 @@ class BookingNotificationTest extends TestCase
             $this->assertStringContainsString('confirmed after payment', $mail->render());
             $this->assertStringNotContainsString('attached', $mail->render());
         }
+    }
+
+    public function test_customer_messages_carry_the_vendor_name_instead_of_holiday_kart(): void
+    {
+        Setting::set('site_name', 'Holiday Kart');
+        Http::fake(['*' => Http::response(['success' => true])]);
+        [$package, $selection] = (new PriceScenarios)->all()['sic route age price with spots'];
+        $booking = app(BookingService::class)->createBooking($selection + [
+            'package_id' => $package->id, 'customer_name' => 'Asha', 'email' => 'asha@example.test', 'phone' => '9812345678', 'travel_date' => '2027-01-15',
+        ]);
+        $transfer = $this->transfer([]);
+        app(DriverDetailsNotifier::class)->send($transfer);
+
+        Http::assertSentCount(3);
+        Http::assertNotSent(fn ($request) => ! str_contains($request['message'], 'Raj Travels') || str_contains($request['message'], 'Holiday Kart'));
+
+        foreach ([new BookingMail($booking->fresh()), new TransferBookingMail($transfer->fresh()), $this->inquiryMail()] as $mail) {
+            $mail->assertFrom(config('mail.from.address'), 'Raj Travels');
+            $this->assertStringEndsWith('| Raj Travels', $mail->envelope()->subject);
+            $this->assertStringNotContainsString('Holiday Kart', $mail->render());
+        }
+        $this->assertStringContainsString('Raj Travels', (new BookingMail($booking->fresh()))->render());
+        $this->assertStringContainsString('Raj Travels', (new TransferBookingMail($transfer->fresh()))->render());
+    }
+
+    public function test_an_old_b2c_booking_keeps_the_site_name(): void
+    {
+        Setting::set('site_name', 'Holiday Kart');
+        Setting::set('whatsapp_enabled', '0');
+        $transfer = $this->transfer([]);
+        $transfer->forceFill(['b2b_vendor_id' => null])->save();
+
+        $this->assertStringContainsString('booking with Holiday Kart', (new TransferBookingMail($transfer->fresh()))->render());
     }
 
     public function test_mail_attaches_the_ticket_pdf(): void
@@ -176,6 +211,14 @@ class BookingNotificationTest extends TestCase
             'travel_date' => '2027-01-15', 'pickup_time' => '10:00', 'passengers' => 2, 'quoted_price' => 100,
             'customer_name' => 'Asha', 'customer_email' => 'asha@example.test', 'customer_phone' => '9812345678',
         ]);
+    }
+
+    private function inquiryMail(): CustomPackageInquiryConfirmationMail
+    {
+        return new CustomPackageInquiryConfirmationMail([
+            'contact_name' => 'Asha', 'title' => 'Goa', 'travel_date' => '15/01/2027', 'passengers_label' => '2 Adults',
+            'currency_symbol' => '₹', 'currency_code' => 'INR', 'total_price' => 100,
+        ], 'Raj Travels');
     }
 
     private function opensWithoutLogin(string $url): bool

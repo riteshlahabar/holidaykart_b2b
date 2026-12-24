@@ -2,12 +2,12 @@
 
 namespace App\Mail;
 
-use App\Models\Setting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use Modules\Booking\Support\SellerName;
 
 class CustomPackageInquiryConfirmationMail extends Mailable
 {
@@ -15,17 +15,19 @@ class CustomPackageInquiryConfirmationMail extends Mailable
 
     public array $inquiryData;
 
-    public function __construct(array $inquiryData)
+    public string $sellerName;
+
+    public function __construct(array $inquiryData, string $sellerName)
     {
         $this->inquiryData = $inquiryData;
+        $this->sellerName = $sellerName;
     }
 
     public function envelope(): Envelope
     {
-        $siteName = Setting::get('site_name', 'HolidayKart');
-
         return new Envelope(
-            subject: 'We received your custom package inquiry | '.$siteName,
+            from: SellerName::mailFrom($this->sellerName),
+            subject: 'We received your custom package inquiry | '.$this->sellerName,
         );
     }
 
