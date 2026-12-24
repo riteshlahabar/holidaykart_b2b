@@ -51,7 +51,7 @@ Asked on 19/12/2026, and again after the build.
 | 4 | How does the vendor earn: a lower price from Holiday Kart, or their own amount on top? | - | Go-live | A discount % per vendor, set by admin (24/12/2026). Built |
 | 5 | Which price does the customer's PDF show? | Vendor's selling price | Go-live | The full price, without the vendor's discount (24/12/2026). Built |
 | 6 | Can the vendor give the PDF before paying Holiday Kart? | Only after payment | - | No. The PDF is made after payment (19/12/2026) |
-| 7 | Who arranges and pays for the car: vendor or Holiday Kart's supplier? | - | Go-live | User will tell later (24/12/2026) |
+| 7 | Who arranges and pays for the car: vendor or Holiday Kart's supplier? | - | Go-live | Admin sets the car price; the customer pays it as part of the package (24/12/2026) |
 | 8 | Until what time can the vendor cancel? | - | Go-live | User will tell later; no cancel until then (24/12/2026). Built |
 
 Until answered, behaviour stays as in B2C.

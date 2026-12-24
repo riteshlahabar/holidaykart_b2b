@@ -2,6 +2,7 @@
 
 ## 24/12/2026
 - The project is in git, on this computer only.
+- User's decisions: Razorpay only, no wallet or credit. Admin sets the car price, and it is included in the package price.
 - Vendors can no longer cancel a booking, until the user decides the rule.
 - Customer emails and WhatsApp messages show the vendor's business name instead of Holiday Kart.
 - Admin lists: Active/Inactive toggle, export and import in CSV, XLSX and XLS. New package: `phpoffice/phpspreadsheet`.

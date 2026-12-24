@@ -1,2 +1,2 @@
 # Wallet
-Status: Not built. Needs the user's decision on how vendors pay.
+Status: Not needed. The user chose Razorpay only (24/12/2026).

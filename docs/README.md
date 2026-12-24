@@ -17,7 +17,7 @@
 | 4 | [Catalog](modules/04-catalog.md) | Built |
 | 5 | [Transfer](modules/05-transfer.md) | Built |
 | 6 | [Pricing](modules/06-pricing.md) | Built |
-| 7 | [Wallet](modules/07-wallet.md) | Not built, needs a decision |
+| 7 | [Wallet](modules/07-wallet.md) | Not needed, Razorpay only |
 | 8 | [Booking](modules/08-booking.md) | Built |
 | 9 | [Payment](modules/09-payment.md) | Built |
 | 10 | [Notification](modules/10-notification.md) | Built |

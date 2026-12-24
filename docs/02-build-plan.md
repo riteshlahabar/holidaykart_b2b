@@ -17,6 +17,6 @@
 | 10c | Remove old B2C bookings, inquiries, payment and coupon use records from the B2B data | Done on the local database on 24/12/2026, after a backup |
 | 11 | Go live, see [deployment](deployment.md) | Pending |
 
-Not built, because they need a decision: wallet and credit.
+Wallet and credit: not needed. The user chose Razorpay only (24/12/2026).
 
 Before go-live: Razorpay, email and WhatsApp details from the user, one small real payment, domain and hosting.
