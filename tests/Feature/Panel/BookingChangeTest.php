@@ -76,20 +76,6 @@ class BookingChangeTest extends PanelTestCase
             ->assertSessionHasErrors('travel_date');
     }
 
-    public function test_vendor_cannot_cancel_a_booking(): void
-    {
-        $vendor = $this->actingAsAgent();
-        $package = $this->packageBooking($vendor);
-        $transfer = $this->transferBooking($vendor);
-
-        foreach (['package' => $package, 'transfer' => $transfer] as $type => $booking) {
-            $this->get(route('agent.bookings.show', [$type, $booking->id]))->assertOk()->assertDontSee('Cancel Booking');
-            $this->patch("/agent/bookings/{$type}/{$booking->id}/cancel")->assertNotFound();
-        }
-
-        $this->assertSame(['Pending', 'pending'], [$package->fresh()->booking_status, $transfer->fresh()->status]);
-    }
-
     public function test_a_cancelled_booking_is_locked(): void
     {
         $package = $this->packageBooking($this->actingAsAgent(), ['booking_status' => 'Cancelled']);

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 29/12/2026
+- Vendors can cancel their own booking until 24 hours before travel, in Indian time. For a transfer the pickup time counts,
+  for all others 12:00 AM on the travel date. Only the booking status changes; refunds are given by hand.
 - Top menu: new item Destination, separate from Packages, with a list of all published places, on desktop and mobile. In the classic
   design the list opens under the Destinations item it already had.
   A place opens the Prebuild Packages page with only the packages of that place. New places from admin appear by themselves.

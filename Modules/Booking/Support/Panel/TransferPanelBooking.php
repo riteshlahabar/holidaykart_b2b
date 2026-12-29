@@ -4,11 +4,15 @@ namespace Modules\Booking\Support\Panel;
 
 use App\Models\TransferBooking;
 use App\Support\CurrencyFormatter;
+use Carbon\CarbonImmutable;
 
 /** @property-read TransferBooking $record */
 final class TransferPanelBooking extends PanelBooking
 {
     public const TYPE = 'transfer';
+
+    /** "09:30", "21:30:00" or "9:30 PM". The column is plain text, so it can hold anything else too. */
+    private const TIME = '/^(?:(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d ?[ap]m)$/i';
 
     public function type(): string
     {
@@ -53,6 +57,20 @@ final class TransferPanelBooking extends PanelBooking
     public function rawStatus(): ?string
     {
         return $this->record->status;
+    }
+
+    public function cancelledAttributes(): array
+    {
+        return ['status' => 'cancelled'];
+    }
+
+    /** At the pickup time when a valid one is saved. */
+    public function travelStartsAt(): CarbonImmutable
+    {
+        $midnight = parent::travelStartsAt();
+        $time = trim((string) $this->record->pickup_time);
+
+        return preg_match(self::TIME, $time) === 1 ? $midnight->modify($time) : $midnight;
     }
 
     public function total(): float

@@ -64,6 +64,16 @@ final class AgentBookingRepository
         return $this->hydrate($vendorId, $rows);
     }
 
+    /** The same booking as it is now. Call inside a transaction: the row stays locked until it ends. */
+    public function lock(PanelBooking $booking): PanelBooking
+    {
+        $record = $booking->record();
+
+        return new ($booking::class)(
+            $record->newQuery()->where('b2b_vendor_id', $record->b2b_vendor_id)->lockForUpdate()->findOrFail($booking->id())
+        );
+    }
+
     /** @param array<string, mixed> $attributes */
     public function update(PanelBooking $booking, array $attributes): void
     {

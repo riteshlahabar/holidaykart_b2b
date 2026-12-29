@@ -17,7 +17,15 @@ Dashboard, New Booking (opens the front view), My Bookings, Inquiries, Reports, 
 - The vendor edits customer details and adds driver name, phone, car number and pickup point,
   then sends the driver details to the customer on WhatsApp.
 - Every query is limited to the logged-in vendor. Another vendor's booking gives 404.
-- The vendor cannot cancel a booking, until the user decides the rule (24/12/2026). Bookings are never deleted.
+- Bookings are never deleted.
+
+### Cancelling
+- The vendor can cancel a booking, paid or unpaid, until 24 hours before travel (Indian time). Exactly 24 hours is still allowed.
+- Travel starts at 12:00 AM on the travel date. A transfer starts at its pickup time, if a valid one is saved.
+- After that, or when the booking is cancelled or completed, there is no button and the server refuses it.
+- Only the booking status changes. Payment status and amounts stay; admin gives the refund by hand. No message is sent.
+- A cancelled booking has no PDF and cannot be paid. Money that still arrives is recorded, and the log says a refund is due.
+- The rule is only in `CancellationRule`. `CancelBooking` locks the booking, so a payment at the same moment is not lost.
 
 ### Amounts in rupees
 All amounts in the panel are in ₹. Saved amounts, the PDF, messages and the admin panel keep their own currency.

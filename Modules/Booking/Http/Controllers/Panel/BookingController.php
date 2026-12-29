@@ -5,6 +5,7 @@ namespace Modules\Booking\Http\Controllers\Panel;
 use App\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Modules\Booking\Actions\Panel\CancelBooking;
 use Modules\Booking\Actions\Panel\UpdateBookingDetails;
 use Modules\Booking\Http\Requests\Panel\AgentBookingRequest;
 use Modules\Booking\Http\Requests\Panel\ListBookingsRequest;
@@ -41,5 +42,16 @@ class BookingController extends Controller
         }
 
         return back()->with('success', 'Booking updated successfully.');
+    }
+
+    public function cancel(AgentBookingRequest $request, CancelBooking $cancel): RedirectResponse
+    {
+        try {
+            $cancel->execute($request->booking());
+        } catch (BookingClosedException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', 'Booking cancelled.');
     }
 }
