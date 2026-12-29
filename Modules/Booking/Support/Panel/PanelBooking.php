@@ -7,6 +7,7 @@ use App\Models\TransferBooking;
 use App\Services\RazorpayService;
 use App\Support\CurrencyFormatter;
 use App\Support\ExchangeRateService;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Modules\Booking\Support\TicketAccess;
 use Modules\Payment\Support\BookingPaymentState;
@@ -51,6 +52,9 @@ abstract class PanelBooking
     abstract public function guestsLabel(): string;
 
     abstract public function rawStatus(): ?string;
+
+    /** @return array<string, string> column values that mark this booking as cancelled */
+    abstract public function cancelledAttributes(): array;
 
     abstract public function total(): float;
 
@@ -112,6 +116,12 @@ abstract class PanelBooking
         return $this->record->travel_date;
     }
 
+    /** 12:00 AM in India on the travel date, unless this kind of booking has a start time. */
+    public function travelStartsAt(): CarbonImmutable
+    {
+        return CarbonImmutable::parse($this->travelDate()->format('Y-m-d'), BookingFilters::TIMEZONE);
+    }
+
     public function bookedAt(): ?CarbonInterface
     {
         return $this->record->created_at?->copy()->timezone(BookingFilters::TIMEZONE);
@@ -168,10 +178,15 @@ abstract class PanelBooking
         return BookingStatusLabel::key($this->rawStatus()) === 'cancelled';
     }
 
-    /** A cancelled or completed trip is history: no edits or driver changes. */
+    /** A cancelled or completed trip is history: no edits, driver changes or cancellation. */
     public function isClosed(): bool
     {
         return in_array(BookingStatusLabel::key($this->rawStatus()), ['cancelled', 'completed'], true);
+    }
+
+    public function canBeCancelled(): bool
+    {
+        return CancellationRule::isAllowed($this);
     }
 
     /** The rate comes from PanelRupeeRates. */

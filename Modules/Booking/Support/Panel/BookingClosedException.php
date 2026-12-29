@@ -13,4 +13,9 @@ final class BookingClosedException extends DomainException
 
         return new self("This booking is already {$status}, so it cannot be changed.");
     }
+
+    public static function tooLateToCancel(int $hours): self
+    {
+        return new self("This booking cannot be cancelled now. Cancelling is possible only until {$hours} hours before travel.");
+    }
 }

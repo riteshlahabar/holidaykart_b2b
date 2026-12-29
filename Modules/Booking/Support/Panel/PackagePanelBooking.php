@@ -55,6 +55,11 @@ final class PackagePanelBooking extends PanelBooking
         return $this->record->booking_status;
     }
 
+    public function cancelledAttributes(): array
+    {
+        return ['booking_status' => 'Cancelled'];
+    }
+
     public function total(): float
     {
         return (float) $this->record->total_amount;

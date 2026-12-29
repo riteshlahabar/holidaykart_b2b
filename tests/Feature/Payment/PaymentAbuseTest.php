@@ -151,7 +151,7 @@ class PaymentAbuseTest extends PaymentTestCase
     {
         $booking = $this->unpaidTransfer($this->vendor);
         $session = $this->payNow($booking);
-        $booking->update(['status' => 'cancelled']);
+        $this->patch(route('agent.bookings.cancel', ['type' => 'transfer', 'id' => $booking->id]))->assertSessionHas('success');
 
         $this->createOrder($session)->assertStatus(422)->assertSee('This booking is cancelled');
         $this->assertNull($session->fresh()->razorpay_order_id);
@@ -162,7 +162,7 @@ class PaymentAbuseTest extends PaymentTestCase
         $booking = $this->unpaidTransfer($this->vendor);
         $session = $this->payNow($booking);
         $this->createOrder($session)->assertOk();
-        $booking->update(['status' => 'cancelled']);
+        $this->patch(route('agent.bookings.cancel', ['type' => 'transfer', 'id' => $booking->id]))->assertSessionHas('success');
 
         $this->pay($session, paise: 100000)->assertRedirect(route('payment.razorpay.success', $session->uuid))->assertSessionMissing('success');
 

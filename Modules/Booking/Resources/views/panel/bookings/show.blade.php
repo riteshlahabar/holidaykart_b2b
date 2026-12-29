@@ -8,6 +8,13 @@
     @if($booking->hasPdf())
         <a class="btn btn-primary" href="{{ $booking->pdfUrl() }}" target="_blank" rel="noopener"><i class="fa fa-file-pdf me-1"></i> Booking PDF</a>
     @endif
+    @if($booking->canBeCancelled())
+        <form class="ms-auto" method="POST" action="{{ route('agent.bookings.cancel', $booking->routeParameters()) }}" onsubmit="return confirm('Cancel this booking? You cannot undo this.');">
+            @csrf
+            @method('PATCH')
+            <button class="btn btn-outline-danger" type="submit">Cancel Booking</button>
+        </form>
+    @endif
 </div>
 <div class="row">
     <div class="col-xl-8">
