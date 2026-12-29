@@ -25,7 +25,11 @@
                         @endif
                         <div class="d-flex justify-content-center gap-3 flex-wrap">
                             @foreach($tickets as $ticket)
-                                <a href="{{ $ticket['url'] }}" target="_blank" rel="noopener" class="primary-btn1"><span>Download PDF {{ $ticket['ref'] }}</span><span>Download PDF {{ $ticket['ref'] }}</span></a>
+                                @php $label = ($ticket['voucher'] ? 'Download Invoice ' : 'Download PDF ').$ticket['ref']; @endphp
+                                @if($ticket['voucher'])
+                                    <a href="{{ $ticket['voucher'] }}" class="primary-btn1"><span>Download Voucher {{ $ticket['ref'] }}</span><span>Download Voucher {{ $ticket['ref'] }}</span></a>
+                                @endif
+                                <a href="{{ $ticket['url'] }}" target="_blank" rel="noopener" class="primary-btn1"><span>{{ $label }}</span><span>{{ $label }}</span></a>
                             @endforeach
                             <a href="{{ route('agent.bookings.index') }}" class="primary-btn1"><span>My Bookings</span><span>My Bookings</span></a>
                             <a href="{{ route('home') }}" class="primary-btn1 black-bg"><span>Home</span><span>Home</span></a>

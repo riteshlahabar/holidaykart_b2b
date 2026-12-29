@@ -45,7 +45,8 @@ Vendor's logo, name, phone, email and address. Links in messages are signed and 
 
 ### Voucher and invoice
 A paid package booking, also a custom package, has two buttons: **Download Voucher** and **Download Invoice**.
-Activities and transfers keep one PDF button.
+Activities and transfers keep one PDF button. The buttons are on the page after booking, the page after payment, the booking page
+and the My Bookings list.
 
 - Invoice: the booking PDF with prices, as before. Emails and WhatsApp send only this one.
 - Voucher: the tour plan for the client, without any price. Same rule as the invoice (`VoucherAccess`, `TicketAccess`).

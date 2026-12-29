@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use Modules\Booking\Services\Cart\CartStore;
+use Modules\Booking\Support\VoucherLinks;
 use Modules\Payment\Actions\CancelPayment;
 use Modules\Payment\Actions\CreatePaymentOrder;
 use Modules\Payment\Actions\VerifyPayment;
@@ -140,8 +141,11 @@ class RazorPayController extends Controller
                 : $redirect;
         }
 
+        $created = $session->cart_payload['created_bookings'] ?? [];
+
         return view('frontend.cart-success', [
-            'createdBookings' => $session->cart_payload['created_bookings'] ?? [],
+            'createdBookings' => $created,
+            'vouchers' => VoucherLinks::for(array_column($created, 'ref')),
             'name' => $session->customer_name ?? '',
             'isPaid' => true,
         ]);

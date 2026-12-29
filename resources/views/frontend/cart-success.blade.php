@@ -36,7 +36,10 @@
                                                 Ref: {{ $b['ref'] }}
                                             </div>
                                             @if($isPaid)
-                                                <a href="{{ route($b['type'] === 'transfer' ? 'transfer.pdf' : 'booking.pdf', $b['ref']) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-pdf me-1"></i>Download PDF</a>
+                                                @isset($vouchers[$b['ref']])
+                                                    <a href="{{ $vouchers[$b['ref']] }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-suitcase-lg me-1"></i>Download Voucher</a>
+                                                @endisset
+                                                <a href="{{ route($b['type'] === 'transfer' ? 'transfer.pdf' : 'booking.pdf', $b['ref']) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-pdf me-1"></i>{{ isset($vouchers[$b['ref']]) ? 'Download Invoice' : 'Download PDF' }}</a>
                                             @elseif(\App\Services\RazorpayService::isEnabled() && auth('agent')->check())
                                                 @if(($b['type'] ?? '') === 'package')
                                                     <a href="{{ route('agent.pay.booking', $b['ref']) }}" class="btn btn-sm btn-primary">Pay now</a>

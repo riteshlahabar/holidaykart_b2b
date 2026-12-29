@@ -20,6 +20,7 @@ use Modules\Booking\Http\Requests\Cart\ValidateCouponRequest;
 use Modules\Booking\Services\Cart\CartCoupon;
 use Modules\Booking\Services\Cart\CartPresenter;
 use Modules\Booking\Services\Cart\CartStore;
+use Modules\Booking\Support\VoucherLinks;
 
 class CartController extends Controller
 {
@@ -101,6 +102,7 @@ class CartController extends Controller
 
         return view('frontend.cart-success', [
             'createdBookings' => $result->createdBookings,
+            'vouchers' => VoucherLinks::for(array_column($result->createdBookings, 'ref')),
             'name' => $result->customerName,
             'isPaid' => $result->isPaid,
         ]);
