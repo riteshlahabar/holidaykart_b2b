@@ -21,7 +21,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Modules\Booking\Services\CustomPackage\BuilderPayload;
+use Modules\Booking\Services\CustomPackage\UnfinishedTripPage;
 use Modules\Catalog\Contracts\TripBuilder;
+use Modules\Vendor\Contracts\UnfinishedWork;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
         BookingRepositoryInterface::class => BookingRepository::class,
         InquiryRepositoryInterface::class => InquiryRepository::class,
         TripBuilder::class => BuilderPayload::class,
+        UnfinishedWork::class => UnfinishedTripPage::class,
     ];
 
     /**

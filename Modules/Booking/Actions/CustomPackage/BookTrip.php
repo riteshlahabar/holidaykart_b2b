@@ -4,6 +4,7 @@ namespace Modules\Booking\Actions\CustomPackage;
 
 use App\Models\Booking;
 use App\Services\BookingService;
+use Modules\Booking\Repositories\UnfinishedTripRepository;
 use Modules\Booking\Services\CustomPackage\TripAssembler;
 use Modules\Booking\Services\CustomPackage\TripCatalog;
 use Modules\Vendor\Models\B2bVendor;
@@ -14,6 +15,7 @@ final class BookTrip
         private readonly TripAssembler $assembler,
         private readonly TripCatalog $catalog,
         private readonly BookingService $bookings,
+        private readonly UnfinishedTripRepository $unfinished,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -21,7 +23,7 @@ final class BookTrip
     {
         $trip = $this->assembler->assemble($data);
 
-        return $this->bookings->createBooking([
+        $booking = $this->bookings->createBooking([
             'b2b_vendor_id' => $vendor->id,
             'package_id' => $this->catalog->placeholderPackageId(),
             'travel_date' => $trip->travelDate,
@@ -42,5 +44,8 @@ final class BookTrip
                 'currency_symbol' => $trip->currencySymbol,
             ],
         ]);
+        $this->unfinished->delete($vendor->id);
+
+        return $booking;
     }
 }

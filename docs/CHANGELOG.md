@@ -12,6 +12,9 @@
   (`2026_12_29_100000`) together with the new code.
 - New tour voucher: a paid package booking has two buttons, "Download Voucher" (tour plan, no prices, `Voucher-<client name>.pdf`)
   and "Download Invoice" (the booking PDF, unchanged). Activities and transfers keep one PDF. No new package and no server step.
+- Customize package page: a half-filled booking is saved by itself and opens again for 7 days, also after logout. Login goes to it,
+  unless the vendor was heading to another page. "Start new" deletes it. New table: run `php artisan migrate` (`2026_12_29_110000`)
+  together with the new code; without it the login and this page show an error.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,

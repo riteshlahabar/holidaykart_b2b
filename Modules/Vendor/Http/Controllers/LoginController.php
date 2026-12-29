@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Modules\Vendor\Actions\AuthenticateAgent;
+use Modules\Vendor\Contracts\UnfinishedWork;
 use Modules\Vendor\Http\Requests\LoginRequest;
 use Modules\Vendor\Support\LocalPath;
 
@@ -28,7 +29,7 @@ class LoginController extends Controller
         return view('agent::auth.login');
     }
 
-    public function store(LoginRequest $request, AuthenticateAgent $authenticate): RedirectResponse
+    public function store(LoginRequest $request, AuthenticateAgent $authenticate, UnfinishedWork $unfinished): RedirectResponse
     {
         $vendor = $authenticate->handle(
             $request->string('email')->toString(),
@@ -37,8 +38,9 @@ class LoginController extends Controller
         );
         $request->session()->regenerate();
 
+        // Continue an unfinished booking, unless the vendor was heading to another page.
         return $vendor->canUsePanel()
-            ? redirect()->intended(route('agent.dashboard'))
+            ? redirect()->intended($unfinished->pageFor($vendor->id) ?? route('agent.dashboard'))
             : redirect()->route('agent.status');
     }
 

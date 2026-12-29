@@ -5,6 +5,7 @@ namespace Modules\Booking\Services\CustomPackage;
 use App\Models\Tax;
 use App\Models\TransferRoute;
 use App\Models\TravelPackage;
+use Modules\Booking\Repositories\UnfinishedTripRepository;
 use Modules\Catalog\Contracts\TripBuilder;
 
 final class BuilderPayload implements TripBuilder
@@ -17,10 +18,13 @@ final class BuilderPayload implements TripBuilder
         private readonly TransferCard $transferCard,
         private readonly DraftRepository $drafts,
         private readonly DraftPresenter $draftPresenter,
+        private readonly UnfinishedTripRepository $unfinished,
+        private readonly UnfinishedTripPresenter $unfinishedPresenter,
     ) {}
 
     public function payload(int $vendorId, int $draftId = 0): array
     {
+        $restoreSave = $this->draft($vendorId, $draftId);
         $vehicles = $this->catalog->vehicles();
         $destinations = $this->catalog->destinations();
         $activities = $this->catalog->activities()
@@ -41,7 +45,8 @@ final class BuilderPayload implements TripBuilder
             'customPackageTaxes' => $this->taxes(),
             ...$this->urls(),
             'loggedIn' => true,
-            'restoreSave' => $this->draft($vendorId, $draftId),
+            'restoreSave' => $restoreSave,
+            'restoreUnfinished' => $restoreSave ? null : $this->unfinishedTrip($vendorId),
             'csrf' => csrf_token(),
         ];
     }
@@ -87,6 +92,8 @@ final class BuilderPayload implements TripBuilder
             'startInquiryUrl' => route('packages.custom.start-inquiry'),
             'submitInquiryUrl' => route('packages.custom.submit-inquiry'),
             'saveUrl' => route('packages.custom.save'),
+            'unfinishedUrl' => route('packages.custom.unfinished'),
+            'builderUrl' => route('packages', ['tab' => 'customize']),
             'bookNowUrl' => route('packages.custom.book-now'),
             // Used only when the session ends while the page is open.
             'loginUrl' => route('agent.login', ['redirect' => self::PAGE]),
@@ -100,5 +107,13 @@ final class BuilderPayload implements TripBuilder
         $draft = $draftId > 0 ? $this->drafts->findActive($draftId, $vendorId) : null;
 
         return $draft ? $this->draftPresenter->forBuilder($draft) : null;
+    }
+
+    /** @return array{builder_state: array<string, mixed>, date_expired: bool}|null */
+    private function unfinishedTrip(int $vendorId): ?array
+    {
+        $trip = $this->unfinished->findActive($vendorId);
+
+        return $trip ? $this->unfinishedPresenter->forBuilder($trip) : null;
     }
 }

@@ -5,6 +5,7 @@ namespace Modules\Booking\Actions\CustomPackage;
 use App\Mail\CustomPackageInquiryConfirmationMail;
 use App\Mail\CustomPackageInquiryMail;
 use App\Repositories\Contracts\InquiryRepositoryInterface;
+use Modules\Booking\Repositories\UnfinishedTripRepository;
 use Modules\Booking\Services\CustomPackage\CustomTrip;
 use Modules\Booking\Services\CustomPackage\InquiryMailer;
 use Modules\Booking\Services\CustomPackage\Pricing\PricedItem;
@@ -21,6 +22,7 @@ final class SubmitInquiry
         private readonly TripAssembler $assembler,
         private readonly InquiryRepositoryInterface $inquiries,
         private readonly InquiryMailer $mailer,
+        private readonly UnfinishedTripRepository $unfinished,
     ) {}
 
     /**
@@ -36,6 +38,7 @@ final class SubmitInquiry
             'subject' => 'Custom Package Inquiry',
             'message' => $this->message($trip),
         ]);
+        $this->unfinished->delete($vendor->id);
 
         $details = $trip->inquiryData();
         $this->mailer->toAdmin(new CustomPackageInquiryMail($details, $meta));

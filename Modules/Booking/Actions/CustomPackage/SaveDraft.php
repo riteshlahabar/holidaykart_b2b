@@ -3,6 +3,7 @@
 namespace Modules\Booking\Actions\CustomPackage;
 
 use App\Models\CustomPackageSave;
+use Modules\Booking\Repositories\UnfinishedTripRepository;
 use Modules\Booking\Services\CustomPackage\DraftRepository;
 use Modules\Booking\Services\CustomPackage\TripAssembler;
 use Modules\Vendor\Models\B2bVendor;
@@ -12,6 +13,7 @@ final class SaveDraft
     public function __construct(
         private readonly TripAssembler $assembler,
         private readonly DraftRepository $drafts,
+        private readonly UnfinishedTripRepository $unfinished,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -19,7 +21,7 @@ final class SaveDraft
     {
         $trip = $this->assembler->assemble($data);
 
-        return $this->drafts->create($vendor->id, [
+        $draft = $this->drafts->create($vendor->id, [
             'title' => $trip->title(),
             'travel_date' => $trip->travelDate,
             'days' => $trip->dayCount,
@@ -38,5 +40,8 @@ final class SaveDraft
             'currency_code' => $trip->currencyCode,
             'currency_symbol' => $trip->currencySymbol,
         ]);
+        $this->unfinished->delete($vendor->id);
+
+        return $draft;
     }
 }
