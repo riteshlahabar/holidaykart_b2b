@@ -12,6 +12,9 @@
   (`2026_12_29_100000`) together with the new code.
 - New tour voucher: a paid package booking has two buttons, "Download Voucher" (tour plan, no prices, `Voucher-<client name>.pdf`)
   and "Download Invoice" (the booking PDF, unchanged). Activities and transfers keep one PDF. No new package and no server step.
+- The invoice of a package or activity booking has the new layout of the online project, with the footer kept on the page. A custom
+  package lists each day with its transfers, activities and prices. A coupon shows as a discount line, and the lines add up to the total.
+  All amounts are in rupees, equal to "Total" in the vendor panel. The voucher, the transfer PDF and the messages did not change.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,

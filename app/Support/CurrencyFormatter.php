@@ -115,16 +115,6 @@ class CurrencyFormatter
         return self::formatPdf($amount, $package->tradingCountry, $decimals);
     }
 
-    /** Format a stored booking amount in the customer's chosen display currency (PDF-safe). */
-    public static function formatPdfForBooking(Booking $booking, float|int|string $amount, ?int $decimals = null): string
-    {
-        $fromCode = self::codeForBooking($booking);
-        $displayCode = $booking->display_currency_code ?: $fromCode;
-        $storedRate = self::storedRate($booking);
-
-        return self::formatPdfForDisplay($amount, $fromCode, $displayCode, $decimals, $storedRate);
-    }
-
     /** Format a transfer booking amount in the customer's chosen display currency (PDF-safe). */
     public static function formatPdfForTransferBooking(TransferBooking $booking, float|int|string $amount, ?int $decimals = null): string
     {

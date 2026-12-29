@@ -224,14 +224,20 @@ abstract class PanelBooking
     /** Whether the customer's PDF has another currency or amount than the total in the panel. */
     public function hasOtherTotalOnPdf(): bool
     {
-        [$amount, $code] = ExchangeRateService::inDisplayCurrency(
+        [$amount, $code] = $this->totalOnPdf();
+
+        return $code !== $this->price()->code() || abs($amount - $this->price()->of($this->total())) >= 0.005;
+    }
+
+    /** @return array{0: float, 1: string} amount and currency: the one the customer chose, at the rate saved on the booking */
+    protected function totalOnPdf(): array
+    {
+        return ExchangeRateService::inDisplayCurrency(
             $this->total(),
             $this->currencyCode(),
             $this->record->display_currency_code,
             CurrencyFormatter::storedRate($this->record),
         );
-
-        return $code !== $this->price()->code() || abs($amount - $this->price()->of($this->total())) >= 0.005;
     }
 
     /** @return array<string, string> field => label, only the documents this booking has */

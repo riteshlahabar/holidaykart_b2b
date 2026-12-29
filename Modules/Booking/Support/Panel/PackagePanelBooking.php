@@ -73,7 +73,13 @@ final class PackagePanelBooking extends PanelBooking
 
     public function customerTotal(): string
     {
-        return CurrencyFormatter::formatForBooking($this->record, $this->total());
+        return $this->money($this->total());
+    }
+
+    /** The invoice is in rupees by the same rule as the panel, see InvoiceBuilder. */
+    protected function totalOnPdf(): array
+    {
+        return [$this->price()->of($this->total()), $this->price()->code()];
     }
 
     public function tripDetails(): array
