@@ -19,6 +19,7 @@
 | 10e | White admin sidebar; vendor panel amounts in rupees; blocked images on the server | Done; 557 tests pass on 24/12/2026 |
 | 10f | Destination menu; right price on the destination page | Done; 567 tests pass on 29/12/2026 |
 | 10g | Tour voucher PDF, vendor cancel up to 24 hours before travel, price change counted in the profit report | Done; 644 tests pass on 29/12/2026 |
+| 10h | From the online project (19/12/2026): Pay Now on the Customize page, unfinished booking opens again, invoice day by day in rupees | Done; 712 tests pass on 29/12/2026 |
 | 11 | Go live, see [deployment](deployment.md) | Started: site and images are online. Checks below are open |
 
 Wallet and credit: not needed. The user chose Razorpay only (24/12/2026).
