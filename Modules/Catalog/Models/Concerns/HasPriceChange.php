@@ -7,10 +7,21 @@ use Modules\Pricing\Contracts\PackagePriceChange;
 /** Package prices with the percentage that admin has set for today. The saved prices never change. */
 trait HasPriceChange
 {
+    private bool $ignoresPriceChange = false;
+
+    /** The same package at its saved prices, to see how much today's percentage makes. */
+    public function withoutPriceChange(): static
+    {
+        $package = clone $this;
+        $package->ignoresPriceChange = true;
+
+        return $package;
+    }
+
     /** Use on a price read from the package, once. An activity keeps its price. */
     public function withPriceChange(float $price): float
     {
-        return $this->isActivity() ? $price : app(PackagePriceChange::class)->apply($price);
+        return $this->isActivity() || $this->ignoresPriceChange ? $price : app(PackagePriceChange::class)->apply($price);
     }
 
     /**

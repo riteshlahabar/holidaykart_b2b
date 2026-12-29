@@ -16,7 +16,11 @@ Status: Built with B2C prices, a price change % by booking date, and a discount 
 - Cart: the cart page and the checkout price each package again, so the price of the booking day is charged.
   A payment page that is already open keeps its price for 30 minutes, as before.
 - Existing bookings keep their price, also an unpaid one that is paid later.
-- The admin profit report uses the saved commission, so it does not include this change.
+- The admin profit includes what this % added or took away. Example: 2 persons at 10,000 with +10% adds 2,000.
+  It is before tax and coupon, in the booking's currency.
+- Each booking keeps that amount (`b2b_price_change`), so a later change of the period does not touch it. Bookings
+  made before this column (29/12/2026) have no amount and count as 0. Only `PriceChangeAmount` in the Booking module
+  works it out. It is never sent to the browser.
 - Today's % comes only from `Modules/Pricing/Services/CurrentPackagePriceChange`. Screens use the package's
   `customerDisplayPrice()`, `currentPersonPricing()` or `withPriceChange()`; never add the % anywhere else.
 

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Modules\Booking\Services\Notifications\PackageBookingNotifier;
 use Modules\Booking\Services\Pricing\PackageQuoter;
+use Modules\Booking\Services\Pricing\PriceChangeAmount;
 use Modules\Shared\Currency\CurrencyConverter;
 
 /** Saves a package, activity or custom package booking and tells the customer about it. */
@@ -21,6 +22,7 @@ final class PackageBookingCreator
         private readonly BookingRepositoryInterface $bookings,
         private readonly PackageRepositoryInterface $packages,
         private readonly PackageQuoter $quoter,
+        private readonly PriceChangeAmount $priceChange,
         private readonly CurrencyConverter $currency,
         private readonly ActivityOffer $offer,
         private readonly ActivityBookingRules $rules,
@@ -62,6 +64,7 @@ final class PackageBookingCreator
             $this->rules->check($package, $data);
             $quote = $this->quoter->quote($package, $data);
             $this->assertPriced((float) $quote['total_price']);
+            $quote['price_change'] = $this->priceChange->of($package, $data, $quote);
         }
         $displayCode = CurrencyFormatter::displayCode($data['display_currency_code'] ?? null);
         $baseCode = $package->currencyCode();
@@ -77,6 +80,8 @@ final class PackageBookingCreator
             'base_price' => $package->base_price,
             'admin_commission' => $package->admin_commission,
             'discount' => $package->discount,
+            // Empty for a payment page that was opened before this amount was saved.
+            'b2b_price_change' => $quote['price_change'] ?? null,
             'activity_meta' => $this->meta->build($package, $data, (float) $quote['unit_price'], $exchangeRate),
         ];
     }
@@ -96,6 +101,7 @@ final class PackageBookingCreator
             'base_price' => $price,
             'admin_commission' => 0.0,
             'discount' => (float) ($data['coupon_discount'] ?? 0),
+            'b2b_price_change' => 0.0,
             'activity_meta' => $this->meta->withGuests($meta, $data),
         ];
     }

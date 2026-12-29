@@ -13,6 +13,7 @@ class Booking extends Model
     protected $fillable = [
         'b2b_vendor_id',
         'b2b_discount_percent',
+        'b2b_price_change',
         'booking_id',
         'customer_name',
         'email',
@@ -91,6 +92,7 @@ class Booking extends Model
         'base_price' => 'decimal:2',
         'admin_commission' => 'decimal:2',
         'discount' => 'decimal:2',
+        'b2b_price_change' => 'decimal:2',
         'activity_meta' => 'array',
         'driver_details_sent' => 'boolean',
     ];

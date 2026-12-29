@@ -10,6 +10,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 use Modules\Booking\Rules\BookablePackage;
+use Modules\Booking\Services\Pricing\PriceChangeAmount;
 use Modules\Shared\Support\IndianDate;
 
 /** Applies the checkout choices to the cart and prices every item again from the catalog. */
@@ -24,6 +25,7 @@ class CartPricing
     public function __construct(
         private readonly CartCatalog $catalog,
         private readonly BookingService $bookings,
+        private readonly PriceChangeAmount $priceChange,
         private readonly ActivityItemDescriber $describer,
         private readonly ActivityChoices $choices,
     ) {}
@@ -67,7 +69,10 @@ class CartPricing
      */
     public function package(TravelPackage $package, array $item): array
     {
-        $item = $this->withQuote($item, $this->bookings->quotePackage($package, Arr::only($item, self::QUOTE_FIELDS)));
+        $choices = Arr::only($item, self::QUOTE_FIELDS);
+        $quote = $this->bookings->quotePackage($package, $choices);
+        $item = $this->withQuote($item, $quote);
+        $item['price_change'] = $this->priceChange->of($package, $choices, $quote);
 
         return $this->describer->describe($package, $item);
     }

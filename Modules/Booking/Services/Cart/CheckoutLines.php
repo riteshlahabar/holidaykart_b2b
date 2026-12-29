@@ -11,7 +11,7 @@ use Modules\Shared\Currency\RateUnavailable;
 /** Builds the booking lines of a checkout and spreads the coupon discount over them. */
 class CheckoutLines
 {
-    private const PRICE_FIELDS = ['unit_price', 'subtotal', 'tax_amount', 'tax_breakdown', 'total_price'];
+    private const PRICE_FIELDS = ['unit_price', 'subtotal', 'tax_amount', 'tax_breakdown', 'total_price', 'price_change'];
 
     public function __construct(
         private readonly PackageLineBuilder $packages,

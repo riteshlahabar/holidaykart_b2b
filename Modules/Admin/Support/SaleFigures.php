@@ -17,6 +17,7 @@ final readonly class SaleFigures
         public float $unitDiscount,
         public float $total,
         public float $vendorDiscount,
+        public float $priceChange,
         public bool $cancelled,
     ) {}
 
@@ -33,6 +34,8 @@ final readonly class SaleFigures
             $unit['discount'],
             (float) $booking->total_amount,
             VendorCharge::of((float) $booking->total_amount, $booking->b2b_discount_percent)->discount(),
+            // Empty on old bookings: the change is not known, so it counts as 0.
+            (float) $booking->b2b_price_change,
             strtolower((string) $booking->booking_status) === 'cancelled',
         );
     }
@@ -50,6 +53,7 @@ final readonly class SaleFigures
             $cost('discount'),
             (float) $booking->quoted_price,
             VendorCharge::of((float) $booking->quoted_price, $booking->b2b_discount_percent)->discount(),
+            0.0,
             strtolower((string) $booking->status) === 'cancelled',
         );
     }
@@ -71,7 +75,7 @@ final readonly class SaleFigures
 
     public function profit(): float
     {
-        return $this->cancelled ? 0.0 : $this->commission() - $this->discount() - $this->vendorDiscount;
+        return $this->cancelled ? 0.0 : $this->commission() - $this->discount() - $this->vendorDiscount + $this->priceChange;
     }
 
     public function money(float $amount): string
