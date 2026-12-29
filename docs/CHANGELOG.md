@@ -12,6 +12,8 @@
   (`2026_12_29_100000`) together with the new code.
 - New tour voucher: a paid package booking has two buttons, "Download Voucher" (tour plan, no prices, `Voucher-<client name>.pdf`)
   and "Download Invoice" (the booking PDF, unchanged). Activities and transfers keep one PDF. No new package and no server step.
+- Customize package page: "Book Now" is now "Pay Now" and goes straight to the payment page of the new booking. When online payment
+  is off, it stays "Book Now" as before. The "Send Enquiry" button is removed; "Save and Continue" is unchanged.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,

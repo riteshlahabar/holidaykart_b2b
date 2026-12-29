@@ -18,6 +18,7 @@ use Modules\Booking\Services\CustomPackage\DraftPresenter;
 use Modules\Booking\Services\CustomPackage\DraftRepository;
 use Modules\Booking\Services\CustomPackage\RequestMeta;
 use Modules\Booking\Services\TicketPdf;
+use Modules\Payment\Contracts\PaymentGateway;
 use Symfony\Component\HttpFoundation\Response;
 
 class CustomPackageController extends Controller
@@ -68,14 +69,15 @@ class CustomPackageController extends Controller
         return response()->json($presenter->saved($save->handle($request->user('agent'), $request->validated())));
     }
 
-    public function bookNow(TripRequest $request, BookTrip $book): JsonResponse
+    /** With online payment on, the browser goes straight to the payment step of the new booking. */
+    public function bookNow(TripRequest $request, BookTrip $book, PaymentGateway $gateway): JsonResponse
     {
         $booking = $book->handle($request->user('agent'), $request->validated());
 
         return response()->json([
             'success' => true,
             'message' => 'Booking created. Redirecting…',
-            'redirect' => route('booking.success', $booking->booking_id),
+            'redirect' => route($gateway->isEnabled() ? 'agent.pay.booking' : 'booking.success', $booking->booking_id),
         ]);
     }
 
