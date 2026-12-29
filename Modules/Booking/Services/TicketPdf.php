@@ -8,6 +8,8 @@ use App\Models\Setting;
 use App\Models\TransferBooking;
 use Barryvdh\DomPDF\PDF;
 use Illuminate\Contracts\Container\Container;
+use Modules\Booking\Services\Voucher\VoucherBuilder;
+use Modules\Booking\Services\Voucher\VoucherPageNumbers;
 use Modules\Booking\Support\TicketAccess;
 use Modules\Vendor\Models\B2bVendor;
 use Modules\Vendor\Support\VendorBrand;
@@ -20,6 +22,7 @@ final class TicketPdf
     public function __construct(
         private readonly Container $container,
         private readonly VendorBrand $vendorBrand,
+        private readonly VoucherBuilder $vouchers,
     ) {}
 
     public function package(Booking $booking): PDF
@@ -28,6 +31,22 @@ final class TicketPdf
         $booking->loadMissing(['package.tradingCountry', 'b2bVendor']);
 
         return $this->render('pdf.booking-ticket', ['booking' => $booking], $booking->b2bVendor);
+    }
+
+    /** The tour plan for the client, without any amount. The invoice is package(). */
+    public function voucher(Booking $booking): PDF
+    {
+        TicketAccess::assertReady($booking);
+        $booking->loadMissing(['package', 'b2bVendor']);
+
+        $pdf = $this->render('pdf.voucher', ['voucher' => $this->vouchers->build($booking)], $booking->b2bVendor);
+
+        // The fonts and their measurements are in the project, so nothing has to be written on the server.
+        $pdf->setOption(['fontDir' => resource_path('fonts/voucher'), 'isFontSubsettingEnabled' => true]);
+        $pdf->getDomPDF()->getFontMetrics()->loadFontFamilies();
+        $pdf->getDomPDF()->setCallbacks([['event' => 'end_document', 'f' => new VoucherPageNumbers]]);
+
+        return $pdf;
     }
 
     public function transfer(TransferBooking $booking): PDF

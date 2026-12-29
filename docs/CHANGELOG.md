@@ -1,5 +1,9 @@
 # Changelog
 
+## 29/12/2026
+- New tour voucher: a paid package booking has two buttons, "Download Voucher" (tour plan, no prices, `Voucher-<client name>.pdf`)
+  and "Download Invoice" (the booking PDF, unchanged). Activities and transfers keep one PDF. No new package and no server step.
+
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,
   because git does not include them. All 277 images were checked and open.

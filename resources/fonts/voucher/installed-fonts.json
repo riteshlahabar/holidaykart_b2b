@@ -1,0 +1,14 @@
+{
+    "barlow": {
+        "normal": "Barlow-Regular",
+        "bold": "Barlow-SemiBold"
+    },
+    "barlow condensed": {
+        "normal": "BarlowCondensed-Medium",
+        "bold": "BarlowCondensed-SemiBold"
+    },
+    "hind": {
+        "normal": "Hind-Regular",
+        "bold": "Hind-SemiBold"
+    }
+}
