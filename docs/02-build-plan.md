@@ -17,18 +17,20 @@
 | 10c | Remove old B2C bookings, inquiries, payment and coupon use records from the B2B data | Done on the local database on 24/12/2026, after a backup |
 | 10d | Package price change: % up or down by booking date | Done; 536 tests pass on 24/12/2026 |
 | 10e | White admin sidebar; vendor panel amounts in rupees; blocked images on the server | Done; 557 tests pass on 24/12/2026 |
+| 10f | Destination menu; right price on the destination page | Done; 567 tests pass on 29/12/2026 |
+| 10g | Tour voucher PDF, vendor cancel up to 24 hours before travel, price change counted in the profit report | Done; 644 tests pass on 29/12/2026 |
 | 11 | Go live, see [deployment](deployment.md) | Started: site and images are online. Checks below are open |
 
 Wallet and credit: not needed. The user chose Razorpay only (24/12/2026).
 
 Still open for go-live:
-- Upload the latest code: white sidebar and rupee amounts
+- Upload the latest code (work up to 29/12/2026) and run `php artisan migrate --force`, after a database backup.
+  Without it, package, activity and custom package bookings cannot be saved
 - The hosting and repository settings given to the user
 - Razorpay, email and WhatsApp details, then one small real payment
 - The other checks in [deployment](deployment.md), with both cron jobs and the daily backup
 - THB rate in Settings > Currency Rates, if the server gets no online rate
 
 Open questions for the user:
-- Until what time can a vendor cancel? No cancel until then
-- Should the admin profit report count the package price change?
-- Should the destination page show the 4% markup and the right currency sign?
+- Should a vendor be stopped from moving the travel date in the last 24 hours? Today they can move it later, then cancel
+- Should the "Admin Earnings Details" box show the package price change as its own line?
