@@ -130,7 +130,7 @@
                                     </a>
                                     <div class="price-area">
                                         <h6>Per Person</h6>
-                                        <span>₹{{ number_format($package->withPriceChange((float) $package->price)) }}</span>
+                                        @include('frontend.partials.hk-price', ['package' => $package, 'amount' => $package->customerDisplayPrice()])
                                     </div>
                                 </div>
                             </div>

@@ -37,4 +37,5 @@ upload or share it.
 - `users.is_active` and `blog_categories.is_active` are for the toggles in their lists (24/12/2026).
 - `b2b_vendors.discount_percent` is the vendor's discount. `bookings` and `transfer_bookings` keep the % of
   that booking in `b2b_discount_percent` (24/12/2026).
+- `bookings.b2b_price_change` is what the package price change added or took away, for the admin profit (29/12/2026).
 - The migration that removes `customers` cannot be undone. Back up first.

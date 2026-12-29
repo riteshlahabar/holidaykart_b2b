@@ -4,6 +4,7 @@
 - Top menu: new item Destination, separate from Packages, with a list of all published places, on desktop and mobile. In the classic
   design the list opens under the Destinations item it already had.
   A place opens the Prebuild Packages page with only the packages of that place. New places from admin appear by themselves.
+- Fixed: the page of one destination shows the same price and currency as the package cards. It left out the markup and always showed ₹.
 - Admin report: the profit now includes what the package price change added or took away. The amount is saved with each new
   booking; older bookings count as 0. Prices do not change. New column: run `php artisan migrate`
   (`2026_12_29_100000`) together with the new code.
