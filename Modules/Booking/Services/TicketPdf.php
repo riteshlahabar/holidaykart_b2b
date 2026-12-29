@@ -8,6 +8,7 @@ use App\Models\Setting;
 use App\Models\TransferBooking;
 use Barryvdh\DomPDF\PDF;
 use Illuminate\Contracts\Container\Container;
+use Modules\Booking\Services\Invoice\InvoiceBuilder;
 use Modules\Booking\Services\Voucher\VoucherBuilder;
 use Modules\Booking\Services\Voucher\VoucherPageNumbers;
 use Modules\Booking\Support\TicketAccess;
@@ -23,14 +24,16 @@ final class TicketPdf
         private readonly Container $container,
         private readonly VendorBrand $vendorBrand,
         private readonly VoucherBuilder $vouchers,
+        private readonly InvoiceBuilder $invoices,
     ) {}
 
+    /** The invoice, with prices. */
     public function package(Booking $booking): PDF
     {
         TicketAccess::assertReady($booking);
         $booking->loadMissing(['package.tradingCountry', 'b2bVendor']);
 
-        return $this->render('pdf.booking-ticket', ['booking' => $booking], $booking->b2bVendor);
+        return $this->render('pdf.booking-ticket', ['booking' => $booking, 'invoice' => $this->invoices->build($booking)], $booking->b2bVendor);
     }
 
     /** The tour plan for the client, without any amount. The invoice is package(). */

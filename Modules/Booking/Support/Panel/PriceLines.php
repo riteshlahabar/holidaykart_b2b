@@ -26,8 +26,8 @@ final class PriceLines
         return $lines;
     }
 
-    /** @return list<array{label: string, amount: float}> */
-    private static function taxes(PanelBooking $booking): array
+    /** @return list<array{label: string, amount: float}> in the booking's own currency; the invoice uses them too */
+    public static function taxes(PanelBooking $booking): array
     {
         $record = $booking->record();
 
@@ -38,7 +38,7 @@ final class PriceLines
         return array_map(fn (array $line): array => [
             'label' => ($line['name'] ?? 'Tax').' ('.number_format((float) ($line['percentage'] ?? 0), 2).'%)',
             'amount' => (float) ($line['amount'] ?? 0),
-        ], array_values($record->tax_breakdown));
+        ], array_values(array_filter((array) $record->tax_breakdown, 'is_array')));
     }
 
     private static function paise(float $amount): int

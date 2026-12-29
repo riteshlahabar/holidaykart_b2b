@@ -101,9 +101,15 @@ class RupeePriceTest extends PaymentTestCase
         $label = "On the customer's PDF";
         $inRupees = $this->thbPackage(['display_currency_code' => 'INR', 'activity_meta' => ['exchange_rate' => 2.6537]]);
 
+        // The invoice of a package is in rupees like the panel. The PDF of a transfer keeps the customer's currency.
         $this->assertNull($this->line($inRupees, $label));
-        $this->assertSame('฿ 737.79', $this->line($this->thbPackage(), $label));
-        $this->assertSame('$ 22.13', $this->line($this->thbPackage(['display_currency_code' => 'USD', 'activity_meta' => ['exchange_rate' => 0.03]]), $label));
+        $this->assertNull($this->line($this->thbPackage(), $label));
+        $this->assertNull($this->line($this->thbPackage(['display_currency_code' => 'USD', 'activity_meta' => ['exchange_rate' => 0.03]]), $label));
+
+        $transfer = fn (array $shown): TransferBooking => $this->unpaidTransfer($this->vendor, ['quoted_price' => 737.79] + $shown);
+        $this->assertNull($this->line($transfer(['display_currency_code' => 'INR', 'exchange_rate' => 2.6537]), $label));
+        $this->assertSame('฿ 737.79', $this->line($transfer([]), $label));
+        $this->assertSame('$ 22.13', $this->line($transfer(['display_currency_code' => 'USD', 'exchange_rate' => 0.03]), $label));
     }
 
     public function test_paid_booking_keeps_the_paid_amount_after_the_rate_changed(): void
@@ -163,13 +169,13 @@ class RupeePriceTest extends PaymentTestCase
         }
     }
 
-    public function test_pdf_and_customer_texts_keep_their_currency(): void
+    public function test_customer_texts_keep_their_currency(): void
     {
         Setting::set('razorpay_enabled', '0');
         $booking = $this->thbPackage();
         $this->detailPage($booking);
 
         $this->assertSame([null, '737.79', 1], [$booking->fresh()->display_currency_code, $booking->fresh()->total_amount, $booking->fresh()->activity_meta['exchange_rate']]);
-        $this->assertSame('THB 737.79', CurrencyFormatter::formatPdfForBooking($booking->fresh(), 737.79));
+        $this->assertSame('฿ 737.79', CurrencyFormatter::formatForBooking($booking->fresh(), 737.79));
     }
 }

@@ -14,6 +14,9 @@
   and "Download Invoice" (the booking PDF, unchanged). Activities and transfers keep one PDF. No new package and no server step.
 - Customize package page: "Book Now" is now "Pay Now" and goes straight to the payment page of the new booking. When online payment
   is off, it stays "Book Now" as before. The "Send Enquiry" button is removed; "Save and Continue" is unchanged.
+- The invoice of a package or activity booking has the new layout of the online project, with the footer kept on the page. A custom
+  package lists each day with its transfers, activities and prices. A coupon shows as a discount line, and the lines add up to the total.
+  All amounts are in rupees, equal to "Total" in the vendor panel. The voucher, the transfer PDF and the messages did not change.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,
