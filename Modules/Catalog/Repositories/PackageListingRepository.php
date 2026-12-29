@@ -75,7 +75,7 @@ final class PackageListingRepository
 
     public function forDestination(Destination $destination, int $limit = 6): Collection
     {
-        return $this->atDestination($destination)->latest()->take($limit)->get();
+        return $this->atDestination($destination)->with('tradingCountry')->latest()->take($limit)->get();
     }
 
     public function countForDestination(Destination $destination): int

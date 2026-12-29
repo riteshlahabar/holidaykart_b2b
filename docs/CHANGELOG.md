@@ -4,6 +4,7 @@
 - Top menu: new item Destination, separate from Packages, with a list of all published places, on desktop and mobile. In the classic
   design the list opens under the Destinations item it already had.
   A place opens the Prebuild Packages page with only the packages of that place. New places from admin appear by themselves.
+- Fixed: the page of one destination shows the same price and currency as the package cards. It left out the markup and always showed ₹.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,
