@@ -97,18 +97,22 @@ class CatalogPagesTest extends TestCase
             $this->get(route('about'))->assertOk()
                 ->assertSee('<a href="'.e(route('packages', ['tab' => 'ready', 'location' => 'Phuket'])).'">Phuket</a>', false)
                 ->assertSee('<a href="'.e(route('packages', ['tab' => 'ready', 'location' => 'Koh Samui & Krabi'])).'">Koh Samui &amp; Krabi</a>', false)
-                ->assertDontSee('Hidden Bay');
+                ->assertDontSee('Hidden Bay')
+                // A menu item of its own, outside the Packages list.
+                ->assertSeeInOrder($theme === 'modern'
+                    ? ['Customize Package', '</ul>', 'sub-menu--places', 'Phuket</a>']
+                    : ['hkc-submenu--places', 'Phuket</a>', '</ul>', 'Prebuild Package'], false);
         }
     }
 
-    public function test_menu_has_no_destination_item_without_published_places(): void
+    public function test_menu_has_no_place_list_without_published_places(): void
     {
         $this->makePlace('Hidden Bay', 'draft');
         $this->actingAsAgent();
 
-        foreach (['modern' => 'sub-menu-toggle', 'classic' => 'hkc-submenu__toggle'] as $theme => $toggle) {
+        foreach (['modern' => 'sub-menu--places', 'classic' => 'hkc-submenu--places'] as $theme => $list) {
             Setting::set('frontend_theme', $theme);
-            $this->get(route('about'))->assertOk()->assertDontSee($toggle, false);
+            $this->get(route('about'))->assertOk()->assertDontSee($list, false);
         }
     }
 

@@ -68,7 +68,23 @@
                 </button>
                 <ul class="hkc-menu" id="hkc-menu">
                     <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a></li>
-                    <li><a href="{{ route('destinations') }}" class="{{ request()->routeIs('destinations*') ? 'is-active' : '' }}">Destinations</a></li>
+                    <li @class(['hkc-has-dropdown' => $menuPlaces->isNotEmpty()])>
+                        <a href="{{ route('destinations') }}" class="{{ request()->routeIs('destinations*') ? 'is-active' : '' }}">
+                            Destinations
+                            @if($menuPlaces->isNotEmpty())
+                                <i class="bi bi-chevron-down"></i>
+                            @endif
+                        </a>
+                        @if($menuPlaces->isNotEmpty())
+                            <ul class="hkc-submenu hkc-submenu--places">
+                                @foreach($menuPlaces as $place)
+                                    <li>
+                                        <a href="{{ route('packages', ['tab' => 'ready', 'location' => $place]) }}">{{ $place }}</a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </li>
                     <li class="hkc-has-dropdown {{ request()->routeIs('packages*') ? 'is-active' : '' }}">
                         <a href="{{ route('packages') }}" class="{{ request()->routeIs('packages*') ? 'is-active' : '' }}">
                             Tour Packages <i class="bi bi-chevron-down"></i>
@@ -80,20 +96,6 @@
                             <li>
                                 <a href="{{ route('packages', ['tab' => 'customize']) }}">Customize Package</a>
                             </li>
-                            @if($menuPlaces->isNotEmpty())
-                                <li class="hkc-has-dropdown">
-                                    <a role="button" tabindex="0" class="hkc-submenu__toggle">
-                                        Destination <i class="bi bi-chevron-right d-none d-lg-inline"></i><i class="bi bi-chevron-down d-lg-none"></i>
-                                    </a>
-                                    <ul class="hkc-submenu">
-                                        @foreach($menuPlaces as $place)
-                                            <li>
-                                                <a href="{{ route('packages', ['tab' => 'ready', 'location' => $place]) }}">{{ $place }}</a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </li>
-                            @endif
                         </ul>
                     </li>
                     <li><a href="{{ route('activities') }}" class="{{ request()->routeIs('activities*') ? 'is-active' : '' }}">Activities</a></li>

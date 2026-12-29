@@ -301,16 +301,14 @@ body.hk-theme-classic h6 {
     display: block;
   }
 
-  /* Tour Packages > Destination: opens beside the item, a long list scrolls inside the screen */
-  .hkc-submenu .hkc-submenu {
-    left: 100%;
-    top: -9px;
+  /* Destinations: a long list scrolls inside the screen */
+  .hkc-submenu--places {
     max-width: 280px;
-    max-height: max(150px, calc(100vh - 380px));
+    max-height: max(150px, calc(100vh - 310px));
     overflow-y: auto;
   }
 
-  .hkc-submenu .hkc-submenu a {
+  .hkc-submenu.hkc-submenu--places a {
     white-space: normal;
   }
 }
@@ -421,8 +419,7 @@ body.hk-theme-classic h6 {
     padding-left: 24px;
     font-size: 11px;
   }
-  .hkc-submenu .hkc-submenu a {
-    padding-left: 36px;
+  .hkc-submenu.hkc-submenu--places a {
     white-space: normal;
   }
   /* The header is sticky: an open menu longer than the screen scrolls inside it */

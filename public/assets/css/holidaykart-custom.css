@@ -2241,10 +2241,10 @@ table {
   background-color: var(--hk-orange);
 }
 
-/* Packages > Destination: a long list scrolls inside the screen */
+/* Destination menu: a long list scrolls inside the screen */
 @media (min-width: 992px) {
-  header.style-1 .main-menu .sub-menu .sub-menu {
-    max-height: max(150px, calc(100vh - 260px));
+  header.style-1 .main-menu .sub-menu--places {
+    max-height: max(150px, calc(100vh - 180px));
     overflow-y: auto;
   }
 }

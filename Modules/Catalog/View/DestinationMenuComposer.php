@@ -5,7 +5,7 @@ namespace Modules\Catalog\View;
 use App\Repositories\Contracts\DestinationRepositoryInterface;
 use Illuminate\View\View;
 
-/** Supplies the place names for Packages > Destination in the top menu. */
+/** Supplies the place names for the Destination item in the top menu. */
 final class DestinationMenuComposer
 {
     public function __construct(private readonly DestinationRepositoryInterface $destinations) {}

@@ -1,7 +1,8 @@
 # Changelog
 
 ## 29/12/2026
-- Top menu: Packages has a new item, Destination, with a side list of all published places, in both designs, on desktop and mobile.
+- Top menu: new item Destination, separate from Packages, with a list of all published places, on desktop and mobile. In the classic
+  design the list opens under the Destinations item it already had.
   A place opens the Prebuild Packages page with only the packages of that place. New places from admin appear by themselves.
 
 ## 24/12/2026
