@@ -1,5 +1,13 @@
 <div id="hk-custom-builder" class="hk-custom-builder hk-bw-builder" aria-live="polite">
 
+    {{-- Flex wrapper is inside: .d-flex would override the hidden attribute. --}}
+    <div class="alert alert-info mb-3" id="hkcb-unfinished-notice" hidden>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span id="hkcb-unfinished-notice-text"></span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="hkcb-unfinished-start-new">Start new</button>
+        </div>
+    </div>
+
     {{-- STEP 1: Enquiry (only blue-ticked fields from reference) --}}
     <section id="hkcb-step-enquiry" class="hk-bw-enquiry hk-cb-card">
         <div class="hk-bw-enquiry__head">

@@ -13,6 +13,16 @@ and package requests.
   payment is off, the button is "Book Now" and opens the booking page. There is no "Send Enquiry" button.
 - Customer documents are private.
 
+### Unfinished booking
+The Customize package page saves itself while the vendor fills it. This is not "Save and Continue", which keeps a priced package.
+
+- One per vendor, the last one, for 7 days after the last change. It opens again on the page, with a notice and "Start new".
+- After login the vendor goes to it, unless they were heading to another page.
+- A passed travel date (Indian time) sends the vendor back to the first step to choose a new one. The rest stays filled.
+- It is deleted after Save and Continue, a booking or an enquiry. `custom-packages:prune` removes expired ones every day.
+- Only known fields with size limits are saved (`UnfinishedTripRequest`), and only for the logged-in vendor.
+- Code: names with `UnfinishedTrip`; the login asks through the contract `UnfinishedWork`.
+
 ## Vendor panel (`/agent/...`, Cuba design)
 Dashboard, New Booking (opens the front view), My Bookings, Inquiries, Reports, Profile & Documents.
 

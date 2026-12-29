@@ -17,6 +17,9 @@
 - The invoice of a package or activity booking has the new layout of the online project, with the footer kept on the page. A custom
   package lists each day with its transfers, activities and prices. A coupon shows as a discount line, and the lines add up to the total.
   All amounts are in rupees, equal to "Total" in the vendor panel. The voucher, the transfer PDF and the messages did not change.
+- Customize package page: a half-filled booking is saved by itself and opens again for 7 days, also after logout. Login goes to it,
+  unless the vendor was heading to another page. "Start new" deletes it. New table: run `php artisan migrate` (`2026_12_29_110000`)
+  together with the new code; without it the login and this page show an error.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,
