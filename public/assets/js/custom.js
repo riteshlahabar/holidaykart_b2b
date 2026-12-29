@@ -37,6 +37,10 @@
     jQuery(this).parent().siblings().children("ul, .mega-menu").slideUp();
     jQuery(this).parent().siblings().children(".active").removeClass("active");
   });
+  // Mobile: tapping the word "Destination" works like its plus icon
+  jQuery(".sub-menu-toggle").on("click", function () {
+    jQuery(this).next(".dropdown-icon:visible").trigger("click");
+  });
   jQuery(".dropdown-icon2").on("click", function () {
     jQuery(this).toggleClass("active").next(".submenu-list").slideToggle();
     jQuery(this).parent().siblings().children(".submenu-list").slideUp();

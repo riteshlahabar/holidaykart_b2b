@@ -32,7 +32,7 @@
     <link href="{{ asset('assets/css/boxicons.min.css') }}" rel="stylesheet">
     <!-- Style CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/holidaykart-custom.css') }}?v=36">
+    <link rel="stylesheet" href="{{ asset('assets/css/holidaykart-custom.css') }}?v=37">
     @php
         $frontendTheme = \App\Support\FrontendTheme::current();
     @endphp
@@ -137,7 +137,7 @@
     <script src="{{ asset('assets/js/jquery.fancybox.min.js') }}"></script>
     <!-- Custom JS -->
     <script src="{{ asset('assets/js/select-dropdown.js') }}"></script>
-    <script src="{{ asset('assets/js/custom.js') }}?v=11"></script>
+    <script src="{{ asset('assets/js/custom.js') }}?v=12"></script>
     <script>window.HK_RATES = @json((object) \App\Support\ExchangeRateService::ratesForBrowser());</script>
     <script src="{{ asset('assets/js/hk-currency-switcher.js') }}?v=6"></script>
     @if($frontendTheme === 'classic')

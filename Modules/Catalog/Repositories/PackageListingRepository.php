@@ -30,20 +30,18 @@ final class PackageListingRepository
     {
         $query = $this->published('activity')->with('tradingCountry');
         $this->matchKeyword($query, $keyword);
-
-        if (filled($location)) {
-            $query->where('location', 'like', '%'.$location.'%');
-        }
+        $this->matchLocation($query, $location);
 
         return $query->orderBy('sort_order')->latest()->paginate(self::PER_PAGE)->withQueryString();
     }
 
-    public function readyPackages(?string $keyword): LengthAwarePaginator
+    public function readyPackages(?string $keyword, ?string $location): LengthAwarePaginator
     {
         $query = $this->published('package')
             ->with('tradingCountry')
             ->where('slug', '!=', self::CUSTOM_PACKAGE_SLUG);
         $this->matchKeyword($query, $keyword);
+        $this->matchLocation($query, $location);
 
         return $query->orderBy('sort_order')->latest()->paginate(self::PER_PAGE)->withQueryString();
     }
@@ -98,6 +96,13 @@ final class PackageListingRepository
             $query->where('location', 'like', '%'.$destination->name.'%')
                 ->orWhere('country', $destination->country);
         });
+    }
+
+    private function matchLocation(Builder $query, ?string $location): void
+    {
+        if (filled($location)) {
+            $query->where('location', 'like', '%'.$location.'%');
+        }
     }
 
     /** Every word of the search must appear in at least one of the searched columns. */

@@ -16,7 +16,7 @@ class CatalogSearchRequest extends FormRequest
     {
         return [
             'keyword' => 'nullable|string|max:100',
-            'location' => 'nullable|string|max:100',
+            'location' => 'nullable|string|max:255',
             'category' => 'nullable|string|max:255',
             'tab' => 'nullable|string|max:20',
             'save' => 'nullable|integer|min:1',

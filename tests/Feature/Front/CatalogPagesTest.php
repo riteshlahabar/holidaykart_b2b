@@ -85,6 +85,87 @@ class CatalogPagesTest extends TestCase
         $this->get(route('blog', ['keyword' => 'needle']))->assertOk()->assertDontSee('Hidden post');
     }
 
+    public function test_menu_lists_published_places_in_both_designs(): void
+    {
+        $this->makePlace('Phuket');
+        $this->makePlace('Koh Samui & Krabi');
+        $this->makePlace('Hidden Bay', 'draft');
+        $this->actingAsAgent();
+
+        foreach (['modern', 'classic'] as $theme) {
+            Setting::set('frontend_theme', $theme);
+            $this->get(route('about'))->assertOk()
+                ->assertSee('<a href="'.e(route('packages', ['tab' => 'ready', 'location' => 'Phuket'])).'">Phuket</a>', false)
+                ->assertSee('<a href="'.e(route('packages', ['tab' => 'ready', 'location' => 'Koh Samui & Krabi'])).'">Koh Samui &amp; Krabi</a>', false)
+                ->assertDontSee('Hidden Bay');
+        }
+    }
+
+    public function test_menu_has_no_destination_item_without_published_places(): void
+    {
+        $this->makePlace('Hidden Bay', 'draft');
+        $this->actingAsAgent();
+
+        foreach (['modern' => 'sub-menu-toggle', 'classic' => 'hkc-submenu__toggle'] as $theme => $toggle) {
+            Setting::set('frontend_theme', $theme);
+            $this->get(route('about'))->assertOk()->assertDontSee($toggle, false);
+        }
+    }
+
+    public function test_place_link_lists_only_packages_of_that_place(): void
+    {
+        $this->makePlace('Phuket');
+        $this->makePackage(['title' => 'Beach Week', 'location' => 'Patong, Phuket, Thailand']);
+        $this->makePackage(['title' => 'City Week', 'location' => 'Bangkok']);
+        $this->makePackage(['title' => 'Island Day Tour', 'type' => 'activity', 'activity_mode' => 'sic']);
+        $this->makePackage(['title' => 'Draft Week', 'status' => 'draft']);
+        $this->actingAsAgent();
+
+        foreach (['modern', 'classic'] as $theme) {
+            Setting::set('frontend_theme', $theme);
+            $this->get(route('packages', ['tab' => 'ready', 'location' => 'Phuket']))->assertOk()
+                ->assertSee('Beach Week')
+                ->assertDontSee('City Week')
+                ->assertDontSee('Island Day Tour')
+                ->assertDontSee('Draft Week');
+        }
+    }
+
+    public function test_place_without_packages_shows_the_empty_message(): void
+    {
+        $longName = str_repeat('Long Place ', 22).'Bay';
+        $this->makePlace($longName);
+        $this->makePackage(['title' => 'Beach Week']);
+        $this->actingAsAgent();
+
+        foreach (['Krabi', $longName] as $place) {
+            $this->get(route('packages', ['tab' => 'ready', 'location' => $place]))->assertOk()
+                ->assertSee('No ready packages found')
+                ->assertDontSee('Beach Week');
+        }
+    }
+
+    public function test_place_filter_stays_on_the_next_page(): void
+    {
+        foreach (range(1, 10) as $number) {
+            $this->makePackage();
+        }
+        $this->makePackage(['title' => 'City Week', 'location' => 'Bangkok']);
+        $this->actingAsAgent();
+
+        $packages = $this->get(route('packages', ['tab' => 'ready', 'location' => 'Phuket']))->assertOk()->viewData('packages');
+
+        $this->assertSame(10, $packages->total());
+        $this->assertStringContainsString('location=Phuket', $packages->nextPageUrl());
+    }
+
+    private function makePlace(string $name, string $status = 'published'): Destination
+    {
+        return Destination::create([
+            'name' => $name, 'slug' => str($name)->slug()->limit(60, ''), 'country' => 'Thailand', 'description' => 'Place', 'status' => $status,
+        ]);
+    }
+
     public function test_contact_message_is_linked_to_the_vendor(): void
     {
         $vendor = $this->actingAsAgent();

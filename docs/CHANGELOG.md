@@ -1,5 +1,9 @@
 # Changelog
 
+## 29/12/2026
+- Top menu: Packages has a new item, Destination, with a side list of all published places, in both designs, on desktop and mobile.
+  A place opens the Prebuild Packages page with only the packages of that place. New places from admin appear by themselves.
+
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,
   because git does not include them. All 277 images were checked and open.

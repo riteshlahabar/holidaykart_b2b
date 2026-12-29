@@ -18,7 +18,7 @@ class PackageController extends Controller
         $tab = $request->validated('tab') === 'customize' ? 'customize' : 'ready';
 
         return view('frontend.packages-hub', [
-            'packages' => $this->packages->readyPackages($request->validated('keyword')),
+            'packages' => $this->packages->readyPackages($request->validated('keyword'), $request->validated('location')),
             'pageTitle' => 'Packages',
             'tab' => $tab,
             'builderData' => $tab === 'customize'

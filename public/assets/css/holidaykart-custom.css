@@ -2241,6 +2241,14 @@ table {
   background-color: var(--hk-orange);
 }
 
+/* Packages > Destination: a long list scrolls inside the screen */
+@media (min-width: 992px) {
+  header.style-1 .main-menu .sub-menu .sub-menu {
+    max-height: max(150px, calc(100vh - 260px));
+    overflow-y: auto;
+  }
+}
+
 header.style-1 .menu-list > li > a:hover,
 header.style-1 .menu-list > li.active > a {
   color: var(--hk-orange);

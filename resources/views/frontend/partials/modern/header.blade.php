@@ -117,6 +117,21 @@
                                     Customize Package
                                 </a>
                             </li>
+                            @if($menuPlaces->isNotEmpty())
+                                <li class="menu-item-has-children">
+                                    <a role="button" tabindex="0" class="sub-menu-toggle">
+                                        Destination <i class="bi bi-chevron-right text-reset d-none d-lg-block"></i>
+                                    </a>
+                                    <i class="bi bi-plus dropdown-icon d-lg-none"></i>
+                                    <ul class="sub-menu">
+                                        @foreach($menuPlaces as $place)
+                                            <li>
+                                                <a href="{{ route('packages', ['tab' => 'ready', 'location' => $place]) }}">{{ $place }}</a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                            @endif
                         </ul>
                     </li>
                 </ul>
