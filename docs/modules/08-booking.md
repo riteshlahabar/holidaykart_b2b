@@ -5,10 +5,12 @@ Vendors book for their customers in the same front-view windows as B2C. Customer
 Code: `Modules/Booking`.
 
 ## Front view
-Activities, packages, transfers, cart, checkout, custom package builder (save 7 days, PDF, book, enquire)
+Activities, packages, transfers, cart, checkout, custom package builder (save 7 days, PDF, pay or book)
 and package requests.
 
 - Checkout refuses items whose travel date has passed.
+- Custom package builder: "Pay Now" saves the booking as Pending and opens its payment page (`agent.pay.booking`). When online
+  payment is off, the button is "Book Now" and opens the booking page. There is no "Send Enquiry" button.
 - Customer documents are private.
 
 ## Vendor panel (`/agent/...`, Cuba design)

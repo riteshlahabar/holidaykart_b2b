@@ -75,6 +75,6 @@ hk-act-page
 <script>
 window.HK_CUSTOM_PACKAGE = @json($builderData);
 </script>
-<script src="{{ asset('assets/js/hk-custom-package.js') }}?v=25"></script>
+<script src="{{ asset('assets/js/hk-custom-package.js') }}?v=26"></script>
 @endif
 @endsection

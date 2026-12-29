@@ -89,7 +89,7 @@ class CustomPackageStartInquiryTest extends TestCase
         $this->assertStringContainsString('Hotel to Hotel', $view);
         $this->assertStringContainsString('id="hkcb-save-continue"', $view);
         $this->assertStringContainsString('id="hkcb-book-now"', $view);
-        $this->assertStringContainsString('Send Enquiry', $view);
+        $this->assertStringNotContainsString('Send Enquiry', $view);
         $this->assertStringContainsString('Valid for 7 days', $view);
         $this->assertStringNotContainsString('hkcb-activity-select', $view);
         $this->assertStringNotContainsString('hkcb-transfer-city-select', $view);

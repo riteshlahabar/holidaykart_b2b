@@ -74,7 +74,6 @@
     tax: document.getElementById('hkcb-tax'),
     total: document.getElementById('hkcb-total'),
     currencyHint: document.getElementById('hkcb-currency-hint'),
-    addCart: document.getElementById('hkcb-add-cart'),
     saveContinue: document.getElementById('hkcb-save-continue'),
     bookNow: document.getElementById('hkcb-book-now'),
     validity: document.getElementById('hkcb-validity'),
@@ -86,6 +85,9 @@
   };
 
   if (!els.stepEnquiry || !els.cityTpl || !els.tpl || !els.createEnquiry || !els.paxTrigger) return;
+
+  // "Pay Now" or "Book Now", depending on whether online payment is on.
+  var bookNowLabel = els.bookNow ? els.bookNow.innerHTML : '';
 
   var PAX_LIMITS = {
     adults: { min: 1, max: 30 },
@@ -1682,15 +1684,14 @@
   });
 
   function setPlanActionsDisabled(disabled) {
-    [els.addCart, els.saveContinue, els.bookNow].forEach(function (btn) {
+    [els.saveContinue, els.bookNow].forEach(function (btn) {
       if (btn) btn.disabled = !!disabled;
     });
   }
 
   function resetInquiryButton() {
-    if (els.addCart) els.addCart.innerHTML = '<i class="bi bi-send"></i> Send Enquiry';
     if (els.saveContinue) els.saveContinue.innerHTML = '<i class="bi bi-bookmark-check"></i> Save and Continue';
-    if (els.bookNow) els.bookNow.innerHTML = '<i class="bi bi-calendar-check"></i> Book Now';
+    if (els.bookNow) els.bookNow.innerHTML = bookNowLabel;
     updateSummary();
   }
 
@@ -1885,36 +1886,6 @@
       });
   }
 
-  function submitEnquiry() {
-    showError('');
-    var err = planReadyError();
-    if (err) {
-      showError(err);
-      return;
-    }
-    var submitUrl = cfg.submitInquiryUrl;
-    if (!submitUrl) {
-      showError('Inquiry form is not configured. Please refresh the page.');
-      return;
-    }
-    postPackageAction(submitUrl, packagePayload(), els.addCart, 'Sending…')
-      .then(function (result) {
-        if (result.ok && result.data && result.data.success) {
-          window.location.href = result.data.redirect || '/packages?tab=customize';
-          return;
-        }
-        var msg =
-          (result.data && (result.data.message || (result.data.errors && Object.values(result.data.errors).flat()[0]))) ||
-          'Could not submit inquiry.';
-        showError(msg);
-        resetInquiryButton();
-      })
-      .catch(function () {
-        showError('Network error. Please try again.');
-        resetInquiryButton();
-      });
-  }
-
   function saveAndContinue(payload) {
     showError('');
     var err = planReadyError();
@@ -1999,7 +1970,6 @@
       });
   }
 
-  if (els.addCart) els.addCart.addEventListener('click', submitEnquiry);
   if (els.saveContinue) els.saveContinue.addEventListener('click', function () { saveAndContinue(); });
   if (els.bookNow) els.bookNow.addEventListener('click', bookNow);
 

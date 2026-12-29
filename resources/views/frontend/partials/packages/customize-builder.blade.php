@@ -153,10 +153,11 @@
                             <i class="bi bi-bookmark-check"></i> Save and Continue
                         </button>
                         <button type="button" class="hk-bw-book-btn hk-bw-book-btn--block hk-bw-book-btn--now" id="hkcb-book-now" disabled>
+                            @if(\App\Services\RazorpayService::isEnabled())
+                            <i class="bi bi-credit-card"></i> Pay Now
+                            @else
                             <i class="bi bi-calendar-check"></i> Book Now
-                        </button>
-                        <button type="button" class="hk-bw-book-btn hk-bw-book-btn--block hk-bw-book-btn--enquiry" id="hkcb-add-cart" disabled>
-                            <i class="bi bi-send"></i> Send Enquiry
+                            @endif
                         </button>
                     </div>
                 </section>
