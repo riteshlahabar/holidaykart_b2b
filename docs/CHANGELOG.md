@@ -10,6 +10,8 @@
 - Admin report: the profit now includes what the package price change added or took away. The amount is saved with each new
   booking; older bookings count as 0. Prices do not change. New column: run `php artisan migrate`
   (`2026_12_29_100000`) together with the new code.
+- New tour voucher: a paid package booking has two buttons, "Download Voucher" (tour plan, no prices, `Voucher-<client name>.pdf`)
+  and "Download Invoice" (the booking PDF, unchanged). Activities and transfers keep one PDF. No new package and no server step.
 
 ## 24/12/2026
 - The site is online at https://b2b.holidaykart.online. The logo and package photos were copied to the server's `public/uploads`,

@@ -8,6 +8,7 @@ use App\Models\TransferBooking;
 use App\Models\TransferVehicle;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Modules\Booking\Services\TicketPdf;
 
 class CheckoutTest extends CartTestCase
 {
@@ -124,6 +125,23 @@ class CheckoutTest extends CartTestCase
         $file = new UploadedFile($path, 'passport.pdf', 'application/pdf', null, true);
 
         $this->post(route('cart.checkout'), $this->checkoutForm([$id], ['passport_front' => $file]))->assertSessionHasErrors('passport_front');
+    }
+
+    public function test_the_coupon_discount_in_the_notes_is_not_printed_on_the_voucher(): void
+    {
+        $this->actingAsAgent();
+        $this->coupon();
+        $id = $this->addActivity($this->activity(['type' => 'package']), ['notes' => 'Quiet room please']);
+        $this->post(route('cart.checkout'), $this->checkoutForm([$id], ['coupon_code' => 'SAVE10']))->assertOk();
+
+        $booking = Booking::sole();
+        $this->assertStringContainsString('Coupon SAVE10: -', $booking->notes);
+        $booking->update(['payment_status' => 'Paid']);
+        $voucher = app(TicketPdf::class)->voucher($booking)->getDomPDF()->outputHtml();
+
+        $this->assertStringContainsString('Quiet room please', $voucher);
+        $this->assertStringNotContainsString('Coupon', $voucher);
+        $this->assertStringNotContainsString('SAVE10', $voucher);
     }
 
     public function test_coupon_discount_is_calculated_on_the_server_and_recorded_for_the_vendor(): void

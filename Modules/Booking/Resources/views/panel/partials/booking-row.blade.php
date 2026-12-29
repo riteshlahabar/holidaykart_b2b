@@ -13,7 +13,10 @@
             <a class="btn btn-primary btn-xs" href="{{ $booking->payUrl() }}">Pay now</a>
         @endif
         <a class="btn btn-outline-primary btn-xs" href="{{ route('agent.bookings.show', $booking->routeParameters()) }}" title="View" aria-label="View {{ $booking->reference() }}"><i class="fa fa-eye"></i></a>
-        @if($booking->hasPdf())
+        @if($booking->voucherUrl())
+            <a class="btn btn-outline-primary btn-xs" href="{{ $booking->voucherUrl() }}" title="Download Voucher" aria-label="Download Voucher of {{ $booking->reference() }}"><i class="fa fa-suitcase"></i></a>
+            <a class="btn btn-outline-primary btn-xs" href="{{ $booking->pdfUrl() }}" target="_blank" rel="noopener" title="Download Invoice" aria-label="Download Invoice of {{ $booking->reference() }}"><i class="fa fa-file-pdf"></i></a>
+        @elseif($booking->hasPdf())
             <a class="btn btn-outline-primary btn-xs" href="{{ $booking->pdfUrl() }}" target="_blank" rel="noopener" title="PDF" aria-label="PDF of {{ $booking->reference() }}"><i class="fa fa-file-pdf"></i></a>
         @endif
     </td>

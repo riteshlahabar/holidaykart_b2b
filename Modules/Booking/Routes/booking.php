@@ -20,6 +20,7 @@ Route::get('/packages/custom/saves/{save}/pdf', [CustomPackageController::class,
 Route::post('/book', [PackageBookingController::class, 'store'])->name('book.submit');
 Route::get('/booking-success/{id}', [PackageBookingController::class, 'success'])->name('booking.success');
 Route::get('/booking/ticket/{booking_id}/pdf', [PackageBookingController::class, 'pdf'])->name('booking.pdf');
+Route::get('/booking/voucher/{booking_id}/pdf', [PackageBookingController::class, 'voucher'])->name('booking.voucher');
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::post('/cart/quote-activity', [CartController::class, 'quoteActivity'])->name('cart.quote-activity');
 Route::post('/cart/validate-coupon', [CartController::class, 'validateCoupon'])->name('cart.validate-coupon');

@@ -5,7 +5,10 @@
 @section('content')
 <div class="d-flex flex-wrap gap-2 mb-3">
     <a class="btn btn-light" href="{{ route('agent.bookings.index') }}">Back to list</a>
-    @if($booking->hasPdf())
+    @if($booking->voucherUrl())
+        <a class="btn btn-primary" href="{{ $booking->voucherUrl() }}"><i class="fa fa-suitcase me-1"></i> Download Voucher</a>
+        <a class="btn btn-primary" href="{{ $booking->pdfUrl() }}" target="_blank" rel="noopener"><i class="fa fa-file-pdf me-1"></i> Download Invoice</a>
+    @elseif($booking->hasPdf())
         <a class="btn btn-primary" href="{{ $booking->pdfUrl() }}" target="_blank" rel="noopener"><i class="fa fa-file-pdf me-1"></i> Booking PDF</a>
     @endif
     @if($booking->canBeCancelled())

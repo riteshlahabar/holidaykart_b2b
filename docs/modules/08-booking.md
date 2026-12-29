@@ -42,3 +42,17 @@ All amounts in the panel are in ₹. Saved amounts, the PDF, messages and the ad
 Only for a paid booking that is not cancelled (`TicketAccess`). The custom package draft PDF is a quotation and needs no payment.
 
 Vendor's logo, name, phone, email and address. Links in messages are signed and expire after 7 days.
+
+### Voucher and invoice
+A paid package booking, also a custom package, has two buttons: **Download Voucher** and **Download Invoice**.
+Activities and transfers keep one PDF button.
+
+- Invoice: the booking PDF with prices, as before. Emails and WhatsApp send only this one.
+- Voucher: the tour plan for the client, without any price. Same rule as the invoice (`VoucherAccess`, `TicketAccess`).
+  The file name is `Voucher-<client name>.pdf`.
+- It prints what admin filled in the package: photo, highlights (Sightseeing), day plan with real dates, hotels, transfers, meals,
+  included and not included. Empty parts are left out. A custom package prints the days and items that were chosen.
+- The text is printed as typed, so do not type a price in the day plan, hotels, transfers, meals, sightseeing or services.
+  The coupon line that checkout adds to the notes is left out.
+- Code: `Services/Voucher`, `Support/Voucher`, views in `resources/views/pdf/voucher`. The fonts (free OFL licence) are in
+  `resources/fonts/voucher`, so the server needs no extra step.

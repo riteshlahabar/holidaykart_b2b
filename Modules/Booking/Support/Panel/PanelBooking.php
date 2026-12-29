@@ -68,6 +68,12 @@ abstract class PanelBooking
 
     abstract public function pdfUrl(): string;
 
+    /** Tour voucher without prices. Only a paid package booking has one. */
+    public function voucherUrl(): ?string
+    {
+        return null;
+    }
+
     abstract public function payUrl(): string;
 
     /** Whether travel date and notes can be changed, as on the B2C admin page. */

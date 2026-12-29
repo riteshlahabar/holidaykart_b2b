@@ -1,6 +1,15 @@
 {{-- Buttons after a booking. Needs $result (Modules\Booking\Support\Panel\PanelBooking). --}}
 <div class="d-flex gap-3 justify-content-center flex-wrap">
-    @if($result->hasPdf())
+    @if($result->voucherUrl())
+        <a href="{{ $result->voucherUrl() }}" class="primary-btn1">
+            <span><i class="bi bi-suitcase-lg me-1"></i>Download Voucher</span>
+            <span><i class="bi bi-suitcase-lg me-1"></i>Download Voucher</span>
+        </a>
+        <a href="{{ $result->pdfUrl() }}" target="_blank" rel="noopener" class="primary-btn1">
+            <span><i class="bi bi-file-earmark-pdf me-1"></i>Download Invoice</span>
+            <span><i class="bi bi-file-earmark-pdf me-1"></i>Download Invoice</span>
+        </a>
+    @elseif($result->hasPdf())
         <a href="{{ $result->pdfUrl() }}" target="_blank" rel="noopener" class="primary-btn1">
             <span><i class="bi bi-file-earmark-pdf me-1"></i>Download PDF</span>
             <span><i class="bi bi-file-earmark-pdf me-1"></i>Download PDF</span>

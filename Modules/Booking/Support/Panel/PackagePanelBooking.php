@@ -4,6 +4,7 @@ namespace Modules\Booking\Support\Panel;
 
 use App\Models\Booking;
 use App\Support\CurrencyFormatter;
+use Modules\Booking\Support\VoucherAccess;
 
 /** @property-read Booking $record */
 final class PackagePanelBooking extends PanelBooking
@@ -106,6 +107,11 @@ final class PackagePanelBooking extends PanelBooking
     public function pdfUrl(): string
     {
         return route('booking.pdf', $this->reference());
+    }
+
+    public function voucherUrl(): ?string
+    {
+        return VoucherAccess::isReady($this->record) ? route('booking.voucher', $this->reference()) : null;
     }
 
     public function travelIsEditable(): bool
