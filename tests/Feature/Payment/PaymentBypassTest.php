@@ -55,8 +55,7 @@ class PaymentBypassTest extends PaymentTestCase
 
         $pdf = $booking instanceof TransferBooking ? route('transfer.pdf', $booking->booking_ref) : route('booking.pdf', $booking->booking_id);
         $page->assertSee('Booking confirmed for')->assertDontSee('Transaction ID');
-        // The page after the payment of a single transfer has its own link problem, so its PDF is checked in My Bookings.
-        ($route === 'transfer' ? $this->get(route('agent.bookings.show', ['transfer', $booking->id])) : $page)->assertSee($pdf, false);
+        $page->assertSee($pdf, false);
         $this->get($pdf)->assertOk()->assertHeader('content-type', 'application/pdf');
     }
 
