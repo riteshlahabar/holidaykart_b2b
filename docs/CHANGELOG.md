@@ -1,5 +1,10 @@
 # Changelog
 
+## 31/12/2026
+- New `.env` line `USE_RAZORPAY_PAYMENT`. `false` skips the Razorpay payment on a local PC (`APP_ENV=local`): the booking is
+  Confirmed and Paid at once and the PDF opens. It covers the cart, "Pay Now" of a custom package, and "Pay now" in My Bookings.
+  `true`, or no such line, works as before. The live site always uses Razorpay. No migration and no new package.
+
 ## 29/12/2026
 - Vendors can cancel their own booking until 24 hours before travel, in Indian time. For a transfer the pickup time counts,
   for all others 12:00 AM on the travel date. Only the booking status changes; refunds are given by hand.

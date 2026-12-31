@@ -11,16 +11,24 @@ use Modules\Payment\Contracts\PaidPrices;
 use Modules\Payment\Contracts\PaymentGateway;
 use Modules\Payment\Contracts\StartsCartPayment;
 use Modules\Payment\Repositories\PaidPriceRepository;
+use Modules\Payment\Services\BypassGateway;
 use Modules\Payment\Services\RazorpayGateway;
+use Modules\Payment\Support\PaymentBypass;
 
 class PaymentServiceProvider extends ServiceProvider
 {
     public array $bindings = [
-        PaymentGateway::class => RazorpayGateway::class,
         StartsCartPayment::class => StartCartPayment::class,
         CreatesCartBookings::class => CreateCartBookings::class,
         PaidPrices::class => PaidPriceRepository::class,
     ];
+
+    public function register(): void
+    {
+        $this->app->bind(PaymentGateway::class, fn ($app): PaymentGateway => $app->make(
+            PaymentBypass::isOn() ? BypassGateway::class : RazorpayGateway::class
+        ));
+    }
 
     public function boot(): void
     {

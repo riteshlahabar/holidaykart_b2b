@@ -14,6 +14,7 @@ use Illuminate\View\View;
 use Modules\Booking\Services\Cart\CartStore;
 use Modules\Booking\Support\VoucherLinks;
 use Modules\Payment\Actions\CancelPayment;
+use Modules\Payment\Actions\CompleteWithoutPayment;
 use Modules\Payment\Actions\CreatePaymentOrder;
 use Modules\Payment\Actions\VerifyPayment;
 use Modules\Payment\Contracts\PaymentGateway;
@@ -21,6 +22,7 @@ use Modules\Payment\Http\Requests\PaymentSessionRequest;
 use Modules\Payment\Http\Requests\VerifyPaymentRequest;
 use Modules\Payment\Repositories\PaymentSessionRepository;
 use Modules\Payment\Support\PaidTickets;
+use Modules\Payment\Support\PaymentBypass;
 use Modules\Payment\Support\PaymentRejected;
 use Modules\Payment\Support\PaymentWindow;
 use Throwable;
@@ -32,7 +34,7 @@ class RazorPayController extends Controller
         private readonly PaymentGateway $gateway,
     ) {}
 
-    public function show(Request $request, string $uuid): View|RedirectResponse
+    public function show(Request $request, CompleteWithoutPayment $complete, CartStore $cart, string $uuid): View|RedirectResponse
     {
         $session = $this->sessions->findForVendor($uuid, $request->user('agent')->id);
 
@@ -50,6 +52,14 @@ class RazorPayController extends Controller
 
         if (PaymentWindow::isOver($session)) {
             return $this->backWith($session, PaymentWindow::message($session));
+        }
+
+        if (PaymentBypass::isOn()) {
+            try {
+                return $this->completed($complete->handle($request->user('agent'), $session->uuid), $cart);
+            } catch (PaymentRejected $e) {
+                return $this->backWith($session, $e->getMessage());
+            }
         }
 
         $logo = Setting::get('site_logo');
@@ -96,11 +106,7 @@ class RazorPayController extends Controller
             return redirect()->route('cart')->withErrors($e->getMessage());
         }
 
-        if ($session->isForCart()) {
-            $cart->clear();
-        }
-
-        return $this->paid($session);
+        return $this->completed($session, $cart);
     }
 
     public function cancel(PaymentSessionRequest $request, CancelPayment $action): RedirectResponse
@@ -129,6 +135,15 @@ class RazorPayController extends Controller
         return $session->isForCart()
             ? redirect()->route('cart')->withErrors($message)
             : redirect()->route('agent.bookings.index')->with('error', $message);
+    }
+
+    private function completed(PaymentSession $session, CartStore $cart): View|RedirectResponse
+    {
+        if ($session->isForCart()) {
+            $cart->clear();
+        }
+
+        return $this->paid($session);
     }
 
     private function paid(PaymentSession $session): View|RedirectResponse
