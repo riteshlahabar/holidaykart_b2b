@@ -20,7 +20,7 @@
 | 10f | Destination menu; right price on the destination page | Done; 567 tests pass on 29/12/2026 |
 | 10g | Tour voucher PDF, vendor cancel up to 24 hours before travel, price change counted in the profit report | Done; 644 tests pass on 29/12/2026 |
 | 10h | From the online project (19/12/2026): Pay Now on the Customize page, unfinished booking opens again, invoice day by day in rupees | Done; 712 tests pass on 29/12/2026 |
-| 10i | `.env` switch `USE_RAZORPAY_PAYMENT`: `false` skips the payment on this PC only, to see the PDF | Done; 741 tests pass on 31/12/2026 |
+| 10i | `.env` switch `USE_RAZORPAY_PAYMENT`: `false` skips the payment, also on the live site, to see the PDF. Nobody pays then: set it back to `true` after testing | Done; 766 tests pass on 31/12/2026 |
 | 10j | Fix: PDF button on the success page after "Pay now" on a single transfer booking opens the wrong address | Done; 742 tests pass on 31/12/2026 |
 | 11 | Go live, see [deployment](deployment.md) | Started: site and images are online. Checks below are open |
 

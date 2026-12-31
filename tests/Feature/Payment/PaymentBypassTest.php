@@ -7,17 +7,18 @@ use App\Models\PaymentSession;
 use App\Models\Setting;
 use App\Models\TransferBooking;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Support\Env;
 use Modules\Payment\Contracts\PaymentGateway;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Feature\Front\CreatesCatalog;
 
-/** USE_RAZORPAY_PAYMENT=false skips the payment, but only with APP_ENV=local. */
+/** USE_RAZORPAY_PAYMENT=false skips the payment in every environment. */
 class PaymentBypassTest extends PaymentTestCase
 {
     use CreatesCatalog;
 
     private const ROUTES = ['cart', 'custom package', 'package', 'transfer'];
+
+    private const ENVIRONMENTS = ['local', 'staging', 'production'];
 
     protected function setUp(): void
     {
@@ -26,21 +27,25 @@ class PaymentBypassTest extends PaymentTestCase
         // The real binding chooses the gateway here. Outside "testing" Laravel also asks for the form token.
         $this->app->forgetInstance(PaymentGateway::class);
         $this->withoutMiddleware(PreventRequestForgery::class);
-        $this->switchTo('local', false);
+        $this->switchTo('production', false);
     }
 
-    /** @return iterable<string, array{0: string, 1: bool}> */
+    /** @return iterable<string, array{0: string, 1: string, 2: bool}> */
     public static function skippedPayments(): iterable
     {
         foreach (self::ROUTES as $route) {
-            yield "{$route}, Razorpay on in settings" => [$route, true];
-            yield "{$route}, Razorpay off and without keys" => [$route, false];
+            foreach (self::ENVIRONMENTS as $environment) {
+                yield "{$route} on {$environment}, Razorpay on in settings" => [$route, $environment, true];
+                yield "{$route} on {$environment}, Razorpay off and without keys" => [$route, $environment, false];
+            }
         }
     }
 
     #[DataProvider('skippedPayments')]
-    public function test_false_on_a_local_pc_confirms_the_booking_and_opens_the_pdf(string $route, bool $razorpayOn): void
+    public function test_false_confirms_the_booking_and_opens_the_pdf(string $route, string $environment, bool $razorpayOn): void
     {
+        $this->switchTo($environment, false);
+
         if (! $razorpayOn) {
             $this->switchRazorpayOffInSettings();
         }
@@ -63,15 +68,15 @@ class PaymentBypassTest extends PaymentTestCase
     public static function realPayments(): iterable
     {
         foreach (self::ROUTES as $route) {
-            yield "{$route}, false on the live site" => [$route, 'production', false];
-            yield "{$route}, false on another environment" => [$route, 'staging', false];
-            yield "{$route}, true on a local pc" => [$route, 'local', true];
-            yield "{$route}, no value on a local pc" => [$route, 'local', null];
+            foreach (self::ENVIRONMENTS as $environment) {
+                yield "{$route} on {$environment}, true" => [$route, $environment, true];
+                yield "{$route} on {$environment}, no value" => [$route, $environment, null];
+            }
         }
     }
 
     #[DataProvider('realPayments')]
-    public function test_razorpay_is_used_in_every_other_case(string $route, string $environment, ?bool $usePayment): void
+    public function test_true_or_no_value_uses_razorpay(string $route, string $environment, ?bool $usePayment): void
     {
         $this->switchTo($environment, $usePayment);
 
@@ -83,7 +88,7 @@ class PaymentBypassTest extends PaymentTestCase
 
     public function test_the_live_site_with_razorpay_off_saves_an_unpaid_booking_as_before(): void
     {
-        $this->switchTo('production', false);
+        $this->switchTo('production', true);
         $this->switchRazorpayOffInSettings();
 
         $id = $this->addTransfer($this->transferRoute());
@@ -134,19 +139,22 @@ class PaymentBypassTest extends PaymentTestCase
 
     public function test_a_missing_env_line_counts_as_true(): void
     {
-        $env = Env::getRepository();
-        $before = $env->get('USE_RAZORPAY_PAYMENT');
+        // phpunit.xml sets this value, and Laravel's own env writer never changes a value set outside .env.
+        $name = 'USE_RAZORPAY_PAYMENT';
+        $before = $_ENV[$name];
 
         try {
             foreach (['false' => false, 'true' => true] as $line => $value) {
-                $env->set('USE_RAZORPAY_PAYMENT', $line);
+                $_ENV[$name] = $line;
                 $this->assertSame($value, $this->configuredValue());
             }
 
-            $env->clear('USE_RAZORPAY_PAYMENT');
+            unset($_ENV[$name]);
+            putenv($name);
             $this->assertTrue($this->configuredValue());
         } finally {
-            $before === null ? $env->clear('USE_RAZORPAY_PAYMENT') : $env->set('USE_RAZORPAY_PAYMENT', $before);
+            $_ENV[$name] = $before;
+            putenv("{$name}={$before}");
         }
     }
 

@@ -28,6 +28,7 @@ B2B runs on its own domain with its own database. Never use the online site's fo
 | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | The new database |
 | `SESSION_SECURE_COOKIE` | `true` |
 | `LOG_STACK`, `LOG_LEVEL` | `daily`, `warning` |
+| `USE_RAZORPAY_PAYMENT` | `true`. With `false` nobody pays; only for a short test |
 | `SEED_ADMIN_PASSWORD` | Empty |
 
 2. Run these in the project folder. Run `key:generate` only once, on the first setup; a new key later makes saved
