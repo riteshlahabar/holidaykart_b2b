@@ -2,11 +2,11 @@
 
 namespace Modules\Payment\Support;
 
-/** The one rule for skipping the payment: only on a developer's PC, and only when USE_RAZORPAY_PAYMENT is false. */
+/** The one rule for skipping the payment: USE_RAZORPAY_PAYMENT is false. It works in every environment, for every vendor. */
 final class PaymentBypass
 {
     public static function isOn(): bool
     {
-        return app()->isLocal() && config('services.razorpay.use_payment') === false;
+        return config('services.razorpay.use_payment') === false;
     }
 }

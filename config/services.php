@@ -35,7 +35,7 @@ return [
         ],
     ],
 
-    // The keys are in Admin > Settings. False skips the payment, only with APP_ENV=local.
+    // The keys are in Admin > Settings. False skips the payment for every vendor, also on the live site.
     'razorpay' => [
         'use_payment' => env('USE_RAZORPAY_PAYMENT', true),
     ],
