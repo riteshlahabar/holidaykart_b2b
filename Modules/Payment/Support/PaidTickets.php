@@ -8,6 +8,9 @@ use Modules\Booking\Support\VoucherLinks;
 /** PDF links for the bookings that a payment settled. */
 final class PaidTickets
 {
+    /** A cart line says "transfer"; a single booking has the type of its session. */
+    private const TRANSFER_TYPES = ['transfer', PaymentSession::TYPE_TRANSFER];
+
     /** @return list<array{ref: string, url: string, voucher: ?string}> */
     public static function of(PaymentSession $session): array
     {
@@ -25,7 +28,7 @@ final class PaidTickets
 
         return array_map(fn (array $booking): array => [
             'ref' => $booking['ref'],
-            'url' => route($booking['type'] === 'transfer' ? 'transfer.pdf' : 'booking.pdf', $booking['ref']),
+            'url' => route(in_array($booking['type'], self::TRANSFER_TYPES, true) ? 'transfer.pdf' : 'booking.pdf', $booking['ref']),
             'voucher' => $vouchers[$booking['ref']] ?? null,
         ], array_values(array_filter($bookings, fn (array $booking): bool => ! empty($booking['ref']))));
     }

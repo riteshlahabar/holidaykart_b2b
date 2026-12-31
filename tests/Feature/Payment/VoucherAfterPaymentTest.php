@@ -30,6 +30,21 @@ class VoucherAfterPaymentTest extends PaymentTestCase
             ->assertDontSee('Download Voucher')->assertDontSee('Download Invoice');
     }
 
+    public function test_a_single_transfer_opens_its_own_pdf_after_payment(): void
+    {
+        $booking = $this->unpaidTransfer($this->vendor);
+        $this->get(route('agent.pay.transfer', $booking->booking_ref));
+        $session = PaymentSession::sole();
+        $this->createOrder($session)->assertOk();
+        $this->pay($session, paise: $session->amountInPaise())->assertSessionHas('success');
+
+        $pdf = route('transfer.pdf', $booking->booking_ref);
+        $this->get(route('payment.razorpay.success', $session->uuid))->assertOk()
+            ->assertSee('Download PDF '.$booking->booking_ref)
+            ->assertSee($pdf, false);
+        $this->get($pdf)->assertOk()->assertHeader('content-type', 'application/pdf');
+    }
+
     public function test_a_paid_cart_offers_the_voucher_only_for_the_package(): void
     {
         $ids = [$this->addActivity($this->activity(['type' => 'package'])), $this->addTransfer($this->transferRoute())];
